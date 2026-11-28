@@ -1,0 +1,134 @@
+name: Publish APK
+
+# Whenever "Android CI" finishes successfully on `main`, attach the freshly
+# built debug APK to a rolling GitHub release tagged `razer-latest`.
+#
+# The release is replaced on every successful build, so this URL always points
+# at the newest APK that upstream + the Razer Kishi port compiled together:
+#   https://github.com/peterHPY/moonlight-vplus-razer/releases/latest
+#
+# The APK is debug-signed (upstream release signing keys are not available to
+# this fork), which is exactly what the on-device testing so far used.
+
+on:
+  workflow_run:
+    workflows: ["Android CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish-apk
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: attach APK to razer-latest
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'rebuilt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout build commit
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          fetch-tags: true
+
+      # Upstream release tags live in the upstream repository. They are mirrored
+      # to this fork, but fetch them again here so a freshly rebuilt history (or
+      # a fork without tags) still resolves the upstream base commit.
+      - name: Fetch upstream tags
+        run: |
+          git remote add upstream https://github.com/qiin2333/moonlight-vplus.git 2>/dev/null || true
+          git fetch --tags --quiet upstream 'refs/tags/v*:refs/tags/v*' || true
+          echo "upstream tags visible: $(git tag --list 'v*' | wc -l)"
+
+      - name: Download APK from the CI run
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          name: app-nonroot-debug-apk
+          path: apk
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish rolling release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The `upstream` remote added above would otherwise make gh resolve the
+          # default repository to qiin2333/moonlight-vplus, where this token cannot publish.
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha="${{ github.event.workflow_run.head_sha }}"
+          short=$(git rev-parse --short "$sha")
+          upstream=$(git tag --merged "$sha" --list 'v*' --sort=-v:refname | head -1)
+          upstream=${upstream:-"(unknown)"}
+          apk=$(find apk -maxdepth 2 -type f -name '*.apk' -print -quit)
+          test -n "$apk"
+          size=$(du -h "$apk" | cut -f1)
+          sha256=$(sha256sum "$apk" | cut -d' ' -f1)
+
+          cat > /tmp/notes.md <<EOF
+          Automatically built debug APK.
+
+          | | |
+          |---|---|
+          | Upstream base | \`${upstream}\` ([qiin2333/moonlight-vplus](https://github.com/qiin2333/moonlight-vplus)) |
+          | Port commit | [\`${short}\`](https://github.com/peterHPY/moonlight-vplus-razer/commit/${sha}) |
+          | CI run | [\`${{ github.event.workflow_run.id }}\`](https://github.com/peterHPY/moonlight-vplus-razer/actions/runs/${{ github.event.workflow_run.id }}) |
+          | APK size | ${size} |
+          | SHA-256 | \`${sha256}\` |
+
+          Features on top of upstream: Razer Kishi Ultra 0x0E HD haptics
+          (clean-room official encoder math), Chroma lighting sync, DS5
+          touchpad-press button mapping.
+
+          Install with \`adb install -r <apk>\`. Debug-signed; a previous install
+          of the same application id can be upgraded in place.
+          EOF
+
+          base=$(python3 - <<'PY'
+          import pathlib, re
+          s = pathlib.Path("app/build.gradle").read_text(encoding="utf-8")
+          m = re.search(r'versionName\s+"([^"]+)"', s)
+          assert m, "versionName not found"
+          print(m.group(1))
+          PY
+          )
+          run_number="${{ github.event.workflow_run.run_number }}"
+          tag="v${base}.${run_number}"
+          # one legacy rolling tag from earlier experiments may still exist
+          gh release delete razer-latest --repo "$GH_REPO" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" "$apk" \
+            --repo "$GH_REPO" --target "$sha" \
+            --title "Razer Kishi APK — ${upstream} + ${short} (${tag})" \
+            --notes-file /tmp/notes.md \
+            --latest
+          printf 'TAG=%s\nAPK=%s\nSHA=%s\nUPSTREAM=%s\n' \
+            "$tag" "$apk" "$sha" "$upstream" > /tmp/release.env
+          echo "Published release $tag"
+
+      - name: Mirror APK to the CNB release repository
+        shell: bash
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPO: hpy-moonlight/moonlight-vplus-razer-release
+        run: |
+          set -euo pipefail
+          if [ -z "${CNB_TOKEN:-}" ]; then
+            echo "CNB_TOKEN is not configured; skipping the CNB mirror."
+            exit 0
+          fi
+          source /tmp/release.env
+          python3 scripts/publish_cnb_release.py \
+            --repo "$CNB_REPO" \
+            --tag "$TAG" \
+            --apk "$APK" \
+            --title "Razer Kishi APK - ${UPSTREAM} + ${SHA:0:7} (${TAG})" \
+            --notes-file /tmp/notes.md

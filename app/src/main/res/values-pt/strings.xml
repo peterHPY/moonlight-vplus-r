@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pcview_menu_header_unknown">Recarregando</string>
+    <string name="pcview_menu_unpair_pc">Dessincronize</string>
+    <string name="scut_deleted_pc">PC deletado</string>
+    <string name="scut_not_paired">PC despairado</string>
+    <string name="scut_pc_not_found">PC não encontrado</string>
+    <string name="scut_invalid_uuid">O PC provido não é válido</string>
+    <string name="scut_invalid_app_id">O aplicativo provido não é válido</string>
+    <string name="help_loading_title">Vizualizador da Ajuda</string>
+    <string name="help_loading_msg">Carregando a página de ajuda…</string>
+    <string name="pcview_menu_header_online">Online</string>
+    <string name="pcview_menu_header_offline">Offline</string>
+    <string name="pcview_menu_app_list">Veja todos aplicativos</string>
+    <string name="pcview_menu_pair_pc">Parear com o PC</string>
+    <string name="pcview_menu_details">Ver Detalhes</string>
+    <string name="pair_pairing_title">Pareando</string>
+    <string name="pair_fail">Falha no pareamento</string>
+    <string name="nettest_title_waiting">Testar Conexão com a Internet</string>
+    <string name="pcview_menu_send_wol">Enviar requisição Wake-On-LAN</string>
+    <string name="pcview_menu_delete_pc">Deletar PC</string>
+    <string name="pcview_menu_test_network">Testar Conexão com a Internet</string>
+    <string name="nettest_text_waiting">Moonlight está testando sua conexão com a rede para determinar se o NVIDIA GameStream está bloqueado.
+\n
+\nEste processo pode demorar alguns segundos…</string>
+    <string name="pacing_balanced">Balanceado (latência e fluidez)</string>
+    <string name="nettest_text_success">A sua rede não parece estar a bloquear o Moonlight. Se ainda tiver problemas a se conectar, verifique as configurações de firewall do seu PC.
+\n
+\nSe estiver a tentar transmitir pela Internet, instale o Moonlight Internet Hosting Tool no seu PC e execute o Internet Streaming Tester para verificar a conexão com a Internet do seu PC.</string>
+    <string name="nettest_text_failure">A conexão de rede atual do seu aparelho parece estar a bloquear o Moonlight. A transmissão pela Internet pode não funcionar enquanto estiver conectado a esta rede.
+\n
+\nAs seguintes portas de rede estão bloqueadas:
+\n</string>
+    <string name="nettest_text_blocked">A conexão de rede atual do seu aparelho está a bloquear o Moonlight. A transmissão pela Internet pode não funcionar enquanto estiver conectado a esta rede.</string>
+    <string name="wol_waking_msg">Pode levar alguns segundos até o seu PC acordar. Se isso não acontecer, verifique se ele está configurado corretamente para Wake-On-LAN.</string>
+    <string name="wol_fail">Falha ao enviar pacotes Wake-On-LAN</string>
+    <string name="unpair_success">Despareado com sucesso</string>
+    <string name="unpair_fail">Falha ao desparear</string>
+    <string name="title_decoding_error">Decodificador de Vídeo Crashou</string>
+    <string name="title_decoding_reset">Resetar Configurações de Vídeo</string>
+    <string name="message_decoding_error">Moonlight crashou devido a uma incompatibilidade com o decodificador de vídeo deste aparelho. Certifique-se de que o GeForce Experience esteja atualizado à versão mais recente no seu PC. Tente ajustar as configurações de transmissão se as falhas continuarem.</string>
+    <string name="unable_to_pin_shortcut">O seu launcher atual não permite a criação de atalhos fixados.</string>
+    <string name="video_decoder_init_failed">Falha ao iniciar o decodificador de vídeo. O seu aparelho pode não suportar a resolução ou taxa de quadros selecionada.</string>
+    <string name="frame_conversion_error">O PC host relatou um erro fatal de codificação de vídeo.
+\n
+\nTente desativar o modo HDR, alterar a resolução de streaming ou alterar a resolução do PC host.</string>
+    <string name="early_termination_error">Algo deu errado no seu PC ao iniciar a transmissão.
+\n
+\nCertifique-se de não ter nenhum conteúdo protegido por DRM aberto no seu PC. Também pode tentar reiniciar ele.
+\n
+\nSe o problema persistir, tente reinstalar os drivers da GPU e o GeForce Experience.</string>
+    <string name="conn_metered">Aviso: A sua conexão de rede atual é limitada!</string>
+    <string name="conn_client_latency">Latência média de decodificação de quadros:</string>
+    <string name="conn_client_latency_hw">latência do decodificador de hardware:</string>
+    <string name="conn_error_msg">Falha ao iniciar</string>
+    <string name="conn_terminated_title">Conexão Encerrada</string>
+    <string name="conn_terminated_msg">A conexão foi encerrada</string>
+    <string name="ip_hint">Endereço de IP do PC GeForce</string>
+    <string name="searching_pc">Procurando por PCs a executar o GameStream...
+\n
+\nCertifique-se de que o GameStream esteja ativado nas configurações do SHIELD do GeForce Experience.</string>
+    <string name="perf_overlay_renderingfps">Taxa de quadros renderizando: %1$.2f FPS</string>
+    <string name="perf_overlay_netdrops">Quadros dropados pela rede: %1$.2f%%</string>
+    <string name="perf_overlay_netlatency">Latência média da rede: %1$d ms (variação: %2$d ms)</string>
+    <string name="applist_menu_scut">Criar Atalho</string>
+    <string name="applist_refresh_msg">A recarregar apps…</string>
+    <string name="applist_refresh_error_msg">Falha ao obter a lista de apps</string>
+    <string name="applist_quit_app">Saindo</string>
+    <string name="applist_quit_success">Saiu com sucesso</string>
+    <string name="applist_quit_fail">Falha ao sair</string>
+    <string name="text_native_res_dialog">Os modos de resolução nativa não são oficialmente suportados pelo GeForce Experience, portanto, ele não definirá a resolução da ecrã do host. Precisará configurá-lo manualmente durante o jogo.
+\n
+\nSe optar por criar uma resolução personalizada no Painel de controle da NVIDIA para corresponder à resolução do seu aparelho, certifique-se de ter lido e entendido o aviso da NVIDIA sobre possíveis danos ao monitor, instabilidade do PC e outros problemas potenciais.
+\n
+\nNão nos responsabilizamos por quaisquer problemas resultantes da criação de uma resolução personalizada no seu PC.
+\n
+\nPor fim, o seu aparelho ou PC host pode não suportar transmissões na resolução nativa. Se não funcionar no seu aparelho, está sem sorte, infelizmente.</string>
+    <string name="suffix_seekbar_bitrate_mbps">Mbps</string>
+    <string name="title_audio_config_list">Configurações de som Surround</string>
+    <string name="title_checkbox_enable_audiofx">Ativar sistema de suporte à equalização</string>
+    <string name="title_checkbox_multi_controller">Detecção automática de gamepad</string>
+    <string name="title_seekbar_deadzone">Ajustar zona morta do analógico</string>
+    <string name="summary_checkbox_enable_audiofx">Permitir que efeitos de audio funcionem durante o streaming, pode acrescentar latência de audio</string>
+    <string name="summary_checkbox_xb1_driver">Ativa um driver USB integrado para aparelhos sem suporte nativo aos controles Xbox</string>
+    <string name="title_checkbox_usb_bind_all">Substituir o suporte nativo ao gamepad do Xbox</string>
+    <string name="summary_checkbox_usb_bind_all">Use o driver USB do Moonlight para todos os gamepads suportados, mesmo se houver suporte nativo ao controle Xbox</string>
+    <string name="title_checkbox_mouse_emulation">Emulação de rato pelo gamepad</string>
+    <string name="summary_checkbox_mouse_emulation">Segure o botão Start para mudar o gamepad ao modo de rato</string>
+    <string name="summary_checkbox_flip_face_buttons">Inverte os botões A/B e X/Y dos gamepads e controles de ecrã</string>
+    <string name="title_checkbox_absolute_mouse_mode">Modo de rato para área de trabalho remota</string>
+    <string name="summary_checkbox_absolute_mouse_mode">Isso pode alterar a aceleração do rato para se comportar mais naturalmente para uso em desktop remoto, mas é incompatível com muitos jogos.</string>
+    <string name="category_on_screen_controls_settings">Configurações de Controles de Ecrã</string>
+    <string name="title_checkbox_show_onscreen_controls">Mostrar controles no ecrã</string>
+    <string name="summary_checkbox_show_onscreen_controls">Ativa o controle virtual no ecrã de toque</string>
+    <string name="summary_only_l3r3">Esconde todos os botões virtuais exceto o L3 e R3</string>
+    <string name="dialog_title_reset_osc">Resetar Layout</string>
+    <string name="toast_reset_osc_success">Controles de ecrã redefinidos para o padrão</string>
+    <string name="dialog_title_osc_opacity">Mudar opacidade</string>
+    <string name="suffix_osc_opacity">%</string>
+    <string name="category_ui_settings">Configurações de Interface</string>
+    <string name="title_checkbox_enable_pip">Ativar modo Picture-in-Picture</string>
+    <string name="summary_checkbox_enable_pip">Permite que a transmissão seja visualizada (mas não controlada) enquanto usa outros apps</string>
+    <string name="summary_checkbox_small_icon_mode">Diminui o tamanho dos ícones permitindo que mais apps sejam visíveis no ecrã</string>
+    <string name="summary_checkbox_host_audio">Reproduz o áudio do computador e deste aparelho</string>
+    <string name="category_advanced_settings">Configurações Avançadas</string>
+    <string name="title_checkbox_reduce_refresh_rate">Permitir redução de taxa de atualização</string>
+    <string name="summary_checkbox_reduce_refresh_rate">Taxas menores de atualização do display podem gravar energia ao custo de latência de video adicional</string>
+    <string name="summary_checkbox_disable_warnings">Desativa as mensagens de aviso de conexão no ecrã durante a transmissão</string>
+    <string name="summary_disable_frame_drop">Talvez reduza o micro-stuttering em alguns aparelhos, mas pode aumentar a latência</string>
+    <string name="summary_video_format">Não sabe qual escolher? Use Automático. O HEVC é recomendado para a maioria dos dispositivos modernos e normalmente equilibra qualidade de imagem, largura de banda e HDR. O AV1 pode poupar largura de banda se for suportado pelas duas partes, mas pode ter maior latência de descodificação em alguns dispositivos. O H.264 tem a melhor compatibilidade, mas requer mais largura de banda e não suporta HDR.</string>
+    <string name="title_enable_hdr">Ativar HDR (Experimental)</string>
+    <string name="summary_full_range">Isso causará perda de detalhes em áreas claras e escuras se o seu aparelho não exibir corretamente todo o conteúdo de vídeo em cores.</string>
+    <string name="title_disable_frame_drop">Nunca dropar quadros</string>
+    <string name="title_enable_post_stream_toast">Mostrar aviso de latência após terminar a transmissão</string>
+    <string name="title_troubleshooting">Guia de solução de problemas</string>
+    <string name="summary_troubleshooting">Veja dicas para diagnosticar e corrigir problemas comuns de streaming</string>
+    <string name="resolution_360p">360p</string>
+    <string name="resolution_1080p">1080p</string>
+    <string name="audioconf_stereo">Stereo</string>
+    <string name="audioconf_51surround">5.1 Surround</string>
+    <string name="videoformat_auto">Automático (recomendado)</string>
+    <string name="title_frame_pacing">Ritmo de quadros</string>
+    <string name="pacing_smoothness">Fluidez em primeiro lugar (maior latência)</string>
+    <string name="summary_seekbar_deadzone">Nota: Alguns jogos podem impor uma zona morta maior do que o Moonlight está configurado para usar.</string>
+    <string name="dialog_text_reset_osc">Tem certeza de que deseja apagar o layout salvo dos controles de ecrã\?</string>
+    <string name="category_host_settings">Configurações de Host</string>
+    <string name="pacing_balanced_alt">Limitar FPS de saída (até à taxa de atualização)</string>
+    <string name="audioconf_71surround">7.1 Surround</string>
+    <string name="videoformat_hevcalways">Prefira HEVC</string>
+    <string name="error_404">GFE retornou um erro HTTP 404. Verifique se o seu PC tem uma GPU compatível. O uso do software de área de trabalho remota também pode causar esse erro. Tente reiniciar o seu computador ou reinstalar o GFE.</string>
+    <string name="message_decoding_reset">O decodificador de vídeo do seu aparelho continua crashando nas configurações de transmissão selecionadas. As suas configurações de transmissão foram redefinidas para o padrão.</string>
+    <string name="error_usb_prohibited">O acesso USB é proibido pelo administrador do seu aparelho. Verifique as suas configurações de Knox ou MDM.</string>
+    <string name="no_video_received_error">Nenhum vídeo recebido do host.</string>
+    <string name="no_frame_received_error">A sua conexão de rede não está funcionando bem. Reduza a configuração da taxa de bits do vídeo ou tente uma conexão mais rápida.</string>
+    <string name="check_ports_msg">Verifique o firewall e permita a(s) seguinte(s) para porta(s):</string>
+    <string name="conn_hardware_latency">Latência média de decodificação de hardware:</string>
+    <string name="conn_starting">Iniciando</string>
+    <string name="conn_error_title">Erro de Conexão</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+    <string name="lost_connection">Conexão perdida com o PC</string>
+    <string name="title_details">Detalhes</string>
+    <string name="help">Ajuda</string>
+    <string name="delete_pc_msg">Tem certeza de que deseja apagar este PC\?</string>
+    <string name="poor_connection_msg">Conexão ruim com o PC</string>
+    <string name="slow_connection_msg">Conexão lenta com o PC
+\nReduza sua taxa de bits</string>
+    <string name="perf_overlay_streamdetails">Transmissão: %1$s %2$.2f FPS</string>
+    <string name="perf_overlay_decoder">Decodificador: %1$s</string>
+    <string name="perf_overlay_incomingfps">Taxa de quadros recebidos pela rede:: %1$.2f FPS</string>
+    <string name="perf_overlay_dectime">Tempo médio de decodificação: %1$.2f ms</string>
+    <string name="applist_connect_msg">Conectando ao PC…</string>
+    <string name="applist_menu_resume">Retomar Sessão</string>
+    <string name="applist_menu_quit">Sair da Sessão</string>
+    <string name="applist_menu_quit_and_start">Sair do Jogo Atual e Iniciar</string>
+    <string name="applist_menu_cancel">Cancelar</string>
+    <string name="applist_menu_details">Ver Detalhes</string>
+    <string name="applist_menu_tv_channel">Adicionar ao Canal</string>
+    <string name="applist_menu_hide_app">Esconder app</string>
+    <string name="applist_refresh_title">Lista de apps</string>
+    <string name="applist_refresh_error_title">Erro</string>
+    <string name="applist_quit_confirmation">Tem certeza de que deseja sair da app em execução\? Todos os dados não salvos serão perdidos.</string>
+    <string name="applist_details_id">ID do App:</string>
+    <string name="title_add_pc">Adicionar PC Manualmente</string>
+    <string name="msg_add_pc">Conectando ao PC…</string>
+    <string name="addpc_success">Computador adicionado com sucesso</string>
+    <string name="addpc_unknown_host">Não foi possível encontrar o PC. Certifique-se de que não cometeu um erro de digitação no endereço.</string>
+    <string name="addpc_enter_ip">Deve inserir um endereço de IP</string>
+    <string name="addpc_wrong_sitelocal">Esse endereço não parece certo. Deve usar o endereço de IP público do seu roteador para transmitir pela Internet.</string>
+    <string name="category_basic_settings">Configurações Básicas</string>
+    <string name="title_resolution_list">Resolução</string>
+    <string name="summary_resolution_list">Aumente para melhorar a clareza da imagem. Diminua para melhor desempenho em aparelhos de baixo custo e redes mais lentas.</string>
+    <string name="title_native_res_dialog">Alerta de Resolução Nativa</string>
+    <string name="title_fps_list">Taxa de quadros por segundo</string>
+    <string name="title_seekbar_bitrate">Taxa de bits</string>
+    <string name="summary_seekbar_bitrate">Uma taxa de bits mais alta melhora a qualidade da imagem, mas usa mais largura de banda; uma taxa mais baixa é melhor para redes lentas ou instáveis. Se a transmissão travar, reduza-a primeiro e aumente-a quando a rede estiver estável, mas a imagem continuar pouco nítida; para 1080p60, comece com cerca de 10–20 Mbps.</string>
+    <string name="title_checkbox_stretch_video">Esticar vídeo ao ecrã cheio</string>
+    <string name="resolution_prefix_native">Nativa</string>
+    <string name="category_audio_settings">Configurações de Áudio</string>
+    <string name="summary_audio_config_list">Ativa o som Surround 5.1 ou 7.1 para sistemas de home theater</string>
+    <string name="category_input_settings">Configurações de Controles</string>
+    <string name="title_checkbox_touchscreen_trackpad">Usar o ecrã como um trackpad</string>
+    <string name="summary_checkbox_touchscreen_trackpad">Se ativado, o ecrã sensível ao toque funciona como um trackpad. Se desativado, o ecrã controla diretamente o cursor do rato.</string>
+    <string name="summary_checkbox_multi_controller">Desmarque esta opção para forçar o gamepad a estar sempre presente</string>
+    <string name="title_checkbox_vibrate_osc">Ativar vibração</string>
+    <string name="summary_checkbox_vibrate_osc">Vibra o seu aparelho para emular rumble nos controles de ecrã</string>
+    <string name="title_only_l3r3">Mostrar somente L3 e R3</string>
+    <string name="title_reset_osc">Limpar o layout salvo dos controles de ecrã</string>
+    <string name="summary_reset_osc">Redefine todos os controles no ecrã para tamanho e posição padrão dele</string>
+    <string name="summary_osc_opacity">Deixe os controles de ecrã mais/menos transparentes</string>
+    <string name="title_language_list">Idioma</string>
+    <string name="summary_language_list">Idioma para ser usado no Moonlight</string>
+    <string name="title_checkbox_small_icon_mode">Mostrar ícones menores</string>
+    <string name="summary_checkbox_enable_sops">Permitir que o GFE modifique as configurações do jogo para otimizar a transmissão</string>
+    <string name="title_checkbox_host_audio">Reproduzir áudio no PC</string>
+    <string name="title_checkbox_disable_warnings">Desativar mensagens de alerta</string>
+    <string name="title_video_format">Mudar configurações do HEVC</string>
+    <string name="summary_enable_hdr">Transmita HDR quando o jogo e a GPU do PC suportarem. O HDR requer uma GPU da série GTX 1000 ou posterior.</string>
+    <string name="nettest_title_done">Teste de Internet Completo</string>
+    <string name="nettest_text_inconclusive">O teste de rede não pôde ser executado porque nenhum dos servidores de teste de conexão do Moonlight estava acessível. Verifique a sua conexão com a Internet ou tente novamente mais tarde.</string>
+    <string name="pairing">A parear…</string>
+    <string name="pair_pc_offline">Esse computador está offline</string>
+    <string name="pair_pc_ingame">Esse computador está atualmente num jogo. Deve fechar o jogo antes de parear.</string>
+    <string name="pair_pairing_msg">Insira o seguinte PIN no PC de destino:</string>
+    <string name="pair_incorrect_pin">PIN incorreto</string>
+    <string name="pair_already_in_progress">Pareamento já em andamento</string>
+    <string name="wol_pc_online">Esse computador está disponível</string>
+    <string name="wol_no_mac">Não foi possível acordar o PC porque o GFE não enviou um endereço MAC</string>
+    <string name="wol_waking_pc">Acordando o PC…</string>
+    <string name="unpairing">Despareando…</string>
+    <string name="unpair_error">Aparelho não pareado</string>
+    <string name="error_pc_offline">Esse computador está indisponível</string>
+    <string name="error_manager_not_running">O serviço ComputerManager não está em execução. Aguarde alguns segundos ou reinicie a app..</string>
+    <string name="error_unknown_host">Falha ao encontrar o host</string>
+    <string name="title_setup_guide">Guia de configuração</string>
+    <string name="title_full_range">Forçar vídeo de gama completa de cores (Experimental)</string>
+    <string name="conn_establishing_title">Estabelecendo Conexão</string>
+    <string name="conn_establishing_msg">Iniciando a conexão</string>
+    <string name="addpc_fail">Não foi possível conectar ao computador especificado. Certifique-se de que as portas necessárias sejam permitidas pelo firewall.</string>
+    <string name="summary_fps_list">Aumente para uma transmissão de vídeo mais suave. Diminua para melhor desempenho em aparelhos de baixo custo.</string>
+    <string name="suffix_seekbar_deadzone">%</string>
+    <string name="title_checkbox_xb1_driver">Driver de gamepad USB Xbox 360/One</string>
+    <string name="title_checkbox_enable_sops">Otimizar configurações de jogo</string>
+    <string name="summary_enable_post_stream_toast">Exibe uma mensagem com informações de latência após o término da transmissão</string>
+    <string name="category_help">Ajuda</string>
+    <string name="summary_setup_guide">Veja instruções sobre como configurar o seu PC para streaming</string>
+    <string name="resolution_1440p">1440p</string>
+    <string name="resolution_4k">4K</string>
+    <string name="pacing_latency">Baixa latência (resposta mais rápida)</string>
+    <string name="title_checkbox_mouse_nav_buttons">Ativar os botões de voltar e avançar do rato</string>
+    <string name="summary_checkbox_mouse_nav_buttons">Ativar esta opção pode bugar o clique com o botão direito em alguns aparelhos com bugs</string>
+    <string name="title_checkbox_flip_face_buttons">Inverter botões</string>
+    <string name="title_privacy_policy">Política de privacidade</string>
+    <string name="summary_privacy_policy">Veja a política de privacidade do Moonlight</string>
+    <string name="resolution_480p">480p</string>
+    <string name="resolution_720p">720p</string>
+    <string name="summary_frame_pacing">Escolha como as imagens de vídeo são sincronizadas. O ritmo preciso pode usar as marcas temporais de apresentação do vídeo (PTS) e é recomendado para a maioria dos dispositivos.</string>
+    <string name="analogscroll_none">Nenhum (ambos os sticks movem o rato)</string>
+    <string name="analogscroll_right">Stick analógico direito</string>
+    <string name="analogscroll_left">Stick analógico esquerdo</string>
+    <string name="title_analog_scrolling">Usar um stick analógico para fazer scroll</string>
+    <string name="summary_analog_scrolling">Selecciona um stick analógico para fazer scroll quando a emulação de rato está ativada</string>
+
+    <!-- Missing translations added -->
+    <string name="no_app_found_for_streaming">Nenhuma app encontrada para streaming</string>
+    <string name="error_interrupted">A operação foi interrompida</string>
+    <string name="error_code_prefix">Código de erro:</string>
+    <string name="notification_icon">Ícone de notificação</string>
+    <string name="copy_content">Copiar Conteúdo</string>
+    <string name="copy_success">Conteúdo copiado para a área de transferência</string>
+    <string name="copy_details">Copiar Detalhes</string>
+    <string name="perf_overlay_hostprocessinglatency">Latência de processamento do host min/max/média: %1$.1f/%2$.1f/%3$.1f ms</string>
+    <string name="perf_overlay_hidden">FECHAR</string>
+    <string name="perf_overlay_floating">SUSPENSÃO</string>
+    <string name="perf_overlay_locked">Fixo</string>
+    <string name="applist_menu_start_with_vdd">Iniciar com display virtual</string>
+    <string name="applist_menu_start_with_last_settings">Iniciar com últimas configurações</string>
+    
+    <!-- Game menu -->
+    <string name="game_menu_toggle_keyboard">Alternar teclado na tela</string>
+    <string name="game_menu_toggle_performance_overlay">Alternar overlay de desempenho</string>
+    <string name="game_menu_toggle_virtual_controller">Controlador virtual</string>
+    <string name="game_menu_toggle_host_keyboard">Alternar teclado do host</string>
+    <string name="game_menu_toggle_all_keyboard">Alternar teclado do PC</string>
+    <string name="game_menu_toggle_mouse_on">Ativar emulação de rato pelo controlador</string>
+    <string name="game_menu_toggle_mouse_off">Desativar emulação de rato pelo controlador</string>
+    <string name="game_menu_disconnect">Desconectar</string>
+    <string name="game_menu_disconnect_and_quit">Desconectar e sair</string>
+    <string name="game_menu_cancel">Cancelar</string>
+    <string name="game_menu_send_keys">Enviar tecla(s) especial</string>
+    <string name="game_menu_send_keys_esc">Enviar ESC (Menu)</string>
+    <string name="game_menu_send_keys_f11">Enviar F11 (Alternar tela cheia)</string>
+    <string name="game_menu_send_keys_ctrl_v">Enviar CTRL + V (Colar)</string>
+    <string name="game_menu_send_keys_win">Enviar WIN (Menu Iniciar)</string>
+    <string name="game_menu_send_keys_win_d">Enviar WIN + D (Área de trabalho)</string>
+    <string name="game_menu_send_keys_win_g">Enviar WIN + G (Xbox Game Bar)</string>
+    <string name="game_menu_send_keys_shift_tab">Enviar SHIFT + TAB (Steam Overlay)</string>
+    <string name="game_menu_send_keys_alt_home">Enviar ALT + HOME (Alternar RTSS)</string>
+    <string name="game_menu_adjust_bitrate">Ajustar taxa de bits</string>
+    <string name="game_menu_bitrate_custom">Taxa de bits personalizada</string>
+    <string name="game_menu_bitrate_adjustment_success">Taxa de bits ajustada com sucesso para %d Mbps</string>
+    <string name="game_menu_bitrate_adjustment_failed">Falha ao ajustar taxa de bits</string>
+    <string name="game_menu_ok">OK</string>
+    <string name="game_menu_bitrate_range">Intervalo de taxa de bits:</string>
+    <string name="game_menu_bitrate_range_value">0.5 - 200 Mbps</string>
+    
+    <!-- Resolution settings -->
+    <string name="title_seekbar_scale">Escala de resolução do host</string>
+    <string name="summary_seekbar_scale">A resolução solicitada ao host é equivalente à resolução base do cliente × fator de escala. Isso alterará a precisão do material de renderização do jogo no host (streaming de super resolução).</string>
+    <string name="fps_suffix_fps">FPS</string>
+    <string name="title_custom_resolutions">Resoluções personalizadas</string>
+    <string name="width_hint">ex: 1920</string>
+    <string name="height_hint">ex: 1080</string>
+    <string name="resolution_already_exists">Esta resolução já existe</string>
+    
+    <!-- Audio settings -->
+    <string name="title_checkbox_enable_spatializer">Ativar áudio espacial (Android 13+)</string>
+    <string name="summary_checkbox_enable_spatializer">Ativa experiência de áudio 3D imersiva usando o espacializador do Android. Requer Android 13+ e dispositivo de saída de áudio compatível.</string>
+    <string name="title_checkbox_control_only">Modo somente controle</string>
+    <string name="summary_checkbox_control_only">Estabelecer apenas conexão de controle sem streams de vídeo e áudio. Útil para controle de entrada remoto apenas.</string>
+    <string name="title_checkbox_enable_mic">Ativar microfone</string>
+    <string name="summary_checkbox_enable_mic">Enviar o áudio do microfone deste dispositivo para o host. Requer o Foundation Sunshine 2025.0720 ou posterior.</string>
+    <string name="title_list_mic_initial_state">Estado inicial do microfone</string>
+    <string name="summary_list_mic_initial_state">Escolha o estado do microfone ao iniciar cada transmissão.</string>
+    <string name="mic_initial_state_off">Desligado</string>
+    <string name="mic_initial_state_on">Ligado</string>
+    <string name="mic_initial_state_follow_last">Seguir o último estado</string>
+    <string name="title_seekbar_mic_bitrate">Taxa de bits do microfone</string>
+    <string name="summary_seekbar_mic_bitrate">Ajustar a qualidade de áudio do redirecionamento de microfone.</string>
+    <string name="suffix_seekbar_mic_bitrate_kbps">kbps</string>
+    <string name="title_list_mic_icon_color">Cor do ícone do microfone</string>
+    <string name="summary_list_mic_icon_color">Escolha o esquema de cores para o ícone do botão do microfone</string>
+    
+    <!-- Gamepad settings -->
+    <string name="category_gamepad_settings">Configurações de gamepad</string>
+    <string name="title_seekbar_vibrate_fallback_strength">Ajustar intensidade da vibração emulada</string>
+    <string name="summary_seekbar_vibrate_fallback_strength">Amplificar ou reduzir a intensidade da vibração no seu dispositivo</string>
+    <string name="suffix_seekbar_vibrate_fallback_strength">%</string>
+    <string name="title_checkbox_enable_start_key_menu">Ações ao pressionar Start longamente</string>
+    <string name="summary_checkbox_enable_start_key_menu">Segure Start para abrir a roda de ações: incline o analógico ou o direcional até um dos oito itens e solte para executá-lo, ou continue apontando e solte Start. Solto no centro, nada é executado. Desative para desativar este atalho.</string>
+    <string name="title_checkbox_gamepad_touchpad_as_mouse">Sempre controlar rato com touchpad</string>
+    <string name="summary_checkbox_gamepad_touchpad_as_mouse">Força a entrada do touchpad do gamepad a controlar o rato do host.</string>
+    <string name="title_checkbox_gamepad_motion_sensors">Permitir uso de sensores de movimento do gamepad</string>
+    <string name="summary_checkbox_gamepad_motion_sensors">Permite que hosts suportados solicitem dados do sensor de movimento.</string>
+    <string name="title_checkbox_gamepad_motion_fallback">Emular suporte a sensor de movimento do gamepad</string>
+    <string name="summary_checkbox_gamepad_motion_fallback">Usa os sensores de movimento integrados do seu dispositivo se os sensores do gamepad não forem suportados.</string>
+    
+    <!-- Input settings -->
+    <string name="title_checkbox_sync_touch_event_with_display">Sincronizar evento de toque com atualização de tela</string>
+    <string name="summary_checkbox_sync_touch_event_with_display">Se ativado, o evento de toque será sincronizado com a taxa de atualização da tela, como 60Hz.</string>
+    <string name="title_seekbar_long_press_flat_region">Região plana para eliminação de tremor de pressão longa</string>
+    <string name="summary_seekbar_long_press_flat_region">Funciona para toda a tela. Aumente para maior região plana de pressão longa.</string>
+    <string name="suffix_seekbar_flat_region_pixels">pixels</string>
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Ativar alternância de teclado no modo de toque multiponto</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">\t</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Dedos para tocar</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Número mínimo de dedos para tocar para alternar o teclado na tela local no modo de toque multiponto.</string>
+    <string name="suffix_seekbar_keyboard_toggle_fingers_native_touch"> </string>
+    <string name="title_checkbox_enable_esc_menu">Permitir tecla personalizada para abrir menu de retorno</string>
+    <string name="summary_checkbox_enable_esc_menu">Quando ativado, pressionar duas vezes a tecla selecionada abre o menu de retorno do stream</string>
+    <string name="title_list_esc_menu_key">Tecla de ativação do menu de retorno</string>
+    <string name="summary_list_esc_menu_key">Escolha qual tecla abrirá o menu de retorno quando pressionada duas vezes</string>
+    
+    <!-- Enhanced touch settings -->
+    <string name="category_enhanced_touch_settings">Toque multiponto aprimorado</string>
+    <string name="title_checkbox_enable_enhanced_touch">Ativar toque aprimorado</string>
+    <string name="summary_checkbox_enable_enhanced_touch">\t</string>
+    <string name="title_checkbox_enhanced_touch_on_which_side">Inverter zona de toque aprimorado</string>
+    <string name="summary_checkbox_enhanced_touch_on_which_side">Inverter zona de toque aprimorado para a esquerda (padrão: lado direito da tela)</string>
+    <string name="title_enhanced_touch_zone_divider">Divisor de zona de toque aprimorado</string>
+    <string name="summary_enhanced_touch_zone_divider" formatted="false">Define onde dividir as zonas de toque nativo e aprimorado</string>
+    <string name="dialog_title_enhanced_touch_zone_divider" formatted="false">Menos de 50% significa dividir de um ponto à esquerda, mais de 50% significa direita</string>
+    <string name="suffix_enhanced_touch_zone_divider">%</string>
+    <string name="title_pointer_velocity_factor">Fator de velocidade do ponteiro</string>
+    <string name="summary_pointer_velocity_factor" formatted="false">Definir fator de velocidade do ponteiro para zona de toque aprimorado. Defina 100% para desativar</string>
+    <string name="dialog_title_pointer_velocity_factor">Definir fator de velocidade do ponteiro para zona de toque aprimorado. Defina 100% para desativar</string>
+    <string name="suffix_pointer_velocity_factor">%</string>
+    <string name="title_fixed_x_velocity">Definir velocidade X fixa (horizontal)</string>
+    <string name="summary_fixed_x_velocity">Definir velocidade X fixa (horizontal). Defina 0 para desativar.</string>
+    <string name="dialog_title_fixed_x_velocity">Definir velocidade X fixa (horizontal) em pixels. Defina 0 para desativar.</string>
+    <string name="suffix_fixed_x_velocity">pixels</string>
+    
+    <!-- On-screen controls -->
+    <string name="title_show_guide_button">Mostrar botão guia</string>
+    <string name="summary_show_guide_button">Mostrar o botão guia na tela</string>
+    
+    <!-- UI settings -->
+    <string name="title_checkbox_enable_background_audio">Modo de áudio em segundo plano</string>
+    <string name="summary_checkbox_enable_background_audio">Ocultar toda a janela e reproduzir áudio em segundo plano, permitindo usar outros apps enquanto ouve</string>
+    <string name="title_checkbox_resume_stream">Retomar stream automaticamente</string>
+    <string name="summary_checkbox_resume_stream">Retomar automaticamente o stream ao retornar ao Moonlight do segundo plano</string>
+    
+    <!-- Host settings -->
+    <string name="title_screen_combination_mode">Combinação de ecrãs</string>
+    <string name="summary_screen_combination_mode">Controlo de ecrãs do Foundation Sunshine</string>
+    <string name="screen_combination_mode_dialog_subtitle">Aplica-se ao controlo de ecrãs do Foundation Sunshine</string>
+    <string name="screen_mode_host_default">Seguir anfitrião</string>
+    <string name="screen_mode_no_operation">Sem ação</string>
+    <string name="screen_mode_auto_activate">Ativar</string>
+    <string name="screen_mode_primary_streaming">Principal</string>
+    <string name="screen_mode_secondary_streaming">Secundário</string>
+    <string name="screen_mode_exclusive_streaming">Exclusivo</string>
+    <string name="screen_mode_host_default_desc">Usa a definição do anfitrião Sunshine sem a substituir.</string>
+    <string name="screen_mode_no_operation_desc">Mantém a disposição atual dos ecrãs.</string>
+    <string name="screen_mode_auto_activate_desc">Ativa o ecrã selecionado para streaming.</string>
+    <string name="screen_mode_primary_streaming_desc">Ativa o ecrã selecionado e define-o como principal.</string>
+    <string name="screen_mode_secondary_streaming_desc">Mantém o ecrã físico como principal e usa o ecrã Foundation como secundário.</string>
+    <string name="screen_mode_exclusive_streaming_desc">Usa apenas o ecrã selecionado e desativa os outros ecrãs.</string>
+    
+    <!-- Advanced settings -->
+    <string name="title_enable_hdr_high_brightness">Ativar HDR com alto brilho</string>
+    <string name="summary_enable_hdr_high_brightness">Forçar brilho máximo da tela quando o streaming HDR estiver ativado</string>
+    <string name="title_enable_perf_overlay">Mostrar estatísticas de desempenho durante streaming</string>
+    <string name="summary_enable_perf_overlay">Exibir informações de desempenho do stream em tempo real durante o streaming</string>
+    <string name="title_perf_overlay_orientation">Orientação do overlay de desempenho</string>
+    <string name="summary_perf_overlay_orientation">Escolha a orientação de exibição para estatísticas de desempenho</string>
+    <string name="title_perf_overlay_position">Posição do overlay de desempenho</string>
+    <string name="summary_perf_overlay_position">Escolha superior/inferior para orientação horizontal, ou quatro posições de canto para vertical</string>
+    <string name="title_perf_overlay_display_items">Itens de exibição do overlay de desempenho</string>
+    <string name="summary_perf_overlay_display_items">Selecionar itens de informação para exibir no overlay de desempenho</string>
+    <string name="title_checkbox_lock_screen_after_disconnect">Bloquear tela ao desconectar e sair do stream</string>
+    <string name="summary_checkbox_lock_screen_after_disconnect">Bloquear automaticamente a tela do dispositivo após desconectar e sair do stream</string>
+    <string name="title_checkbox_swap_quit_and_disconnect">Alternar função do botão \"Sair\"</string>
+    <string name="summary_checkbox_swap_quit_and_disconnect">Quando ativado, o botão \"Sair\" desconectará sem fechar a app</string>
+    <string name="mic_stats_continuity">Continuidade de áudio: %1$.1f%% (Capturado:%2$d Codificado:%3$d Enviado:%4$d Descartado:%5$d)</string>
+    
+    <!-- About -->
+    <string name="title_about_mode">Sobre</string>
+    <string name="summary_about_mode">Ver informações da app e detalhes do projeto</string>
+    <string name="about_dialog_description">Moonlight V+ é um cliente aprimorado construído para Foundation Sunshine, proporcionando a melhor experiência de streaming de jogos.</string>
+    <string name="about_dialog_project_info">Baseado no projeto de código aberto Moonlight-Android, criado pela comunidade Foundation</string>
+    <string name="about_dialog_thanks">Obrigado por escolher o Moonlight V+! Se você achar útil, por favor dê-nos uma estrela no GitHub ⭐</string>
+    <string name="about_dialog_github">GitHub</string>
+    <string name="about_dialog_qq">Entrar no grupo QQ</string>
+    <string name="about_dialog_close">Fechar</string>
+    <string name="check_for_updates">Verificar atualizações</string>
+    <string name="summary_check_for_updates">Verificar se há uma nova versão disponível</string>
+    
+    <!-- Toasts -->
+    <string name="toast_controller_type_changed">O tipo de gamepad pode ter mudado devido à emulação do sensor de movimento</string>
+    
+    <!-- Video format -->
+    <string name="videoformat_av1always">Preferir AV1 (Experimental)</string>
+    <string name="videoformat_h264always">Preferir H.264</string>
+    <string name="pacing_experimental_low_latency">Latência ultrabaixa (experimental)</string>
+    <string name="pacing_precise_sync">Ritmo de frames preciso (recomendado)</string>
+    
+    <!-- Microphone -->
+    <string name="mic_button">Microfone</string>
+    <string name="mic_enabled">Microfone ativado</string>
+    <string name="mic_disabled">Microfone desativado</string>
+    <string name="mic_permission_required">Permissão de microfone necessária</string>
+    
+    <!-- Screen position settings -->
+    <string name="category_screen_position_settings">Configurações de tela</string>
+    <string name="title_screen_position">Posição da tela</string>
+    <string name="summary_screen_position">Escolha a posição da tela ao usar resolução não tela cheia</string>
+    <string name="title_screen_offset_x">Deslocamento horizontal</string>
+    <string name="summary_screen_offset_x">Deslocamento horizontal da tela</string>
+    <string name="title_screen_offset_y">Deslocamento vertical</string>
+    <string name="summary_screen_offset_y">Deslocamento vertical da tela</string>
+    
+    <!-- Crown features -->
+    <string name="category_crown_features">Área de recursos Crown</string>
+    <string name="title_crown_super_features">Super recursos Crown</string>
+    <string name="summary_crown_super_features">Uma solução de botões virtuais na tela. Alterne os botões na tela, as ações rápidas, o modo de toque e as configurações de vibração como perfis nomeados.</string>
+    <string name="summary_export_super_config">Exportar arquivo de configuração de botões personalizados e configurações de streaming</string>
+    <string name="title_import_super_config">Importar configuração</string>
+    <string name="summary_import_super_config">Importar arquivo de configuração de botões personalizados e configurações de streaming</string>
+    <string name="summary_merge_super_config">Mesclar novos botões de configuração na configuração existente</string>
+    <string name="crown_toggle_button">Crown</string>
+    <string name="crown_mode_normal">Modo normal</string>
+    <string name="crown_mode_crown">Modo Crown</string>
+    <string name="crown_switch_to_normal">Mudar para modo normal</string>
+    <string name="crown_switch_to_crown">Mudar para modo Crown</string>
+    <string name="game_menu_crown_function">Função Crown</string>
+    <string name="game_menu_toggle_elements_visibility">Mostrar/Ocultar teclas virtuais</string>
+    <string name="game_menu_configure_crown_function">Configurar função Crown</string>
+    <string name="toast_elements_visible">Botão virtual exibido</string>
+    <string name="toast_elements_hidden">Botão virtual oculto</string>
+    <string name="toast_back_key_menu_switch_1">A configuração da função crown foi encerrada</string>
+    <string name="toast_back_key_menu_switch_2">Entrou na configuração da função crown</string>
+    <string name="game_menu_edit_mode">Editar disposição dos botões</string>
+    <string name="game_menu_configure_settings">Alternar configuração</string>
+    
+    <!-- External display -->
+    <string name="title_use_external_display">Usar display externo</string>
+    <string name="summary_use_external_display">Se um display externo estiver conectado, exibir o stream no display externo</string>
+    
+    <!-- Background image API -->
+    <string name="title_background_image_api">API de imagem de fundo</string>
+    <string name="summary_background_image_api">Insira uma API de imagem de fundo personalizada ou URL de imagem única. Deixe vazio para ver imagens aleatórias</string>
+    <string name="dialog_title_background_image_api">API de imagem de fundo</string>
+    <string name="dialog_message_background_image_api">Por favor, insira a API de imagem completa</string>
+    
+    <!-- Local image picker -->
+    <string name="title_local_image_picker">Selecionar imagem local</string>
+    <string name="summary_local_image_picker">Escolher uma imagem da sua galeria como fundo</string>
+    
+    <!-- Reset background image -->
+    <string name="title_reset_background_image">Redefinir imagem de fundo</string>
+    <string name="summary_reset_background_image">Restaurar imagem de fundo padrão (imagem aleatória da API)</string>
+    
+    <!-- Reverse resolution -->
+    <string name="title_checkbox_reverse_resolution">Inverter resolução</string>
+    <string name="summary_checkbox_reverse_resolution">Ative apenas quando a orientação da imagem ou a largura e altura estiverem incorretas; pode entrar em conflito com Seguir rotação da tela.</string>
+    <string name="title_checkbox_rotable_screen">Seguir rotação da tela</string>
+    <string name="summary_checkbox_rotable_screen">Sincroniza automaticamente o layout do streaming quando o dispositivo alterna entre orientação retrato e paisagem.</string>
+    
+    <!-- Moonlight V+ PC download -->
+    <string name="title_moonlight_vplus_pc_download">Download do Moonlight V+ PC</string>
+    
+    <!-- Analytics settings -->
+    <string name="title_enable_analytics">Ativar análise</string>
+    <string name="summary_enable_analytics">Ajude a melhorar a app compartilhando estatísticas de uso anônimas</string>
+    
+    <!-- Tips -->
+    <string name="tip_esc_exit">💡 Dica: Use o botão \"Sair\" para sair rapidamente e completamente do stream, restaurando sua tela ao estado pré-stream~</string>
+    <string name="tip_double_tap_mouse">💡 Dica: mantenha premida a área vazia no topo da lista de computadores para guardar a imagem de fundo atual.</string>
+    <string name="tip_long_press_controller">💡 Dica: Pressione longamente uma app para escolher streaming com display virtual, super conveniente!</string>
+    <string name="tip_volume_keys">💡 Dica: Usar WiFi 5GHz proporciona uma experiência melhor, velocidade ultra rápida~</string>
+    <string name="tip_wallpaper_change">💡 Dica: A opção da API de papel de parede pode definir a API para fontes de papel de parede aleatórias, ou um endereço de imagem único</string>
+    <string name="tip_5ghz_wifi">💡 Dica: Usar o modo de taxa de quadros \"Equilibrado\" oferece o melhor equilíbrio entre taxa de quadros e latência, perfeito!</string>
+    <string name="tip_close_apps">💡 Dica: Ativar HDR proporciona melhor desempenho de cores e contraste.</string>
+    <string name="tip_home_saves">💡 Dica: Os 5 pequenos tubarões na página inicial podem salvar e trocar rapidamente configurações de streaming~</string>
+    <string name="tip_hdr_colors">💡 Dica: Ajustar a resolução pode equilibrar qualidade e desempenho, encontre as configurações perfeitas~</string>
+    <string name="tip_touch_modes">💡 Dica: Você pode trocar os modos de toque no menu do jogo. Toque multiponto aprimorado é adequado para jogos móveis, modo trackpad é ótimo para trabalho de escritório.</string>
+    <string name="tip_custom_keys">💡 Dica: Você pode adicionar combinações de teclas personalizadas, como Ctrl+Shift+Esc para abrir rapidamente o Gerenciador de Tarefas~</string>
+    <string name="tip_performance_overlay">💡 Dica: personalize a sobreposição de desempenho e seus gestos no menu do jogo.</string>
+    <string name="tip_audio_config">💡 Dica: Ativar Dolby Atmos ou DTS:X proporciona uma experiência de áudio mais imersiva~</string>
+    <string name="tip_external_display">💡 Dica: Ao conectar um display externo, você pode escolher exibir o stream no display externo nas configurações~</string>
+    <string name="tip_virtual_display">💡 Dica: A função de display virtual pode criar espaços de exibição independentes, especialmente adequada para cenários de multitarefa~</string>
+    <string name="tip_dynamic_bitrate">💡 Dica: Ao usar decodificadores HEVC ou AV1, você pode ajustar a taxa de bits durante o streaming sem sair~</string>
+    <string name="tip_cards_show">💡 Dica: Você pode editar os cartões de função exibidos no menu do jogo. Cartões desnecessários podem ser ocultados~</string>
+    
+    <!-- Touch mode switch menu -->
+    <string name="game_menu_switch_touch_mode">Método de controle</string>
+    <string name="game_menu_control">Controle</string>
+    <string name="game_menu_touch_mode_enhanced">Toque direto</string>
+    <string name="game_menu_touch_mode_classic">Rato com um dedo</string>
+    <string name="game_menu_touch_mode_trackpad">Touchpad</string>
+    <string name="game_menu_touch_mode_enhanced_short">Toque</string>
+    <string name="game_menu_touch_mode_classic_short">Rato</string>
+    <string name="game_menu_touch_mode_trackpad_short">Pad</string>
+    <string name="game_menu_touch_mode_native_mouse_short">Ext.</string>
+    <string name="game_menu_touch_mode_ds5_short">DS5</string>
+    <string name="game_menu_local_cursor_rendering">Cursor local de baixa latência</string>
+    <string name="game_menu_touch_mode_native_mouse">Rato externo</string>
+    <string name="game_menu_touch_mode_enhanced_summary">Toque diretamente no ecrã do anfitrião; suporta multitoque</string>
+    <string name="game_menu_touch_mode_classic_summary">A posição tocada controla diretamente o rato</string>
+    <string name="game_menu_touch_mode_trackpad_summary">Deslize como num touchpad; usa o cursor compatível do anfitrião por predefinição</string>
+    <string name="title_local_cursor_rendering">Cursor local de baixa latência</string>
+    <string name="summary_local_cursor_rendering">Segue apenas este touchpad; desative-o ao usar o rato do anfitrião ou o Steam Input, ou ao jogar jogos FPS.</string>
+    <string name="game_menu_touch_mode_native_mouse_summary">Para ratos Bluetooth, USB e touchpads de teclado</string>
+    <string name="game_menu_current_selection">Atual: %1$s</string>
+    <string name="game_menu_trackpad_double_click_drag">Toque duas vezes e mantenha para arrastar</string>
+    <string name="game_menu_trackpad_tap_behavior">Toque com um dedo</string>
+    <string name="game_menu_option_enabled">Ativado</string>
+    <string name="game_menu_option_disabled">Desativado</string>
+    <string name="game_menu_toggle_remote_mouse_summary">Mostrar ou ocultar o rato remoto do anfitrião</string>
+    <string name="toast_local_cursor_fallback">A usar um modo de cursor compatível para este anfitrião</string>
+    <string name="toast_local_cursor_enabled">Cursor local de baixa latência ativado</string>
+    <string name="toast_local_cursor_disabled">Cursor local de baixa latência desativado</string>
+    <string name="toast_touch_mode_enhanced_on">Toque multiponto aprimorado ativado</string>
+    <string name="toast_touch_mode_classic_on">Modo de rato clássico ativado</string>
+    <string name="toast_touch_mode_trackpad_on">Modo trackpad ativado</string>
+    <string name="toast_touch_mode_native_mouse_on">Ponteiro de rato nativo ativado</string>
+    
+    <!-- Mouse mode preset -->
+    <string name="title_list_native_mouse_mode_preset">Predefinição do método de controle</string>
+    <string name="summary_list_native_mouse_mode_preset">Escolha como pretende controlar o anfitrião</string>
+    <string name="native_mouse_mode_preset_enhanced">Toque direto</string>
+    <string name="native_mouse_mode_preset_classic">Rato com um dedo</string>
+    <string name="native_mouse_mode_preset_trackpad">Touchpad</string>
+    <string name="native_mouse_mode_preset_native">Rato externo</string>
+    <string name="toast_preset_applied">Predefinição aplicada: %s</string>
+    
+    <!-- Custom special keys -->
+    <string name="game_menu_add_custom_key">Adicionar botão personalizado</string>
+    <string name="game_menu_delete_custom_key">Excluir botão personalizado</string>
+    <string name="dialog_title_add_custom_key">Adicionar botões personalizados</string>
+    <string name="dialog_hint_key_name">Nome da tecla (ex: Ctrl+Shift+Esc)</string>
+    <string name="dialog_hint_key_codes">Códigos de tecla (ex: 0x11, 0x10, 0x1B)</string>
+    <string name="dialog_button_save">SALVAR</string>
+    <string name="dialog_button_cancel">CANCELAR</string>
+    <string name="dialog_button_clear">LIMPAR</string>
+    <string name="dialog_virtual_keyboard_hint">Clique nas teclas para criar uma combinação</string>
+    <string name="dialog_title_select_keys_to_delete">Selecione o botão para excluir</string>
+    <string name="dialog_button_delete">EXCLUIR</string>
+    <string name="toast_name_and_codes_cannot_be_empty">Nome e código da tecla não podem estar vazios</string>
+    <string name="toast_key_code_format_error">Erro de formato, o código da tecla deve começar com \"0x\"</string>
+    <string name="toast_custom_key_saved">Botão personalizado \'%s\' foi salvo</string>
+    <string name="toast_save_failed">Falha ao salvar, verifique o formato</string>
+    <string name="toast_no_custom_keys_to_delete">Não há teclas personalizadas que possam ser excluídas</string>
+    <string name="toast_selected_keys_deleted">O botão selecionado foi excluído</string>
+    <string name="toast_delete_failed">Falha na exclusão</string>
+    <string name="toast_load_key_list_failed">Falha ao carregar lista de botões</string>
+    <string name="toast_load_custom_keys_corrupted">Falha ao carregar botão personalizado</string>
+    
+    <!-- Gyro -->
+    <string name="gyro_activation_method">Tecla de ativação</string>
+    <string name="gyro_invert_x_axis">Inverter X</string>
+    <string name="gyro_invert_y_axis">Inverter Y</string>
+    <string name="gyro_sensitivity">Sensibilidade</string>
+    <string name="gyro_sensitivity_format">Sensibilidade %.1fx</string>
+    <string name="gyro_activation_always">Sempre ativo</string>
+    
+    <!-- Accessibility service -->
+    <string name="accessibility_service_label">Serviço de teclado Moonlight</string>
+    <string name="accessibility_service_description">
+        Para fornecer uma experiência completa de jogo de PC com seu teclado externo, este serviço precisa capturar todas as teclas do teclado.
+        \n\n
+        Uma vez ativado, você poderá usar todos os atalhos do sistema como teclas Win/Command, Alt+Tab, etc., assim como no seu computador.
+        \n\n
+        Fique tranquilo, este serviço é usado apenas para enviar operações de tecla diretamente ao seu computador, e não registraremos nem enviaremos nenhum do seu conteúdo de entrada.
+    </string>
+    
+    <!-- Performance Overlay Info -->
+    <string name="perf_moon_phase_info">Fase da lua de hoje\n\n%1$s %2$s\nCiclo da fase lunar: %3$.1f%%\nDia do ciclo: Dia %4$d\nData: %5$s\n\n%6$s</string>
+    <string name="perf_decoder_title">🎬 Informações do decodificador</string>
+    <string name="perf_decoder_info">O decodificador é responsável por decodificar streams de vídeo em imagens exibíveis.\n\nDecodificadores comuns:\n• H.264 (AVC) - Melhor compatibilidade\n• H.265 (HEVC) - Maior compressão\n• AV1 - Padrão mais recente, mais eficiente\n\nSuporte HDR:\n• Vídeo de alta faixa dinâmica\n• Representação de cores mais rica\n• Requer suporte de hardware</string>
+    <string name="perf_fps_title">📊 Informações de taxa de quadros</string>
+    <string name="perf_fps_info">Rx FPS: Taxa de quadros recebidos\n• Número de quadros de vídeo recebidos do host\n• Deve ser estável em condições ideais\n\nRd FPS: Taxa de quadros renderizados\n• Número de quadros realmente renderizados na tela\n• Pode ser reduzido devido ao desempenho do dispositivo</string>
+    <string name="perf_packet_loss_title">📶 Informações de perda de pacotes</string>
+    <string name="perf_packet_loss_info" formatted="false">A perda de pacotes representa a porcentagem de pacotes de dados perdidos durante a transmissão de rede.\n\nIntervalo normal:\n• 0-0,5%: Qualidade de rede excelente\n• 0,5-2%: Boa qualidade de rede\n• 2-5%: Qualidade de rede razoável\n• &gt;5%: Má qualidade de rede</string>
+    <string name="perf_network_latency_title">🌐 Informações de latência de rede</string>
+    <string name="perf_network_latency_info">A latência de rede representa o tempo de ida e volta para pacotes de dados do host ao dispositivo.\n\nIntervalo de latência:\n• &lt;20ms: Excelente\n• 20-50ms: Bom\n• 50-100ms: Aceitável\n• &gt;100ms: Ruim</string>
+    <string name="perf_decode_latency_title">⏱️ Informações de latência de decodificação</string>
+    <string name="perf_decode_latency_info">A latência de decodificação representa o tempo necessário para decodificar quadros de vídeo.\n\nIntervalo de latência:\n• &lt;5ms: Desempenho excelente do decodificador\n• 5-10ms: Bom desempenho do decodificador\n• 10-20ms: Desempenho razoável do decodificador\n• &gt;20ms: Desempenho ruim do decodificador</string>
+    <string name="perf_host_latency_title">🖥️ Informações de latência do host</string>
+    <string name="perf_host_latency_info">A latência do host representa o tempo para o host do jogo processar quadros.\n\nIntervalo de latência:\n• &lt;5ms: Desempenho forte do host\n• 5-10ms: Bom desempenho do host\n• 10-20ms: Desempenho razoável do host\n• &gt;20ms: Desempenho fraco do host</string>
+    <string name="perf_battery_info_title">🔋 Informações da bateria</string>
+    <string name="perf_battery_status_sufficient">Nível da bateria é suficiente</string>
+    <string name="perf_battery_status_low">Nível da bateria está baixo, recomenda-se carregar</string>
+    <string name="perf_battery_status_critical">Nível da bateria está criticamente baixo, carregue em breve</string>
+    <string name="perf_battery_info_content">Bateria atual: %1$d%%\nStatus: %2$s\n\nDica: Bateria baixa pode afetar a experiência de jogo, recomenda-se conectar o carregador</string>
+    
+    <!-- App last settings -->
+    <string name="app_last_settings_title">Últimas configurações</string>
+    <string name="app_last_settings_start_with_last">Iniciado com últimas configurações</string>
+    
+    <!-- Setting detail strings -->
+    <string name="setting_gyro_sensitivity">Giroscópio: %1$.1fx</string>
+    
+    <!-- Time format strings -->
+    <string name="time_just_now">Agora mesmo</string>
+    <string name="time_minutes_ago">%1$d minutos atrás</string>
+    <string name="time_hours_ago">%1$d horas atrás</string>
+    <string name="time_days_ago">%1$d dias atrás</string>
+    <string name="time_unknown">Hora desconhecida</string>
+    
+    <!-- PcView strings -->
+    <string name="storage_permission_required">Permissão de armazenamento necessária para salvar imagens, conceda permissão nas configurações</string>
+    <string name="downloading_image_please_wait">Re-baixando imagem, por favor aguarde...</string>
+    <string name="image_download_failed_retry">Falha no download da imagem, tente novamente</string>
+    <string name="image_download_failed_with_error">Falha no download da imagem: %1$s</string>
+    <string name="image_not_loaded_please_retry">Imagem não carregada, tente novamente mais tarde</string>
+    <string name="image_invalid">Imagem inválida</string>
+    <string name="image_saved_successfully">Imagem guardada com sucesso em: Pictures/vplus</string>
+    <string name="image_save_failed_with_error">Falha ao guardar a imagem: %1$s</string>
+    <string name="config_save_failed">Falha ao salvar configuração</string>
+    <string name="scene_config_applied">Configuração da cena %1$d aplicada: %2$dx%3$d@%4$dFPS %5$.2fMbps %6$s HDR %7$s</string>
+    <string name="scene_not_configured">Cena %1$d não configurada</string>
+    <string name="config_apply_failed">Falha ao aplicar configuração</string>
+    <string name="save_to_scene">Salvar na cena %1$d</string>
+    <string name="overwrite_current_config">Sobrescrever configuração atual?</string>
+    <string name="scene_saved_successfully">Cena %1$d salva com sucesso</string>
+    <string name="unable_to_get_pc_address">Não foi possível obter o endereço do PC: %1$s</string>
+    <string name="send_sleep_command">Enviar comando de suspensão</string>
+    <string name="network_bandwidth_test">Teste de largura de banda de rede (iPerf3)</string>
+    <string name="no_online_computer_with_running_game">Nenhum computador online com jogo em execução encontrado</string>
+    <string name="restoring_session">Restaurando sessão: %1$s</string>
+    <string name="please_wait_seconds">Por favor aguarde %1$ds</string>
+    <string name="daily_limit_reached">Limite diário atingido (5/5). Tente novamente amanhã!</string>
+    <string name="refreshing_with_remaining">Atualizando... (%1$d restantes hoje)</string>
+    <string name="background_refreshed_with_remaining">Fundo atualizado! (%1$d restantes hoje)</string>
+    <string name="refresh_failed_please_retry">Falha na atualização, tente novamente</string>
+    <string name="refresh_failed_with_error">Falha na atualização: %1$s</string>
+    <string name="game_menu_toggle_remote_mouse">Mostrar/Ocultar rato remoto</string>
+    <string name="toast_remote_mouse_toast">Rato remoto exibido/oculto</string>
+    
+    <!-- Output Buffer Queue -->
+    <string name="title_seekbar_output_buffer_queue_limit">Limite da fila de buffer de saída</string>
+    <string name="summary_seekbar_output_buffer_queue_limit">Controla o número máximo de quadros decodificados que podem ser enfileirados antes da renderização. Valores mais baixos reduzem a latência, mas podem causar queda de quadros.</string>
+    <string name="suffix_seekbar_output_buffer_queue_limit">quadros</string>
+    <string name="unpaired_devices_shown">Dispositivos não pareados exibidos</string>
+    <string name="unpaired_devices_hidden">Dispositivos não pareados ocultos</string>
+    <string name="new_unpaired_device_shown">Novo dispositivo não pareado detectado, exibindo dispositivos não pareados</string>
+    <string name="host_resolution_changed">Resolução do host alterada para %1$dx%2$d</string>
+    
+    <!-- PC view menu -->
+    <string name="pcview_menu_secondary_screen">Configurações de combinação de telas</string>
+    <string name="pcview_menu_eol">Fim de serviço do NVIDIA GameStream</string>
+    <string name="pcview_menu_sleep_success">Suspensão do host bem-sucedida</string>
+    <string name="pcview_menu_sleep_fail">Falha na suspensão do host</string>
+    <string name="pair_pairing_help">Se o seu PC host estiver executando o Sunshine, navegue até a interface web do Sunshine para inserir o PIN.</string>
+    
+    <!-- Drawer Menu -->
+    <string name="menu">Menu</string>
+    <string name="title_config_sync_backup_password">Palavra-passe de encriptação da cópia de segurança</string>
+    <string name="title_document_handbook">Documentação</string>
+    <string name="summary_document_handbook">Ver documentação relacionada</string>
+    <string name="title_about_us">Sobre nós</string>
+    <string name="title_checkbox_mic_volume_processing">Processamento do volume do microfone</string>
+    <string name="summary_checkbox_mic_volume_processing">Ajuste o volume do microfone antes de ser enviado para o anfitrião. O ganho fixo e o equilíbrio de volume são mutuamente exclusivos.</string>
+    <string name="title_checkbox_mic_gain">Ganho de volume</string>
+    <string name="summary_checkbox_mic_gain">Ajuste o volume do microfone por um valor fixo. Os valores positivos amplificam-no e os valores negativos atenuam-no.</string>
+    <string name="title_seekbar_mic_gain">Ganho</string>
+    <string name="summary_seekbar_mic_gain">Defina o ganho fixo. 0 dB mantém o volume original e encontra-se no centro do controlo deslizante.</string>
+    <string name="suffix_seekbar_mic_gain_db">dB</string>
+    <string name="title_checkbox_mic_balance">Equilíbrio de volume</string>
+    <string name="summary_checkbox_mic_balance">Comprime entradas fortes para reduzir as variações de volume e o risco de saturação.</string>
+    <string name="title_seekbar_mic_balance">Compensação de saída</string>
+    <string name="summary_seekbar_mic_balance" formatted="false">Defina o ganho de compensação após o equilíbrio de volume. 50% corresponde a +4 dB e é o valor recomendado.</string>
+    <string name="suffix_seekbar_mic_balance_target" formatted="false">%</string>
+    <string name="title_checkbox_mic_voice_enhancement">Melhoria de voz</string>
+    <string name="summary_checkbox_mic_voice_enhancement">Reduz o ruído de baixa frequência e melhora a clareza da voz. Disponível com ganho fixo e equilíbrio de volume.</string>
+    <string name="title_pyrowave_capability_diagnostic">Deteção de capacidades PyroWave</string>
+    <string name="summary_pyrowave_capability_diagnostic">Consultar as capacidades Vulkan e os requisitos do descodificador PyroWave atual.</string>
+    <string name="pyrowave_diag_loading">A verificar as capacidades PyroWave…</string>
+    <string name="pyrowave_diag_runtime">API da biblioteca PyroWave incluída</string>
+    <string name="pyrowave_diag_gpu_frontend">Módulo de apresentação GPU</string>
+    <string name="pyrowave_diag_gpu_gate">A apresentação GPU requer Android 10+, arm64-v8a e Vulkan 1.3. O caminho alternativo SDR requer Vulkan 1.2 e as funções do descodificador abaixo; não descodifica apenas na CPU.</string>
+    <string name="pyrowave_diag_ready">Os requisitos verificados estão satisfeitos</string>
+    <string name="pyrowave_diag_missing">Faltam requisitos da implementação atual</string>
+    <string name="pyrowave_diag_scope">Este relatório verifica apenas as capacidades declaradas pelo controlador. A apresentação em janela, os formatos de imagem, a resolução pretendida, a saída HDR e o desempenho de descodificação ainda exigem validação durante o streaming.</string>
+    <string name="pyrowave_diag_loader_missing">Nenhum carregador Vulkan acessível</string>
+    <string name="pyrowave_diag_no_devices">Nenhum dispositivo físico Vulkan encontrado</string>
+    <string name="pyrowave_diag_query_failed">Não foi possível ler as capacidades Vulkan. Isto não confirma a ausência de suporte.</string>
+    <string name="pyrowave_diag_storage_path">Armazenamento de 8 bits ou buffers grandes de texels</string>
+    <string name="pyrowave_diag_gpu_backend">Requisitos de apresentação GPU</string>
+    <string name="pyrowave_diag_staging_backend">Requisitos do caminho alternativo SDR</string>
+    <string name="pyrowave_diag_subgroup_range">Subgrupos de computação completos em wave4–wave128</string>
+    <string name="pyrowave_diag_max_workgroup">Threads por grupo de trabalho</string>
+    <string name="pyrowave_diag_shared_memory">Memória partilhada do grupo de trabalho</string>
+    <string name="pyrowave_diag_queue">Fila combinada de gráficos e computação</string>
+    <string name="pyrowave_diag_android_surface">Extensões Vulkan Surface do Android</string>
+    <string name="pyrowave_diag_copy_failed">Não foi possível copiar o relatório</string>
+    <string name="pyrowave_diag_present">Presente</string>
+    <string name="pyrowave_diag_absent">Ausente</string>
+    <string name="pyrowave_diag_vulkan_loader">Carregador Vulkan</string>
+    <string name="pyrowave_diag_subgroup_ops">Operações de subgrupos</string>
+    <string name="pyrowave_diag_subgroup_size">Tamanho do subgrupo</string>
+    <string name="pyrowave_diag_subgroup_limits">Tamanho mín. / máx. do subgrupo</string>
+    <string name="pyrowave_diag_required_subgroup">Operações de subgrupos necessárias</string>
+    <string name="pyrowave_diag_texel_limit">Máximo de elementos do buffer de texels</string>
+    <string name="pyrowave_diag_back">Voltar</string>
+    <string name="pyrowave_diag_copy">Copiar</string>
+    <string name="pyrowave_diag_copy_success">Relatório copiado para a área de transferência</string>
+    <string name="pyrowave_diag_unavailable">Indisponível</string>
+    <string name="pyrowave_negotiation_fallback">A negociação do PyroWave falhou. A mudar para %1$s.</string>
+    <string name="title_list_mouse_axis_correction">Correção da direção do rato</string>
+    <string name="summary_list_mouse_axis_correction">Rodar o movimento do rato capturado antes de o enviar para o anfitrião. Altere isto apenas se um dispositivo Android indicar eixos do rato rodados.</string>
+    <string name="mouse_axis_correction_off">Desativado</string>
+    <string name="mouse_axis_correction_90">Rodar 90 graus</string>
+    <string name="mouse_axis_correction_180">Rodar 180 graus</string>
+    <string name="mouse_axis_correction_270">Rodar 270 graus</string>
+    <string name="layout_page_device_text_1a70f">Alternar toque</string>
+    <string name="game_menu_perf_metrics">Métricas a apresentar</string>
+    <string name="game_menu_perf_orientation_fixed">Este estilo usa uma disposição fixa. A orientação escolhida aplica-se ao mudar para o estilo Padrão.</string>
+    <string name="game_menu_perf_orientation_docked">A orientação escolhida aplica-se ao sair da disposição acoplada.</string>
+    <string name="game_menu_perf_orientation_portrait">No modo vertical, a disposição é sempre vertical.</string>
+    <string name="perf_sheet_previous_page">Página anterior</string>
+    <string name="perf_sheet_next_page">Página seguinte</string>
+    <string name="perf_sheet_settings">Definições</string>
+    <string name="game_menu_perf_position_reset">Repor posição</string>
+    <string name="game_menu_perf_gestures">Gestos</string>
+    <string name="game_menu_perf_gestures_full">Completo</string>
+    <string name="game_menu_perf_gestures_long_only">Só toque longo</string>
+    <string name="game_menu_perf_gestures_custom">Os gestos atuais são personalizados</string>
+    <string name="game_menu_perf_moon">Fase lunar</string>
+    <string name="crown_config_segment_layout">Esquema</string>
+    <string name="crown_config_segment_touch">Toque</string>
+    <string name="crown_config_segment_feedback">Vibração</string>
+    <string name="toast_absolute_mouse_mode_enabled">Modo de rato absoluto ativado</string>
+    <string name="toast_relative_mouse_mode_enabled">Modo de rato relativo ativado</string>
+</resources>

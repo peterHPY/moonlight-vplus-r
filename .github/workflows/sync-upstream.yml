@@ -1,0 +1,164 @@
+name: Sync upstream
+
+# Keeps this port in sync with qiin2333/moonlight-vplus.
+#
+# Nightly (and on demand) we look for the newest upstream release tag, merge it
+# into a throw-away branch and open a pull request. "Android CI" then builds the
+# resulting tree, so a green PR means upstream + the Razer Kishi port still
+# compile together; merging it publishes a fresh APK via "Publish APK".
+#
+# Merge conflicts (upstream touched one of the files we patch) are not resolved
+# automatically: the job stops, aborts the merge and files an issue listing the
+# conflicting paths so the conflict can be fixed by hand.
+
+on:
+  schedule:
+    # 03:17 UTC daily — off-peak, avoids colliding with upstream's own jobs.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: qiin2333/moonlight-vplus
+
+jobs:
+  sync:
+    name: merge newest upstream tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: rebuilt
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Resolve newest upstream tag
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git" 2>/dev/null || true
+          git fetch --tags --prune upstream
+          latest=$(git ls-remote --tags --refs upstream 'v*' \
+            | awk -F/ '{print $NF}' \
+            | python3 scripts/newest_upstream_tag.py)
+          test -n "$latest"
+          echo "tag=$latest" >> "$GITHUB_OUTPUT"
+          echo "Newest upstream tag: $latest"
+          if git merge-base --is-ancestor "refs/tags/$latest" HEAD; then
+            echo "up_to_date=true" >> "$GITHUB_OUTPUT"
+            echo "Already contains $latest — nothing to do."
+          else
+            echo "up_to_date=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge upstream tag into sync branch
+        if: steps.upstream.outputs.up_to_date == 'false'
+        id: merge
+        shell: bash
+        run: |
+          set -uo pipefail
+          TAG="${{ steps.upstream.outputs.tag }}"
+          BRANCH="sync/upstream-${TAG}"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          # -C：允许重跑（远端分支可能已存在）
+          git switch -C "$BRANCH"
+          if git merge --no-edit "refs/tags/$TAG"; then
+            echo "conflict=false" >> "$GITHUB_OUTPUT"
+            echo "Merged $TAG cleanly."
+          else
+            echo "conflict=true" >> "$GITHUB_OUTPUT"
+            git diff --name-only --diff-filter=U > /tmp/conflicts.txt || true
+            git merge --abort || true
+            echo "Conflicting files:"
+            cat /tmp/conflicts.txt || true
+            exit 1
+          fi
+
+      - name: Keep fork CI workflows
+        if: steps.upstream.outputs.up_to_date == 'false' && steps.merge.outputs.conflict == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Upstream also edits .github/workflows/*. Two reasons to keep ours:
+          #  1. GITHUB_TOKEN is not allowed to push workflow files (workflows permission),
+          #     which would make this job fail at the push step.
+          #  2. Our CI is the one that builds/publishes the Razer Kishi port (rebuilt
+          #     branch triggers, version stamping, versioned releases), so upstream
+          #     edits would break the release pipeline anyway.
+          BASE_SHA="$(git rev-parse HEAD^1)"
+          echo "Restoring .github/workflows from the rebuilt tip $BASE_SHA"
+          find .github/workflows -type f -delete
+          git checkout "$BASE_SHA" -- .github/workflows
+          git add -A .github/workflows
+          if ! git diff --cached --quiet; then
+            git commit --amend --no-edit
+          fi
+          git log --oneline -1
+
+      - name: Fast-forward rebuilt and publish
+        if: steps.upstream.outputs.up_to_date == 'false' && steps.merge.outputs.conflict == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.upstream.outputs.tag }}"
+          BRANCH="${{ steps.merge.outputs.branch }}"
+          # 保留同步分支（便于追溯/手工修复），并把 rebuilt 快进到合并提交：
+          # GITHUB_TOKEN 不能创建 PR（Resource not accessible by integration），
+          # 但可以推分支；rebuilt 更新后 "Android CI" 自动编译，"Publish APK"
+          # 编译通过后发布新版本，App 内更新器即可下载。
+          git push --force origin "$BRANCH"
+          git push origin "$BRANCH:rebuilt"
+          echo "::notice::Merged upstream ${TAG} into rebuilt; Android CI will build it and Publish APK will cut a release if it stays green."
+
+      - name: Report merge conflict as an issue
+        if: steps.merge.outputs.conflict == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.upstream.outputs.tag }}"
+          BRANCH="sync/upstream-${TAG}"
+          {
+            echo "Upstream \`${TAG}\` does not merge cleanly into \`${BRANCH}\`."
+            echo
+            echo "Conflicting files:"
+            echo
+            echo '```'
+            cat /tmp/conflicts.txt || echo "(git did not report paths)"
+            echo '```'
+            echo
+            echo "Resolve locally:"
+            echo
+            echo '```bash'
+            echo "git fetch upstream --tags"
+            echo "git switch -c ${BRANCH}"
+            echo "git merge ${TAG}"
+            echo "# resolve conflicts, run a local build, then:"
+            echo "git push origin ${BRANCH}"
+            echo '```'
+          } > /tmp/issue-body.md
+          gh issue create \
+            --title "Upstream sync conflict: ${TAG}" \
+            --body-file /tmp/issue-body.md \
+            || gh issue create \
+                 --title "Upstream sync conflict: ${TAG}" \
+                 --body-file /tmp/issue-body.md \
+            || echo "An issue for ${TAG} already exists — leaving it as is."
+          exit 1

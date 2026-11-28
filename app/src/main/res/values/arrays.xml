@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="background_source_names">
+        <item>@string/background_source_auto</item>
+        <item>@string/background_source_picsum</item>
+        <item>@string/background_source_pipw</item>
+        <item>@string/background_source_api</item>
+        <item>@string/background_source_local</item>
+        <item>@string/background_source_none</item>
+    </string-array>
+    <string-array name="background_source_values">
+        <item>auto</item>
+        <item>picsum</item>
+        <item>pipw</item>
+        <item>api</item>
+        <item>local</item>
+        <item>none</item>
+    </string-array>
+    <string-array name="resolution_names">
+        <item>@string/resolution_360p</item>
+        <item>@string/resolution_480p</item>
+        <item>@string/resolution_720p</item>
+        <item>@string/resolution_1080p</item>
+        <item>@string/resolution_1440p</item>
+        <item>@string/resolution_4k</item>
+    </string-array>
+
+    <string name="type_button">BUTTON</string>
+    <string name="type_switch">SWITCH</string>
+    <string name="type_movable_button">MBUTTON</string>
+    <string name="type_pad">PAD</string>
+    <string name="type_keyboard_pad">KPAD</string>
+    <string name="type_gamepad_pad">GPAD</string>
+    <string name="type_keyboard_stick">KSTICK</string>
+    <string name="type_gamepad_stick">GSTICK</string>
+    <string name="type_keyboard_invisible_stick">KISTICK</string>
+    <string name="type_gamepad_invisible_stick">GISTICK</string>
+
+    <string-array name="element_type_arrays">
+        <item>@string/type_button</item>
+        <item>@string/type_switch</item>
+        <item>@string/type_pad</item>
+        <item>@string/type_keyboard_stick</item>
+        <item>@string/type_gamepad_stick</item>
+    </string-array>
+    <string-array name="element_shape">
+        <item>CIRCLE</item>
+        <item>SQUARE</item>
+    </string-array>
+    <string-array name="gamepad_stick">
+        <item>LS</item>
+        <item>RS</item>
+    </string-array>
+
+    <!-- Keep this in sync with PreferenceConfiguration.isNativeResolution()! -->
+    <string-array name="resolution_values" translatable="false">
+        <item>640x360</item>
+        <item>854x480</item>
+        <item>1280x720</item>
+        <item>1920x1080</item>
+        <item>2560x1440</item>
+        <item>3840x2160</item>
+    </string-array>
+
+    <string-array name="fps_values" translatable="false">
+        <item>30</item>
+        <item>60</item>
+        <item>90</item>
+        <item>120</item>
+        <item>144</item>
+        <item>165</item>
+    </string-array>
+
+    <string-array name="audio_config_names">
+        <item>@string/audioconf_stereo</item>
+        <item>@string/audioconf_51surround</item>
+        <item>@string/audioconf_71surround</item>
+        <item>@string/audioconf_714surround</item>
+    </string-array>
+    <string-array name="audio_config_values" translatable="false">
+        <item>2</item>
+        <item>51</item>
+        <item>71</item>
+        <item>714</item>
+    </string-array>
+
+    <!-- Audio passthrough codec selection (Sunshine extension) -->
+    <string-array name="audio_codec_names">
+        <item>@string/audio_codec_auto</item>
+        <item>@string/audio_codec_opus</item>
+        <item>@string/audio_codec_ac3</item>
+        <item>@string/audio_codec_eac3</item>
+        <item>@string/audio_codec_pcm</item>
+    </string-array>
+    <string-array name="audio_codec_values" translatable="false">
+        <item>auto</item>
+        <item>opus</item>
+        <item>ac3</item>
+        <item>eac3</item>
+        <item>pcm</item>
+    </string-array>
+
+    <!-- Audio passthrough buffer size preset -->
+    <string-array name="audio_passthrough_buffer_names">
+        <item>@string/audio_passthrough_buffer_low</item>
+        <item>@string/audio_passthrough_buffer_normal</item>
+        <item>@string/audio_passthrough_buffer_high</item>
+    </string-array>
+    <string-array name="audio_passthrough_buffer_values" translatable="false">
+        <item>low</item>
+        <item>normal</item>
+        <item>high</item>
+    </string-array>
+
+    <!-- Don't forget to update locales_config.xml when you modify this! -->
+    <string-array name="language_names" translatable="false">
+        <item>Default</item>
+        <item>English</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>Русский</item>
+        <item>Nederlands</item>
+        <item>中文(简体)</item>
+        <item>中文(繁體)</item>
+        <item>한국어</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Română</item>
+        <item>Українська</item>
+        <item>Norsk bokmål</item>
+        <item>Tiếng Việt</item>
+        <item>Magyar</item>
+        <item>Ελληνικά</item>
+        <item>Português do Brasil</item>
+        <item>Čeština</item>
+        <item>עִבְרִית</item>
+        <item>Svenska</item>
+        <item>Indonesia</item>
+    </string-array>
+    <string-array name="language_values" translatable="false">
+        <item>default</item>
+        <item>en</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ru</item>
+        <item>nl</item>
+        <item>zh-CN</item>
+        <item>zh-TW</item>
+        <item>ko</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>ro</item>
+        <item>uk</item>
+        <item>nb-NO</item>
+        <item>vi</item>
+        <item>hu</item>
+        <item>el</item>
+        <item>pt-BR</item>
+        <item>cs</item>
+        <item>iw</item>
+        <item>sv</item>
+        <item>in</item>
+    </string-array>
+
+    <string-array name="video_format_names">
+        <item>@string/videoformat_auto</item>
+        <item>@string/videoformat_av1always</item>
+        <item>@string/videoformat_hevcalways</item>
+        <item>@string/videoformat_h264always</item>
+        <item>@string/videoformat_pyrowave</item>
+    </string-array>
+    <string-array name="video_format_values" translatable="false">
+        <item>auto</item>
+        <item>forceav1</item>
+        <item>forceh265</item>
+        <item>neverh265</item>
+        <item>pyrowave</item>
+    </string-array>
+
+    <string-array name="decoder_input_buffer_mode_names">
+        <item>@string/decoder_input_buffer_mode_auto</item>
+        <item>@string/decoder_input_buffer_mode_force_enabled</item>
+        <item>@string/decoder_input_buffer_mode_force_disabled</item>
+    </string-array>
+    <string-array name="decoder_input_buffer_mode_values" translatable="false">
+        <item>auto</item>
+        <item>force_enabled</item>
+        <item>force_disabled</item>
+    </string-array>
+
+    <!-- Adaptive Bitrate (ABR) modes -->
+    <string-array name="abr_mode_names">
+        <item>@string/abr_mode_quality</item>
+        <item>@string/abr_mode_balanced</item>
+        <item>@string/abr_mode_low_latency</item>
+    </string-array>
+    <string-array name="abr_mode_values" translatable="false">
+        <item>quality</item>
+        <item>balanced</item>
+        <item>lowLatency</item>
+    </string-array>
+
+    <!-- HDR Mode options: 1=HDR10/PQ, 2=HLG, 3=HDR10+, 4=Dolby Vision 8.1 (client-only selection) -->
+    <string-array name="hdr_mode_entries">
+        <item>@string/hdr_mode_hdr10</item>
+        <item>@string/hdr_mode_hdr10_plus</item>
+        <item>@string/hdr_mode_hlg</item>
+        <item>@string/hdr_mode_dolby_vision</item>
+    </string-array>
+    <string-array name="hdr_mode_values" translatable="false">
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>4</item>
+    </string-array>
+
+    <string-array name="video_frame_pacing_names">
+        <item>@string/pacing_precise_sync</item>
+        <item>@string/pacing_balanced</item>
+        <item>@string/pacing_latency</item>
+        <item>@string/pacing_smoothness</item>
+        <item>@string/pacing_balanced_alt</item>
+        <item>@string/pacing_experimental_low_latency</item>
+    </string-array>
+    <string-array name="video_frame_pacing_values" translatable="false">
+        <item>precise-sync</item>
+        <item>balanced</item>
+        <item>latency</item>
+        <item>smoothness</item>
+        <item>cap-fps</item>
+        <item>experimental-low-latency</item>
+    </string-array>
+
+    <string-array name="hevc_low_latency_mode_names">
+        <item>@string/hevc_low_latency_auto</item>
+        <item>@string/hevc_low_latency_on</item>
+        <item>@string/hevc_low_latency_off</item>
+    </string-array>
+    <string-array name="hevc_low_latency_mode_values" translatable="false">
+        <item>auto</item>
+        <item>on</item>
+        <item>off</item>
+    </string-array>
+
+    <string-array name="analog_scrolling_names">
+        <item>@string/analogscroll_none</item>
+        <item>@string/analogscroll_right</item>
+        <item>@string/analogscroll_left</item>
+    </string-array>
+    <string-array name="analog_scrolling_values" translatable="false">
+        <item>none</item>
+        <item>right</item>
+        <item>left</item>
+    </string-array>
+
+    <!-- Screen position options -->
+    <string-array name="screen_position_names">
+        <item>@string/position_top_left</item>
+        <item>@string/position_top_center</item>
+        <item>@string/position_top_right</item>
+        <item>@string/position_center_left</item>
+        <item>@string/position_center</item>
+        <item>@string/position_center_right</item>
+        <item>@string/position_bottom_left</item>
+        <item>@string/position_bottom_center</item>
+        <item>@string/position_bottom_right</item>
+    </string-array>
+
+    <string-array name="screen_position_values">
+        <item>top_left</item>
+        <item>top_center</item>
+        <item>top_right</item>
+        <item>center_left</item>
+        <item>center</item>
+        <item>center_right</item>
+        <item>bottom_left</item>
+        <item>bottom_center</item>
+        <item>bottom_right</item>
+    </string-array>
+
+    <!-- Screen position icon array -->
+    <array name="screen_position_icons">
+        <item>@drawable/ic_position_top_left</item>
+        <item>@drawable/ic_position_top_center</item>
+        <item>@drawable/ic_position_top_right</item>
+        <item>@drawable/ic_position_center_left</item>
+        <item>@drawable/ic_position_center</item>
+        <item>@drawable/ic_position_center_right</item>
+        <item>@drawable/ic_position_bottom_left</item>
+        <item>@drawable/ic_position_bottom_center</item>
+        <item>@drawable/ic_position_bottom_right</item>
+    </array>
+
+    <!-- Screen combination mode (Sunshine custom display mode) -->
+    <string-array name="screen_combination_mode_names">
+        <item>@string/screen_mode_host_default</item>
+        <item>@string/screen_mode_no_operation</item>
+        <item>@string/screen_mode_auto_activate</item>
+        <item>@string/screen_mode_primary_streaming</item>
+        <item>@string/screen_mode_secondary_streaming</item>
+        <item>@string/screen_mode_exclusive_streaming</item>
+    </string-array>
+    <string-array name="screen_combination_mode_descriptions">
+        <item>@string/screen_mode_host_default_desc</item>
+        <item>@string/screen_mode_no_operation_desc</item>
+        <item>@string/screen_mode_auto_activate_desc</item>
+        <item>@string/screen_mode_primary_streaming_desc</item>
+        <item>@string/screen_mode_secondary_streaming_desc</item>
+        <item>@string/screen_mode_exclusive_streaming_desc</item>
+    </string-array>
+    <string-array name="screen_combination_mode_values" translatable="false">
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="background_stream_behavior_names">
+        <item>@string/background_stream_behavior_disconnect</item>
+        <item>@string/background_stream_behavior_resume</item>
+        <item>@string/background_stream_behavior_keep_connected</item>
+        <item>@string/background_stream_behavior_keep_audio</item>
+    </string-array>
+    <string-array name="background_stream_behavior_values" translatable="false">
+        <item>disconnect</item>
+        <item>resume</item>
+        <item>keep_connected</item>
+        <item>keep_audio</item>
+    </string-array>
+
+    <string-array name="quit_behavior_names">
+        <item>@string/quit_behavior_stop_host_app</item>
+        <item>@string/quit_behavior_disconnect_only</item>
+    </string-array>
+    <string-array name="quit_behavior_values" translatable="false">
+        <item>stop_host_app</item>
+        <item>disconnect_only</item>
+    </string-array>
+
+    <string-array name="dualsense_output_mode_names">
+        <item>@string/dualsense_output_mode_off</item>
+        <item>@string/dualsense_output_mode_system_bluetooth</item>
+        <item>@string/dualsense_output_mode_wireless_bridge</item>
+        <item>@string/dualsense_output_mode_both</item>
+    </string-array>
+    <string-array name="dualsense_output_mode_values" translatable="false">
+        <item>off</item>
+        <item>system_bluetooth</item>
+        <item>wireless_bridge</item>
+        <item>both</item>
+    </string-array>
+
+    <!-- Performance overlay orientation options -->
+    <string-array name="perf_overlay_orientation_names">
+        <item>@string/orientation_horizontal</item>
+        <item>@string/orientation_vertical</item>
+    </string-array>
+    <string-array name="perf_overlay_orientation_values" translatable="false">
+        <item>horizontal</item>
+        <item>vertical</item>
+    </string-array>
+
+    <string-array name="perf_overlay_style_names">
+        <item>@string/perf_overlay_style_mini</item>
+        <item>@string/perf_overlay_style_standard</item>
+        <item>@string/perf_overlay_style_detailed</item>
+        <item>@string/perf_overlay_style_classic</item>
+    </string-array>
+    <string-array name="perf_overlay_style_values" translatable="false">
+        <item>mini</item>
+        <item>standard</item>
+        <item>detailed</item>
+        <item>classic</item>
+    </string-array>
+    
+    <!-- Performance overlay position options - horizontal -->
+    <string-array name="perf_overlay_position_horizontal_names">
+        <item>@string/position_top</item>
+        <item>@string/position_bottom</item>
+    </string-array>
+    <string-array name="perf_overlay_position_horizontal_values" translatable="false">
+        <item>top</item>
+        <item>bottom</item>
+    </string-array>
+    
+    <!-- Performance overlay position options - vertical -->
+    <string-array name="perf_overlay_position_vertical_names">
+        <item>@string/position_top_left</item>
+        <item>@string/position_top_right</item>
+        <item>@string/position_bottom_left</item>
+        <item>@string/position_bottom_right</item>
+    </string-array>
+    <string-array name="perf_overlay_position_vertical_values" translatable="false">
+        <item>top_left</item>
+        <item>top_right</item>
+        <item>bottom_left</item>
+        <item>bottom_right</item>
+    </string-array>
+
+    <string-array name="perf_overlay_clock_format_names">
+        <item>@string/perf_overlay_clock_format_system_minutes</item>
+        <item>@string/perf_overlay_clock_format_system_seconds</item>
+        <item>@string/perf_overlay_clock_format_24_minutes</item>
+        <item>@string/perf_overlay_clock_format_24_seconds</item>
+        <item>@string/perf_overlay_clock_format_12_minutes</item>
+        <item>@string/perf_overlay_clock_format_12_seconds</item>
+    </string-array>
+    <string-array name="perf_overlay_clock_format_values" translatable="false">
+        <item>system_minutes</item>
+        <item>system_seconds</item>
+        <item>24_minutes</item>
+        <item>24_seconds</item>
+        <item>12_minutes</item>
+        <item>12_seconds</item>
+    </string-array>
+    
+    <!-- Performance overlay display items -->
+    <string-array name="perf_overlay_display_items_names">
+        <item>@string/perf_stats_item_resolution_fps</item>
+        <item>@string/perf_stats_item_decoder</item>
+        <item>@string/perf_stats_item_frame_rates</item>
+        <item>@string/perf_stats_item_packet_loss</item>
+        <item>@string/perf_stats_item_network</item>
+        <item>@string/perf_stats_item_decode_latency</item>
+        <item>@string/perf_stats_item_host_latency</item>
+        <item>@string/perf_stats_item_battery</item>
+        <item>@string/perf_stats_item_one_percent_low</item>
+        <item>@string/perf_stats_item_clock</item>
+        <item>@string/game_menu_perf_moon</item>
+    </string-array>
+    <string-array name="perf_overlay_display_items_values" translatable="false">
+        <item>resolution</item>
+        <item>decoder</item>
+        <item>render_fps</item>
+        <item>packet_loss</item>
+        <item>network_latency</item>
+        <item>decode_latency</item>
+        <item>host_latency</item>
+        <item>battery</item>
+        <item>one_percent_low</item>
+        <item>clock</item>
+        <item>health</item>
+    </string-array>
+    <string-array name="mic_menu_action_mode_entries">
+        <item>@string/mic_menu_action_show_button</item>
+        <item>@string/mic_menu_action_toggle_microphone</item>
+    </string-array>
+    <string-array name="mic_menu_action_mode_values" translatable="false">
+        <item>show_button</item>
+        <item>toggle_microphone</item>
+    </string-array>
+    <string-array name="mic_initial_state_entries">
+        <item>@string/mic_initial_state_off</item>
+        <item>@string/mic_initial_state_on</item>
+        <item>@string/mic_initial_state_follow_last</item>
+    </string-array>
+    <string-array name="mic_initial_state_values" translatable="false">
+        <item>off</item>
+        <item>on</item>
+        <item>follow_last</item>
+    </string-array>
+    <string-array name="mic_button_position_entries">
+        <item>@string/mic_button_position_top_left</item>
+        <item>@string/mic_button_position_top_center</item>
+        <item>@string/mic_button_position_top_right</item>
+        <item>@string/mic_button_position_center_left</item>
+        <item>@string/mic_button_position_center_right</item>
+        <item>@string/mic_button_position_bottom_left</item>
+        <item>@string/mic_button_position_bottom_center</item>
+        <item>@string/mic_button_position_bottom_right</item>
+    </string-array>
+    <string-array name="mic_button_position_values" translatable="false">
+        <item>top_left</item>
+        <item>top_center</item>
+        <item>top_right</item>
+        <item>center_left</item>
+        <item>center_right</item>
+        <item>bottom_left</item>
+        <item>bottom_center</item>
+        <item>bottom_right</item>
+    </string-array>
+    <string-array name="mic_icon_color_entries">
+        <item>@string/mic_icon_color_gradient_blue</item>
+        <item>@string/mic_icon_color_gradient_purple</item>
+        <item>@string/mic_icon_color_gradient_green</item>
+        <item>@string/mic_icon_color_gradient_orange</item>
+        <item>@string/mic_icon_color_gradient_red</item>
+        <item>@string/mic_icon_color_solid_white</item>
+    </string-array>
+    <string-array name="mic_icon_color_values" translatable="false">
+        <item>gradient_blue</item>
+        <item>gradient_purple</item>
+        <item>gradient_green</item>
+        <item>gradient_orange</item>
+        <item>gradient_red</item>
+        <item>solid_white</item>
+    </string-array>
+
+    <!-- Native mouse mode preset options -->
+    <string-array name="native_mouse_mode_preset_names">
+        <item>@string/native_mouse_mode_preset_enhanced</item>
+        <item>@string/native_mouse_mode_preset_classic</item>
+        <item>@string/native_mouse_mode_preset_trackpad</item>
+        <item>@string/native_mouse_mode_preset_native</item>
+    </string-array>
+    <string-array name="native_mouse_mode_preset_values" translatable="false">
+        <item>enhanced</item>
+        <item>classic</item>
+        <item>trackpad</item>
+        <item>native</item>
+    </string-array>
+
+    <string-array name="mouse_axis_correction_names">
+        <item>@string/mouse_axis_correction_off</item>
+        <item>@string/mouse_axis_correction_90</item>
+        <item>@string/mouse_axis_correction_180</item>
+        <item>@string/mouse_axis_correction_270</item>
+    </string-array>
+    <string-array name="mouse_axis_correction_values" translatable="false">
+        <item>off</item>
+        <item>90</item>
+        <item>180</item>
+        <item>270</item>
+    </string-array>
+
+    <string-array name="mic_volume_processing_mode_names">
+        <item>@string/mic_volume_processing_mode_off</item>
+        <item>@string/mic_volume_processing_mode_gain</item>
+        <item>@string/mic_volume_processing_mode_balance</item>
+    </string-array>
+    <string-array name="mic_volume_processing_mode_values" translatable="false">
+        <item>off</item>
+        <item>gain</item>
+        <item>balance</item>
+    </string-array>
+
+    <string-array name="esc_menu_key_names">
+        <item>ESC</item>
+        <item>F1</item>
+        <item>F2</item>
+        <item>F3</item>
+        <item>F4</item>
+        <item>F5</item>
+        <item>F6</item>
+        <item>F7</item>
+        <item>F8</item>
+        <item>F9</item>
+        <item>F10</item>
+        <item>F11</item>
+        <item>F12</item>
+    </string-array>
+    <string-array name="esc_menu_key_values" translatable="false">
+        <item>111</item> <!-- KEYCODE_ESCAPE -->
+        <item>131</item> <!-- KEYCODE_F1 -->
+        <item>132</item> <!-- KEYCODE_F2 -->
+        <item>133</item> <!-- KEYCODE_F3 -->
+        <item>134</item> <!-- KEYCODE_F4 -->
+        <item>135</item> <!-- KEYCODE_F5 -->
+        <item>136</item> <!-- KEYCODE_F6 -->
+        <item>137</item> <!-- KEYCODE_F7 -->
+        <item>138</item> <!-- KEYCODE_F8 -->
+        <item>139</item> <!-- KEYCODE_F9 -->
+        <item>140</item> <!-- KEYCODE_F10 -->
+        <item>141</item> <!-- KEYCODE_F11 -->
+        <item>142</item> <!-- KEYCODE_F12 -->
+    </string-array>
+
+    <!-- Audio Vibration Mode -->
+    <string-array name="audio_vibration_mode_names">
+        <item>@string/audio_vibration_route_auto</item>
+        <item>@string/audio_vibration_route_device</item>
+        <item>@string/audio_vibration_route_gamepad</item>
+        <item>@string/audio_vibration_route_both</item>
+    </string-array>
+    <string-array name="audio_vibration_mode_values" translatable="false">
+        <item>auto</item>
+        <item>device</item>
+        <item>gamepad</item>
+        <item>both</item>
+    </string-array>
+
+    <string-array name="game_rumble_mode_names">
+        <item>@string/game_rumble_mode_coordinated</item>
+        <item>@string/game_rumble_mode_device</item>
+        <item>@string/game_rumble_mode_controller</item>
+    </string-array>
+    <string-array name="game_rumble_mode_values" translatable="false">
+        <item>smart</item>
+        <item>device</item>
+        <item>controller</item>
+    </string-array>
+
+    <!-- Audio Vibration Scene -->
+    <string-array name="audio_vibration_scene_names">
+        <item>@string/audio_vibration_scene_game_movie</item>
+        <item>@string/audio_vibration_scene_music</item>
+        <item>@string/audio_vibration_scene_auto</item>
+    </string-array>
+    <string-array name="audio_vibration_scene_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="framegen_quality_preset_names">
+        <item>@string/framegen_quality_performance</item>
+        <item>@string/framegen_quality_balanced</item>
+        <item>@string/framegen_quality_clarity</item>
+        <item>@string/framegen_quality_custom</item>
+    </string-array>
+    <string-array name="framegen_quality_preset_values" translatable="false">
+        <item>performance</item>
+        <item>balanced</item>
+        <item>clarity</item>
+        <item>custom</item>
+    </string-array>
+
+    <!-- Float Ball Gesture Actions -->
+    <string-array name="float_ball_action_names">
+        <item>@string/float_ball_action_none</item>
+        <item>@string/float_ball_action_open_keyboard</item>
+        <item>@string/float_ball_action_open_menu</item>
+        <item>@string/float_ball_action_toggle_visibility</item>
+        <item>@string/float_ball_action_show_perf_overlay</item>
+        <item>@string/quick_btn_unlock_host</item>
+    </string-array>
+    <string-array name="float_ball_action_values" translatable="false">
+        <item>none</item>
+        <item>open_keyboard</item>
+        <item>open_menu</item>
+        <item>toggle_visibility</item>
+        <item>show_perf_overlay</item>
+        <item>unlock_host</item>
+    </string-array>
+    <string-array name="float_ball_position_entries">
+        <item>@string/mic_button_position_top_left</item>
+        <item>@string/mic_button_position_top_center</item>
+        <item>@string/mic_button_position_top_right</item>
+        <item>@string/mic_button_position_center_left</item>
+        <item>@string/mic_button_position_center_right</item>
+        <item>@string/mic_button_position_bottom_left</item>
+        <item>@string/mic_button_position_bottom_center</item>
+        <item>@string/mic_button_position_bottom_right</item>
+    </string-array>
+    <string-array name="float_ball_position_values" translatable="false">
+        <item>top_left</item>
+        <item>top_center</item>
+        <item>top_right</item>
+        <item>center_left</item>
+        <item>center_right</item>
+        <item>bottom_left</item>
+        <item>bottom_center</item>
+        <item>bottom_right</item>
+    </string-array>
+    <string-array name="fec_mode_names">
+        <item>@string/fec_mode_host</item>
+        <item>@string/fec_mode_automatic</item>
+        <item>@string/fec_mode_fixed</item>
+    </string-array>
+    <string-array name="fec_mode_values">
+        <item>host</item><item>automatic</item><item>fixed</item>
+    </string-array>
+</resources>

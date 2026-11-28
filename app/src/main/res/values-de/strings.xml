@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shortcut strings -->
+    <string name="scut_deleted_pc">Host gelöscht</string>
+    <string name="scut_not_paired">Host nicht gekoppelt</string>
+    <string name="scut_pc_not_found">Host nicht gefunden</string>
+    <string name="scut_invalid_uuid">Angegebener Host ist ungültig</string>
+    <string name="scut_invalid_app_id">Angegebene App ist unzulässig</string>
+    <!-- Help strings -->
+    <string name="help_loading_title">Hilfsanzeige</string>
+    <string name="help_loading_msg">Hilfe wird geladen…</string>
+    <!-- PC view menu entries -->
+    <string name="pcview_menu_app_list">Alle Apps anzeigen</string>
+    <string name="pcview_menu_pair_pc">Mit Host koppeln</string>
+    <string name="pcview_menu_unpair_pc">Kopplung trennen</string>
+    <string name="pcview_menu_send_wol">Wake-On-LAN Anfrage senden</string>
+    <string name="pcview_menu_delete_pc">Host löschen</string>
+    <string name="pcview_menu_test_network">Netzwerkverbindung testen</string>
+    <string name="pcview_menu_details">Details anzeigen</string>
+    <!-- Network test strings -->
+    <string name="nettest_title_waiting">Netzwerkverbindung wird getestet</string>
+    <string name="nettest_text_waiting">Moonlight testet Ihre Netzwerkverbindung, um festzustellen, ob NVIDIA GameStream blockiert ist.
+\n
+\nDies kann einige Sekunden dauern…</string>
+    <string name="nettest_title_done">Netzwerktest abgeschlossen</string>
+    <string name="nettest_text_success">Dein Netzwerk scheint Moonlight nicht zu blockieren. Wenn du weiterhin Probleme mit der Verbindung hast, überprüfe die Firewall-Einstellungen deines Hosts
+\n
+\nWenn du versuchst, über das Internet zu streamen, installiere das Moonlight Internet Hosting Tool auf deinem Host und führe den mitgelieferten Internet-Streaming-Tester aus, um die Internetverbindung des Hosts zu überprüfen.</string>
+    <string name="nettest_text_inconclusive">Der Netzwerktest konnte nicht durchgeführt werden, da keiner der Verbindungstestserver von Moonlight erreichbar war. Überprüfe deine Internetverbindung oder versuche es später noch einmal.</string>
+    <string name="nettest_text_failure">Die aktuelle Netzwerkverbindung deines Geräts scheint Moonlight zu blockieren. Das Streaming über das Internet funktioniert möglicherweise nicht, während du mit diesem Netzwerk verbunden bist.
+\n
+\nFolgende Netzwerkports wurden blockiert:
+\n</string>
+    <string name="nettest_text_blocked">Die aktuelle Netzwerkverbindung deines Geräts blockiert Moonlight. Das Streaming über das Internet funktioniert möglicherweise nicht, während du mit diesem Netzwerk verbunden bist.</string>
+    <!-- Pair messages -->
+    <string name="pairing">Koppeln…</string>
+    <string name="pair_pc_offline">Host ist offline</string>
+    <string name="pair_pc_ingame">Auf dem Host ist bereits eine App aktiv. Du musst die App vor dem koppeln beenden.</string>
+    <string name="pair_pairing_title">Koppeln</string>
+    <string name="pair_pairing_msg">Bitte gebe folgenden PIN auf deinem Host ein:</string>
+    <string name="pair_incorrect_pin">PIN inkorrekt</string>
+    <string name="pair_fail">Koppeln fehlgeschlagen</string>
+    <string name="pair_already_in_progress">Koppeln bereits im Gange</string>
+    <!-- WOL messages -->
+    <string name="wol_pc_online">Host ist online</string>
+    <string name="wol_no_mac">Host konnte nicht aufgeweckt werden, da GFE keine MAC-Adresse gesendet hat</string>
+    <string name="wol_waking_pc">Host wird aufgeweckt…</string>
+    <string name="wol_waking_msg">Es kann einige Momente dauern deinen Host aufzuwecken. Sollte dies fehlschlagen, stelle bitte sicher, dass Wake-On-LAN korrekt konfiguriert ist.</string>
+    <string name="wol_fail">Senden der Wake-On-LAN Pakete ist fehlgeschlagen</string>
+    <!-- Unpair messages -->
+    <string name="unpairing">Trenne Kopplung…</string>
+    <string name="unpair_success">Kopplung erfolgreich getrennt</string>
+    <string name="unpair_fail">Trennung der Kopplung fehlgeschlagen</string>
+    <string name="unpair_error">Gerät wurde nicht gekoppelt</string>
+    <!-- Errors -->
+    <string name="error_pc_offline">Host ist offline</string>
+    <string name="error_manager_not_running">Der ComputerManager Dienst läuft nicht. Bitte warte ein paar Sekunden oder starte die App neu.</string>
+    <string name="error_unknown_host">Hostname konnte nicht aufgelöst werden</string>
+    <string name="error_404">GFE ist auf einen HTTP 404 Fehler gestoßen. Stelle sicher, dass die GPU deines Hosts unterstützt wird. Die Verwendung von Remote-Desktop Software kann ebenso diesen Fehler verursachen. Starte deinen Host neu oder installiere GFE neu.</string>
+    <string name="title_decoding_error">Video Dekodierer ist abgestürzt</string>
+    <string name="message_decoding_error">Moonlight ist wegen einer Inkompatibilität zu dem Video Dekodierer deines Gerätes abgestürzt. Stelle sicher, dass die GeForce Experience Version auf deinem Host auf dem neuesten Stand ist. Sollten weiterin Abstürze auftreten, versuche deine Streaming Einstellungen zu ändern.</string>
+    <string name="title_decoding_reset">Video Einstellungen zurücksetzen</string>
+    <string name="message_decoding_reset">Der Video Dekodierer deines Geräts ist wiederholt mit den ausgewählten Einstellungen abgestürzt. Deine Streamingeinstellungen wurden zurückgesetzt.</string>
+    <string name="error_usb_prohibited">USB Zugriff ist administrativ unterbunden. Bitte überprüfen sie ihre Knox oder MDM Einstellungen.</string>
+    <string name="unable_to_pin_shortcut">Deine momentane Launcher App ünterstützt das erstellen angehefteter Shortcuts nicht.</string>
+    <string name="video_decoder_init_failed">Der Video Dekodierer konnte nicht initialisiert werden. Dein Gerät unterstützt möglicherweise die gewählte Auflösung oder Framerate nicht.</string>
+    <string name="no_video_received_error">Kein Video vom Host empfangen.</string>
+    <string name="no_frame_received_error">Deine Netzwerkverbindung funktioniert nicht gut. Reduziere die Einstellung der Videobitrate oder benutze eine schnellere Verbindung.</string>
+    <!-- Start application messages -->
+    <string name="conn_establishing_title">Verbindung herstellen</string>
+    <string name="conn_establishing_msg">Verbindung starten</string>
+    <string name="conn_metered">Warnung: Das Datentransfervolumen deiner Netzwerkverbindung ist limitiert!</string>
+    <string name="conn_client_latency">Durchschnittliche Frame-Dekodierungslatenz:</string>
+    <string name="conn_client_latency_hw">Hardware-Dekodierungslatenz:</string>
+    <string name="conn_hardware_latency">Durchschnittliche Hardware-Dekodierungslatenz:</string>
+    <string name="conn_starting">Starten</string>
+    <string name="conn_error_title">Verbindungsfehler</string>
+    <string name="conn_error_msg">Start fehlgeschlagen</string>
+    <string name="conn_terminated_title">Verbindung beendet</string>
+    <string name="conn_terminated_msg">Die Verbindung wurde beendet</string>
+    <!-- General strings -->
+    <string name="ip_hint">IP-Adresse des GeForce Hosts</string>
+    <string name="searching_pc">Suche nach Hosts auf denen GeForce Experience aktiv ist…
+\n
+\nStelle sicher, dass GameStream in den GeForce Experience SHIELD-Einstellungen aktiviert ist.</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="lost_connection">Verbindung zum Host verloren</string>
+    <string name="title_details">Details</string>
+    <string name="help">Hilfe</string>
+    <string name="delete_pc_msg">Bist du sicher, dass du diesen Host löschen möchtest\?</string>
+    <string name="slow_connection_msg">Langsame Verbindung zum Host
+\nReduziere die Bitrate</string>
+    <string name="poor_connection_msg">Sehr langsame Verbindung zum Host</string>
+    <string name="perf_overlay_decoder">Decoder: %1$s</string>
+    <string name="perf_overlay_incomingfps">Bildwiederholrate der Netzwerkübertragung: %1$.2f FPS</string>
+    <string name="perf_overlay_renderingfps">Wiedergabe-Bildwiederholungsrate: %1$.2f FPS</string>
+    <string name="perf_overlay_netdrops">Wegen Netzwerkübertragung ausgelassene Frames: %1$.2f%%</string>
+    <string name="perf_overlay_dectime">Durchschnittliche Dekodierungszeit: %1$.2f ms</string>
+    <!-- AppList activity -->
+    <string name="applist_connect_msg">Verbinde mit Host…</string>
+    <string name="applist_menu_resume">Sitzung wiederherstellen</string>
+    <string name="applist_menu_quit">Sitzung beenden</string>
+    <string name="applist_menu_quit_and_start">Aktuelle App beenden und starten</string>
+    <string name="applist_menu_cancel">Abbrechen</string>
+    <string name="applist_menu_details">Details anzeigen</string>
+    <string name="applist_menu_scut">Shortcut erstellen</string>
+    <string name="applist_menu_tv_channel">Zu Kanal hinzufügen</string>
+    <string name="applist_menu_hide_app">App ausblenden</string>
+    <string name="applist_refresh_title">App Liste</string>
+    <string name="applist_refresh_msg">Apps aktualisieren…</string>
+    <string name="applist_refresh_error_title">Fehler</string>
+    <string name="applist_refresh_error_msg">Die App-Liste konnte nicht geladen werden</string>
+    <string name="applist_quit_app">Beenden</string>
+    <string name="applist_quit_success">Erfolgreich beendet</string>
+    <string name="applist_quit_fail">Beenden fehlgeschlagen</string>
+    <string name="applist_quit_confirmation">Bist du sicher, dass du die laufende App schließen möchtest\? Ungespeicherte Daten gehen verloren.</string>
+    <string name="applist_details_id">App ID:</string>
+    <!-- Add computer manually activity -->
+    <string name="title_add_pc">Host manuell hinzufügen</string>
+    <string name="msg_add_pc">Verbinde zum Host…</string>
+    <string name="addpc_fail">Verbindung fehlgeschlagen. Stelle sicher, dass die benötigten Ports von deiner Firewall nicht gesperrt sind.</string>
+    <string name="addpc_success">Host erfolgreich hinzugefügt</string>
+    <string name="addpc_unknown_host">Auflösen der Hostadresse fehlgeschlagen. Stelle sicher, dass die Adresse keine Tippfehler beinhaltet.</string>
+    <string name="addpc_enter_ip">Du musst eine IP-Adresse eingeben</string>
+    <string name="addpc_wrong_sitelocal">Diese Adresse sieht falsch aus. Du musst die öffentliche IP-Adresse deines Routers benutzen, um übers Internet zu Streamen.</string>
+    <!-- Preferences -->
+    <string name="category_basic_settings">Allgemeine Einstellungen</string>
+    <string name="title_resolution_list">Videoauflösung</string>
+    <string name="summary_resolution_list">Erhöhen für klarere Bilder. Reduzieren für flüssigere Darstellung auf langsameren Geräten und Netzwerken.</string>
+    <string name="title_fps_list">Video Framerate</string>
+    <string name="summary_fps_list">Erhöhen für einen gleichmäßigeren Video-Stream. Verringern um auf langsameren Geräten eine bessere Performance zu erzielen.</string>
+    <string name="title_seekbar_bitrate">Video Bitrate</string>
+    <string name="summary_seekbar_bitrate">Eine höhere Bitrate verbessert die Bildqualität, benötigt aber mehr Bandbreite; eine niedrigere Bitrate eignet sich besser für langsamere oder instabile Netzwerke. Bei Rucklern zuerst die Bitrate senken und erst wieder erhöhen, wenn das Netzwerk stabil ist und das Bild zu weich wirkt; für 1080p60 mit etwa 10–20 Mbps beginnen.</string>
+    <string name="suffix_seekbar_bitrate_mbps">Mbit/s</string>
+    <string name="title_checkbox_stretch_video">Video auf Vollbildschirm strecken</string>
+    <string name="category_audio_settings">Audio Einstellungen</string>
+    <string name="title_audio_config_list">Surround Sound Konfiguration </string>
+    <string name="summary_audio_config_list">Aktivieren von 5.1- oder 7.1-Surround-Sound für Heimkinosysteme</string>
+    <string name="category_input_settings">Controller Einstellungen</string>
+    <string name="title_checkbox_touchscreen_trackpad">Touchscreen als Trackpad</string>
+    <string name="summary_checkbox_touchscreen_trackpad">Wenn aktiviert, verhält sich der Touchscreen wie ein Trackpad. Wenn es deaktiviert ist, steuert der Touchscreen den Mauszeiger direkt.</string>
+    <string name="title_checkbox_multi_controller">Automatische Controller Erkennung</string>
+    <string name="summary_checkbox_multi_controller">Abwählen dieser Option erzwingt dass immer ein Controller präsent ist</string>
+    <string name="title_seekbar_deadzone">Deadzone des Analogsticks</string>
+    <string name="suffix_seekbar_deadzone">%</string>
+    <string name="title_checkbox_xb1_driver">Xbox 360/One Controller Treiber</string>
+    <string name="summary_checkbox_xb1_driver">Aktiviert den eingebauten USB Treiber für Geräte die keine Xbox-Controller Unterstützung haben</string>
+    <string name="title_checkbox_usb_bind_all">Android Controller Unterstützung überschreiben</string>
+    <string name="summary_checkbox_usb_bind_all">Erzwingt die Verwendung von Moonlights USB Treiber für alle Xbox kompatiblen Controller</string>
+    <string name="title_checkbox_mouse_emulation">Maus Emulation via Controller</string>
+    <string name="summary_checkbox_mouse_emulation">Langes gedrückt halten der Start-Taste wechselt in den Maus Modus</string>
+    <string name="title_checkbox_mouse_nav_buttons">Vor- und Zurück-Tasten aktivieren</string>
+    <string name="summary_checkbox_mouse_nav_buttons">Aktivierung dieser Option kann auf fehleranfälligen Geräten Rechts-Clicks verunmöglichen</string>
+    <string name="title_checkbox_flip_face_buttons">Tasten umkehren</string>
+    <string name="summary_checkbox_flip_face_buttons">Kehrt die Tasten A/B und X/Y für Controller und Bildschirmsteuerung um</string>
+    <string name="category_on_screen_controls_settings">On-Screen-Controller Einstellungen</string>
+    <string name="title_checkbox_show_onscreen_controls">On-Screen-Controller einblenden</string>
+    <string name="summary_checkbox_show_onscreen_controls">Blendet einen virtuellen Controller als Overlay auf dem Touchscreen ein</string>
+    <string name="title_checkbox_vibrate_osc">Vibrationen aktivieren</string>
+    <string name="summary_checkbox_vibrate_osc">Vibrieren als haptisches Feedback für den On-Screen-Controller</string>
+    <string name="title_only_l3r3">Nur L3 und R3 einblenden</string>
+    <string name="summary_only_l3r3">Alle virtuellen Tasten außer L3 und R3 ausblenden</string>
+    <string name="title_reset_osc">Gespeichertes On-Screen-Controller Layout zurücksetzen</string>
+    <string name="summary_reset_osc">Größe und Position der On-Screen-Controllertasten zurücksetzen</string>
+    <string name="dialog_title_reset_osc">Layout zurücksetzen</string>
+    <string name="dialog_text_reset_osc">Bist du sicher, dass du das gespeicherte On-Screen-Controllertsten Layout löschen willst\?</string>
+    <string name="toast_reset_osc_success">On-Screen-Controller wurde zurückgesetzt</string>
+    <string name="summary_osc_opacity">On-Screen-Controllertasten auf dem Bildschirm mehr/weniger transparent machen</string>
+    <string name="suffix_osc_opacity">%</string>
+    <string name="dialog_title_osc_opacity">Transparenz ändern</string>
+    <string name="category_ui_settings">UI Einstellungen</string>
+    <string name="title_checkbox_enable_pip">Aktivieren des Bild-in-Bild Modus</string>
+    <string name="summary_checkbox_enable_pip">Ermöglicht die Anzeige (aber nicht die Steuerung) des Streams während des Multitasking</string>
+    <string name="title_language_list">Sprache</string>
+    <string name="summary_language_list">Sprache die Moonlight verwenden soll</string>
+    <string name="title_checkbox_small_icon_mode">Verwende kleine Cover</string>
+    <string name="summary_checkbox_small_icon_mode">Verwende kleine Cover in der Rasteransicht, um mehr gleichzeitig anzeigen zu können</string>
+    <string name="category_host_settings">Host Einstellungen</string>
+    <string name="title_checkbox_enable_sops">Spieleinstellungen optimieren</string>
+    <string name="summary_checkbox_enable_sops">GFE erlauben, die Spieleinstellungen für ein optimales Streaming zu ändern</string>
+    <string name="title_checkbox_host_audio">Audio auf dem Host wiedergeben</string>
+    <string name="summary_checkbox_host_audio">Audio auf dem Host und auf diesem Gerät wiedergeben</string>
+    <string name="category_advanced_settings">Erweiterte Einstellungen</string>
+    <string name="title_disable_frame_drop">Nie Frames Überspringen</string>
+    <string name="title_checkbox_disable_warnings">Warnhinweise deaktivieren</string>
+    <string name="summary_checkbox_disable_warnings">On-Screen Warnmeldungen während des Streaming deaktivieren</string>
+    <string name="summary_disable_frame_drop">Kann das Mikro-Ruckeln auf einigen Geräten reduzieren, allerdings erhöht dies gleichzeitig die Latenz</string>
+    <string name="title_video_format">HEVC Einstellungen ändern</string>
+    <string name="summary_video_format">Unsicher, was du wählen sollst? Verwende „Automatisch“. HEVC wird für die meisten modernen Geräte empfohlen und bietet meist ein gutes Gleichgewicht aus Bildqualität, Bandbreite und HDR; AV1 kann bei Unterstützung auf beiden Seiten Bandbreite sparen, verursacht auf manchen Geräten aber eine höhere Dekodierlatenz; H.264 ist am kompatibelsten, benötigt jedoch mehr Bandbreite und unterstützt kein HDR.</string>
+    <string name="title_enable_hdr">HDR aktivieren (experimentell)</string>
+    <string name="summary_enable_hdr">HDR-Streaming sofern dies von der Host-GPU unterstützt wird. HDR erfordert eine GPU der GTX 1000 Serie oder neuer.</string>
+    <string name="title_enable_post_stream_toast">Zeige Latenz-Informationen nach dem Streaming</string>
+    <string name="summary_enable_post_stream_toast">Anzeige einer Informationsmeldung über die Latenz nach dem Ende des Streams</string>
+    <string name="resolution_prefix_native">Nativ</string>
+    <string name="text_native_res_dialog">Native Auflösungsmodi werden von GeForce Experience nicht offiziell unterstützt, daher wird es die Auflösung deines Host-Displays nicht selbst einstellen. Du musst sie manuell im Spiel setzen.
+\n
+\nWenn du eine benutzerdefinierte Auflösung in der NVIDIA Systemsteuerung erstellst, um die Auflösung deines Geräts anzupassen, stelle bitte sicher, dass du die Warnung von NVIDIA bezüglich möglicher Monitorschäden, PC-Instabilität und anderer potenzieller Probleme gelesen und verstanden hast.
+\n
+\nWir sind nicht verantwortlich für Probleme, die aus der Erstellung einer angepassten Auflösung auf deinem PC resultieren.
+\n
+\nSchließlich kann es sein, dass dein Gerät oder dein Host das Streaming in nativer Auflösung nicht unterstützt. Wenn es auf deinem Gerät nicht funktioniert, hast du leider Pech gehabt.</string>
+    <string name="title_native_res_dialog">Native Auflösungswarnung</string>
+    <string name="check_ports_msg">Überprüfe deine Firewall und Portweiterleitungsregeln für folgende(n) Port(s):</string>
+    <string name="early_termination_error">Beim Starten des Streams auf deinem Host ist etwas schief gelaufen.
+\n
+\nStelle sicher, dass du keine DRM-geschützten Inhalte auf deinem Host geöffnet hast. Du kannst auch versuchen, deinen Host neu zu starten.
+\n
+\nWenn das Problem weiterhin besteht, versuche deinen GPU-Treiber und GeForce Experience neu zu installieren.</string>
+    <string name="pcview_menu_header_unknown">Aktualisiere</string>
+    <string name="pcview_menu_header_offline">Offline</string>
+    <string name="pcview_menu_header_online">Online</string>
+    <!-- Array strings -->
+    <string name="videoformat_auto">Automatisch</string>
+    <string name="videoformat_hevcalways">Immer HEVC verwenden (könnte Crashes verursachen)</string>
+    <string name="title_frame_pacing">Video Frame-Pacing</string>
+    <string name="summary_frame_pacing">Lege fest, wie Videobilder getaktet werden. Die präzise Bildausgabe kann Videozeitstempel (PTS) verwenden und wird für die meisten Geräte empfohlen.</string>
+    <string name="pacing_latency">Niedrige Latenz (schnellere Reaktion)</string>
+    <string name="pacing_precise_sync">Präzises Bildtempo (empfohlen)</string>
+    <string name="pacing_experimental_low_latency">Ultraniedrige Latenz (experimentell)</string>
+    <string name="pacing_balanced">Ausgeglichen (Latenz und flüssige Wiedergabe)</string>
+    <string name="pacing_smoothness">Flüssige Wiedergabe zuerst (höhere Latenz)</string>
+    <string name="perf_overlay_streamdetails">Video Stream: %1$s %2$.2f FPS</string>
+    <string name="resolution_360p">360p</string>
+    <string name="resolution_1080p">1080p</string>
+    <string name="resolution_1440p">1440p</string>
+    <string name="resolution_4k">4K</string>
+    <string name="audioconf_stereo">Stereo</string>
+    <string name="audioconf_51surround">5.1 Surround Sound</string>
+    <string name="audioconf_71surround">7.1 Surround Sound</string>
+    <string name="perf_overlay_netlatency">Durchschnittliche Netzwerklatenz: %1$d ms (Abweichung: %2$d ms)</string>
+    <string name="resolution_480p">480p</string>
+    <string name="resolution_720p">720p</string>
+    <string name="summary_troubleshooting">Tipps zur Diagnose und Behebung häufiger Streaming-Probleme anzeigen</string>
+    <string name="pacing_balanced_alt">Ausgabe-FPS begrenzen (bis zur Bildwiederholrate)</string>
+    <string name="summary_checkbox_absolute_mouse_mode">Dies kann die Mausbeschleunigung für die Fernsteuerung natürlicher gestalten, ist aber mit vielen Spielen nicht kompatibel.</string>
+    <string name="title_troubleshooting">Anleitung zur Fehlersuche</string>
+    <string name="title_privacy_policy">Datenschutzbestimmungen</string>
+    <string name="title_checkbox_enable_audiofx">Unterstützung des System-Equalizer aktivieren</string>
+    <string name="summary_setup_guide">Zeige Anweisungen zum Einrichten Ihres Gaming-PCs für das Streaming an</string>
+    <string name="title_checkbox_absolute_mouse_mode">Modus für ferngesteuerte Maus</string>
+    <string name="category_help">Hilfe</string>
+    <string name="title_setup_guide">Einstellungsanleitung</string>
+    <string name="summary_privacy_policy">Moonlight\'s Datenschutzbestimmungen anzeigen</string>
+    <string name="summary_seekbar_deadzone">Hinweis: Einige Spiele können eine größere Controller-Totzone erzwingen als die, die in Moonlight konfiguriert ist.</string>
+    <string name="summary_checkbox_enable_audiofx">Ermöglicht das Funktionieren von Audioeffekten beim Streaming, kann aber die Audio-Latenz erhöhen</string>
+    <string name="title_checkbox_reduce_refresh_rate">Aktualisierungsrate verringern erlauben</string>
+    <string name="summary_checkbox_reduce_refresh_rate">Durch das Verringern der Display Aktualisierungsrate, kann, auf Kosten der Video-Latenz, der Akkuverbrauch reduziert werden</string>
+    <string name="frame_conversion_error">Der Host-PC hat einen schwerwiegenden Videocodierungsfehler gemeldet.
+\n
+\nVersuchen Sie, den HDR-Modus zu deaktivieren, die Streaming-Auflösung zu ändern oder die Bildschirmauflösung des Host-PCs zu ändern.</string>
+    <string name="videoformat_av1always">Immer AV1 verwenden (Experimentell)</string>
+    <string name="title_checkbox_gamepad_motion_sensors">Erlaube Benutzen von Gamepad Bewegungssensoren</string>
+    <string name="videoformat_h264always">Immer H.264 verwenden</string>
+    <string name="fps_suffix_fps">FPS</string>
+    <string name="category_gamepad_settings">Gamepad Einstellungen</string>
+    <string name="pair_pairing_help">Wenn dein Host PC Sunshine verwendet, navigiere zur Sunshine Web UI und gebe dort die PIN ein.</string>
+    <string name="title_checkbox_gamepad_touchpad_as_mouse">Die Maus immer mit dem Touchpad steuern</string>
+    <string name="perf_overlay_hostprocessinglatency">Host Verarbeitungslatenz min/max/avg: %1$.1f/%2$.1f/%3$.1f ms</string>
+    <string name="title_analog_scrolling">Verwenden Sie zum Scrollen einen Analogstick</string>
+    <string name="summary_analog_scrolling">Wählen Sie einen Analogstick aus, der zum scrollen im Mausemulationsmodus verwendet werden soll</string>
+    <string name="analogscroll_none">Keine (beide Sticks bewegen die Maus)</string>
+    <string name="analogscroll_right">Rechter Analogstick</string>
+    <string name="analogscroll_left">Linker Analogstick</string>
+    <string name="title_screen_combination_mode">Displaykombination</string>
+    <string name="summary_screen_combination_mode">Displaysteuerung für Foundation Sunshine</string>
+    <string name="screen_combination_mode_dialog_subtitle">Gilt für die Displaysteuerung von Foundation Sunshine</string>
+    <string name="screen_mode_host_default">Host folgen</string>
+    <string name="screen_mode_no_operation">Keine Aktion</string>
+    <string name="screen_mode_auto_activate">Aktivieren</string>
+    <string name="screen_mode_primary_streaming">Primär</string>
+    <string name="screen_mode_secondary_streaming">Sekundär</string>
+    <string name="screen_mode_exclusive_streaming">Exklusiv</string>
+    <string name="screen_mode_host_default_desc">Verwendet die Sunshine-Hosteinstellung, ohne sie zu überschreiben.</string>
+    <string name="screen_mode_no_operation_desc">Behält das aktuelle Displaylayout bei.</string>
+    <string name="screen_mode_auto_activate_desc">Aktiviert das ausgewählte Display für Streaming.</string>
+    <string name="screen_mode_primary_streaming_desc">Aktiviert das ausgewählte Display und legt es als primär fest.</string>
+    <string name="screen_mode_secondary_streaming_desc">Behält das physische Display als primär bei und verwendet das Foundation-Display als sekundär.</string>
+    <string name="screen_mode_exclusive_streaming_desc">Verwendet nur das ausgewählte Display und deaktiviert andere Displays.</string>
+    <string name="title_config_sync_backup_password">Passwort für Backup-Verschlüsselung</string>
+    <string name="title_document_handbook">Dokumentation</string>
+    <string name="summary_document_handbook">Zugehörige Dokumentation anzeigen</string>
+    <string name="title_about_us">Über uns</string>
+    <string name="title_checkbox_mic_volume_processing">Mikrofon-Lautstärkeverarbeitung</string>
+    <string name="summary_checkbox_mic_volume_processing">Passe die Mikrofonlautstärke an, bevor sie an den Host gesendet wird. Feste Verstärkung und Lautstärkeausgleich schließen sich gegenseitig aus.</string>
+    <string name="title_checkbox_mic_gain">Lautstärkeverstärkung</string>
+    <string name="summary_checkbox_mic_gain">Passe die Mikrofonlautstärke um einen festen Wert an. Positive Werte verstärken sie, negative schwächen sie ab.</string>
+    <string name="title_seekbar_mic_gain">Verstärkung</string>
+    <string name="summary_seekbar_mic_gain">Lege die feste Verstärkung fest. 0 dB behält die ursprüngliche Lautstärke bei und liegt in der Mitte des Schiebereglers.</string>
+    <string name="suffix_seekbar_mic_gain_db">dB</string>
+    <string name="title_checkbox_mic_balance">Lautstärkeausgleich</string>
+    <string name="summary_checkbox_mic_balance">Komprimiert laute Eingangssignale, um Lautstärkeschwankungen und das Risiko von Übersteuerung zu verringern.</string>
+    <string name="title_seekbar_mic_balance">Ausgangskompensation</string>
+    <string name="summary_seekbar_mic_balance" formatted="false">Lege die Nachverstärkung nach dem Lautstärkeausgleich fest. 50% entsprechen +4 dB und sind der empfohlene Wert.</string>
+    <string name="suffix_seekbar_mic_balance_target" formatted="false">%</string>
+    <string name="title_checkbox_mic_voice_enhancement">Sprachoptimierung</string>
+    <string name="summary_checkbox_mic_voice_enhancement">Reduziert tieffrequentes Rauschen und verbessert die Sprachverständlichkeit. Verfügbar bei fester Verstärkung und Lautstärkeausgleich.</string>
+    <string name="title_pyrowave_capability_diagnostic">PyroWave-Fähigkeitsprüfung</string>
+    <string name="summary_pyrowave_capability_diagnostic">Vulkan-Fähigkeiten und Voraussetzungen des aktuellen PyroWave-Decoders prüfen.</string>
+    <string name="pyrowave_diag_loading">PyroWave-Fähigkeiten werden geprüft…</string>
+    <string name="pyrowave_diag_runtime">API der mitgelieferten PyroWave-Bibliothek</string>
+    <string name="pyrowave_diag_gpu_frontend">GPU-Ausgabemodul</string>
+    <string name="pyrowave_diag_gpu_gate">Die GPU-Ausgabe benötigt Android 10+, arm64-v8a und Vulkan 1.3. Der SDR-Ausweichpfad benötigt Vulkan 1.2 und die unten genannten Decoder-Funktionen; er decodiert nicht ausschließlich auf der CPU.</string>
+    <string name="pyrowave_diag_ready">Die geprüften Voraussetzungen sind erfüllt</string>
+    <string name="pyrowave_diag_missing">Voraussetzungen der aktuellen Implementierung fehlen</string>
+    <string name="pyrowave_diag_scope">Dieser Bericht prüft nur die Angaben des Treibers. Fensterausgabe, Bildformate, Zielauflösung, HDR-Ausgabe und Decodierleistung müssen weiterhin beim Streaming geprüft werden.</string>
+    <string name="pyrowave_diag_loader_missing">Kein Vulkan-Loader zugänglich</string>
+    <string name="pyrowave_diag_no_devices">Kein physisches Vulkan-Gerät gefunden</string>
+    <string name="pyrowave_diag_query_failed">Vulkan-Fähigkeiten konnten nicht gelesen werden. Das bestätigt keine fehlende Unterstützung.</string>
+    <string name="pyrowave_diag_storage_path">8-Bit-Speicher oder große Texel-Puffer</string>
+    <string name="pyrowave_diag_gpu_backend">Voraussetzungen für die GPU-Ausgabe</string>
+    <string name="pyrowave_diag_staging_backend">Voraussetzungen für den SDR-Ausweichpfad</string>
+    <string name="pyrowave_diag_subgroup_range">Vollständige Compute-Untergruppen in wave4–wave128</string>
+    <string name="pyrowave_diag_max_workgroup">Threads pro Arbeitsgruppe</string>
+    <string name="pyrowave_diag_shared_memory">Gemeinsamer Speicher der Arbeitsgruppe</string>
+    <string name="pyrowave_diag_queue">Kombinierte Grafik- und Compute-Warteschlange</string>
+    <string name="pyrowave_diag_android_surface">Android-Vulkan-Surface-Erweiterungen</string>
+    <string name="pyrowave_diag_copy_failed">Bericht konnte nicht kopiert werden</string>
+    <string name="pyrowave_diag_present">Vorhanden</string>
+    <string name="pyrowave_diag_absent">Nicht vorhanden</string>
+    <string name="pyrowave_diag_vulkan_loader">Vulkan-Loader</string>
+    <string name="pyrowave_diag_subgroup_ops">Untergruppenoperationen</string>
+    <string name="pyrowave_diag_subgroup_size">Untergruppengröße</string>
+    <string name="pyrowave_diag_subgroup_limits">Min. / max. Untergruppengröße</string>
+    <string name="pyrowave_diag_required_subgroup">Erforderliche Untergruppenoperationen</string>
+    <string name="pyrowave_diag_texel_limit">Maximale Texel-Pufferelemente</string>
+    <string name="pyrowave_diag_back">Zurück</string>
+    <string name="pyrowave_diag_copy">Kopieren</string>
+    <string name="pyrowave_diag_copy_success">Bericht in die Zwischenablage kopiert</string>
+    <string name="pyrowave_diag_unavailable">Nicht verfügbar</string>
+    <string name="image_saved_successfully">Bild erfolgreich gespeichert unter: Pictures/vplus</string>
+    <string name="image_save_failed_with_error">Bild konnte nicht gespeichert werden: %1$s</string>
+    <string name="tip_double_tap_mouse">Tipp: Halten Sie den leeren Bereich oben in der Computerliste gedrückt, um das aktuelle Hintergrundbild zu speichern.</string>
+    <string name="pyrowave_negotiation_fallback">Die PyroWave-Aushandlung ist fehlgeschlagen. Wechsel zu %1$s.</string>
+    <string name="title_list_mouse_axis_correction">Mausrichtung korrigieren</string>
+    <string name="summary_list_mouse_axis_correction">Erfasste Mausbewegungen vor dem Senden an den Host drehen. Ändern Sie dies nur, wenn ein Android-Gerät gedrehte Mausachsen meldet.</string>
+    <string name="mouse_axis_correction_off">Aus</string>
+    <string name="mouse_axis_correction_90">Um 90 Grad drehen</string>
+    <string name="mouse_axis_correction_180">Um 180 Grad drehen</string>
+    <string name="mouse_axis_correction_270">Um 270 Grad drehen</string>
+    <string name="summary_checkbox_reverse_resolution">Nur aktivieren, wenn Ausrichtung oder Abmessungen des Bildes nicht stimmen; kann mit der Drehung des Geräts in Konflikt geraten.</string>
+    <string name="summary_checkbox_rotable_screen">Synchronisiert das Stream-Layout automatisch, wenn das Gerät zwischen Hoch- und Querformat wechselt.</string>
+    <string name="layout_page_device_text_1a70f">Touch-Eingabe umschalten</string>
+    <string name="game_menu_perf_metrics">Anzuzeigende Messwerte</string>
+    <string name="game_menu_perf_orientation_fixed">Dieser Stil verwendet ein festes Layout. Die gewählte Ausrichtung wird im Standardstil übernommen.</string>
+    <string name="game_menu_perf_orientation_docked">Die gewählte Ausrichtung wird nach dem Verlassen des angedockten Layouts übernommen.</string>
+    <string name="game_menu_perf_orientation_portrait">Im Hochformat ist das Layout immer vertikal.</string>
+    <string name="perf_sheet_previous_page">Vorherige Seite</string>
+    <string name="perf_sheet_next_page">Nächste Seite</string>
+    <string name="perf_sheet_settings">Einstellungen</string>
+    <string name="game_menu_perf_position_reset">Position zurücksetzen</string>
+    <string name="game_menu_perf_gestures">Gesten</string>
+    <string name="game_menu_perf_gestures_full">Alle</string>
+    <string name="game_menu_perf_gestures_long_only">Nur Halten</string>
+    <string name="game_menu_perf_gestures_custom">Aktuelle Gesten sind benutzerdefiniert</string>
+    <string name="game_menu_perf_moon">Mondphase</string>
+    <string name="crown_config_segment_layout">Layout</string>
+    <string name="crown_config_segment_touch">Berührung</string>
+    <string name="crown_config_segment_feedback">Vibration</string>
+    <string name="toast_absolute_mouse_mode_enabled">Absoluter Mausmodus aktiviert</string>
+    <string name="toast_relative_mouse_mode_enabled">Relativer Mausmodus aktiviert</string>
+</resources>

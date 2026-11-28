@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/custom_key_editor_scrim"
+    android:clickable="true"
+    android:focusable="false">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fadeScrollbars="false"
+        android:fillViewport="true"
+        android:focusable="false"
+        android:descendantFocusability="afterDescendants"
+        android:layoutMode="clipBounds"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbars="vertical"
+        tools:ignore="UselessParent">
+
+        <LinearLayout
+            android:id="@+id/dialog_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingLeft="64dp"
+            android:paddingTop="20dp"
+            android:paddingRight="64dp"
+            android:paddingBottom="20dp">
+
+            <!-- 标题栏 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/dialog_title_add_custom_key"
+                        android:textColor="?attr/appAccent"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/dialog_virtual_keyboard_hint"
+                        android:textColor="?attr/appAccent"
+                        android:textSize="14sp"
+                        android:textStyle="normal" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/button_save_key"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/app_button_background"
+                    android:minWidth="80dp"
+                    android:padding="8dp"
+                    android:text="@string/dialog_button_save"
+                    android:textColor="?attr/appAccent"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/button_close_dialog"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/app_dialog_list_item_bg"
+                    android:gravity="center"
+                    android:text="✕"
+                    android:textColor="?attr/appAccent"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- 按键名称和按键码平行排列 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- 按键名称输入框 -->
+                <EditText
+                    android:id="@+id/edit_text_key_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:autofillHints=""
+                    android:hint="@string/dialog_hint_key_name"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#888888" />
+
+                <!-- 按键码显示框 -->
+                <TextView
+                    android:id="@+id/text_view_key_codes"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:hint="@string/dialog_hint_key_codes"
+                    android:minHeight="48dp"
+                    android:paddingStart="4dp"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#888888"
+                    tools:ignore="RtlSymmetry" />
+
+                <!-- 清空按钮 -->
+                <Button
+                    android:id="@+id/button_clear_keys"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/app_button_background"
+                    android:text="@string/dialog_button_clear"
+                    android:textColor="?attr/appAccent" />
+
+            </LinearLayout>
+
+            <!-- 虚拟键盘容器 -->
+            <FrameLayout
+                android:id="@+id/keyboard_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp">
+
+                <!-- 复用王冠和串流虚拟键盘的 Main / Nav / Num 键区 -->
+                <include
+                    layout="@layout/keyboard_key_picker"
+                    android:layout_width="match_parent"
+                    android:layout_height="280dp" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</FrameLayout>

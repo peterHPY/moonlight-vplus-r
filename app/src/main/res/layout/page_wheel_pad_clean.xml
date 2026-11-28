@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.limelight.binding.input.advance_setting.superpage.SuperPageLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="380dp"
+    android:layout_height="match_parent"
+    android:tag="380">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="5dp"
+        android:paddingTop="3dp"
+        android:background="@drawable/crown_config_panel_bg">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+                        <!-- 页面标题 -->
+            <include layout="@layout/crown_inspector_header" />
+
+            <include layout="@layout/crown_inspector_preview" />
+
+
+            <!-- 🎡 基本设置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_wheel_basic"
+                    app:crownSectionIcon="@drawable/phc_settings"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="8dp"/>
+                
+                <!-- 中心文字 -->
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/layout_page_wheel_pad_text_c814c"
+                        android:textSize="12sp"
+                        android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                    <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                        android:id="@+id/page_wheel_pad_center_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:gravity="center"
+                        android:hint="@string/layout_page_wheel_pad_hint_84265"
+                        android:textSize="14sp"
+                        android:background="@drawable/crown_config_input_bg"
+                        android:paddingHorizontal="12dp"/>
+                </LinearLayout>
+                
+                <!-- 弹出选项 -->
+                <LinearLayout
+                    android:id="@+id/page_wheel_pad_popup_options_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    
+                    <LinearLayout
+                        style="@style/CrownSwitchRow">
+                        <TextView
+                            android:labelFor="@id/page_wheel_pad_popup_at_center_switch"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/layout_page_wheel_pad_text_43868"
+                            android:textSize="13sp"
+                    android:textColor="@color/crown_text_secondary" />
+                        <com.limelight.utils.AppSwitchView
+                            style="@style/CrownSwitchRowControl"
+                            android:id="@+id/page_wheel_pad_popup_at_center_switch"/>
+                    </LinearLayout>
+                    
+                    <LinearLayout
+                        style="@style/CrownSwitchRow">
+                        <TextView
+                            android:labelFor="@id/page_wheel_pad_preview_group_switch"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/layout_page_wheel_pad_text_91286"
+                            android:textSize="13sp"
+                    android:textColor="@color/crown_text_secondary" />
+                        <com.limelight.utils.AppSwitchView
+                            style="@style/CrownSwitchRowControl"
+                            android:id="@+id/page_wheel_pad_preview_group_switch"/>
+                    </LinearLayout>
+
+                    <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                        android:id="@+id/page_wheel_pad_trigger_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="8dp"
+                        app:text="@string/wheel_trigger_size"
+                        app:min="60"
+                        app:max="300"
+                        app:progress="130" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 🎯 轮盘设置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_wheel_config"
+                    app:crownSectionIcon="@drawable/phc_gamepad"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="8dp"/>
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_segment_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_wheel_pad_163a1"
+                    app:max="16"
+                    app:min="2"
+                    app:progress="8" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:labelFor="@id/page_wheel_pad_segment_alignment"
+                    android:text="@string/wheel_alignment_title"
+                    android:textColor="@color/crown_text_secondary"
+                    android:textSize="12sp" />
+
+                <Spinner
+                    android:id="@+id/page_wheel_pad_segment_alignment"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@drawable/crown_config_input_bg" />
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_wheel_pad_4b2d6" />
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_inner_radius"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_wheel_pad_881da"
+                    app:max="90"
+                    app:min="0"
+                    app:progress="30"/>
+            </LinearLayout>
+
+            <!-- 🔑 按键值设置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_key_values"
+                    app:crownSectionIcon="@drawable/phc_key"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="4dp"/>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/layout_page_wheel_pad_text_cfb46"
+                    android:textSize="12sp"
+                    android:textColor="@color/crown_text_secondary"
+                    android:paddingBottom="8dp"/>
+                
+                <LinearLayout
+                    android:id="@+id/page_wheel_pad_values_container"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- 📐 位置和尺寸 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_position_size"
+                    app:crownSectionIcon="@drawable/phc_bounding_box"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="8dp"/>
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_central_x"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="X" />
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_central_y"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="Y" />
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_thick"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_analog_stick_ae177"
+                    app:max="20"
+                    app:min="0"
+                    app:progress="5"/>
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_layer"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_analog_stick_6896d"
+                    app:max="140"
+                    app:min="40"
+                    app:progress="40"/>
+            </LinearLayout>
+
+            <!-- 🎨 边框颜色 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_border_color"
+                    app:crownSectionIcon="@drawable/phc_palette"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="8dp"/>
+                
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/layout_page_analog_stick_text_9b4ba"
+                            android:textSize="12sp"
+                            android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                        <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                            android:id="@+id/page_wheel_pad_normal_color"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:gravity="center"
+                            android:textSize="13sp"
+                            android:background="@drawable/crown_color_input_bg" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/layout_page_wheel_pad_text_97f5a"
+                            android:textSize="12sp"
+                            android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                        <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                            android:id="@+id/page_wheel_pad_pressed_color"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:gravity="center"
+                            android:textSize="13sp"
+                            android:background="@drawable/crown_color_input_bg"/>
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/layout_page_analog_stick_text_4573a"
+                        android:textSize="12sp"
+                        android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                    <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                        android:id="@+id/page_wheel_pad_background_color"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:textSize="13sp"
+                        android:background="@drawable/crown_color_input_bg" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ✏️ 文字设置 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_text_settings"
+                    app:crownSectionIcon="@drawable/phc_action_edit"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="8dp"/>
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_text_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_wheel_pad_a0e87"/>
+                
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/layout_page_wheel_pad_text_3ed82"
+                        android:textSize="12sp"
+                        android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                    <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                        android:id="@+id/page_wheel_pad_normal_text_color"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:textSize="13sp"
+                        android:background="@drawable/crown_color_input_bg" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/layout_page_wheel_pad_text_pressed_text_color"
+                        android:textSize="12sp"
+                        android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                    <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                        android:id="@+id/page_wheel_pad_pressed_text_color"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:textSize="13sp"
+                        android:background="@drawable/crown_color_input_bg" />
+                </LinearLayout>
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_trigger_text_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_wheel_pad_6c613"/>
+                
+                <com.limelight.binding.input.advance_setting.superpage.NumberSeekbar
+                    android:id="@+id/page_wheel_pad_center_text_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginVertical="4dp"
+                    app:text="@string/apptext_pg_wheel_pad_ea2ce"/>
+                
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/layout_page_wheel_pad_text_58796"
+                        android:textSize="12sp"
+                        android:paddingBottom="4dp"
+                    android:textColor="@color/crown_text_secondary" />
+                    <com.limelight.binding.input.advance_setting.superpage.ElementEditText
+                        android:id="@+id/page_wheel_pad_center_text_color"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:textSize="13sp"
+                        android:background="@drawable/crown_color_input_bg" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 🔧 操作 -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/crown_config_section_bg"
+                android:padding="12dp">
+                <com.limelight.binding.input.advance_setting.superpage.CrownSectionTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/page_section_operations"
+                    app:crownSectionIcon="@drawable/phc_settings"
+                    style="@style/CrownSectionLabel"
+                    android:paddingBottom="8dp"/>
+                
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp">
+                    <Button
+                        android:id="@+id/page_wheel_pad_copy"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="@string/layout_capability_diagnostic_text_79d3a"/>
+                    <Button
+                        android:id="@+id/page_wheel_pad_delete"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="@string/layout_config_item_text_2f4aa"/>
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</com.limelight.binding.input.advance_setting.superpage.SuperPageLayout>

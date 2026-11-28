@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unable_to_pin_shortcut">Η τρέχουσα εφαρμογή εκκίνησης δεν επιτρέπει τη δημιουργία καρφιτσωμένων συντομεύσεων.</string>
+    <string name="pcview_menu_delete_pc">Διαγραφή υπολογιστή</string>
+    <string name="nettest_text_success">Το δίκτυό σας δεν φαίνεται να μπλοκάρει το Moonlight. Αν εξακολουθείτε να έχετε πρόβλημα σύνδεσης, ελέγξτε τις ρυθμίσεις του τείχους προστασίας του υπολογιστή σας.
+\n
+\nΕάν προσπαθείτε να κάνετε streaming μέσω του Διαδικτύου, εγκαταστήστε το Moonlight Internet Hosting Tool στον υπολογιστή σας και εκτελέστε το συμπεριλαμβανόμενο Internet Streaming Tester για να ελέγξετε τη σύνδεση του υπολογιστή σας στο Διαδίκτυο.</string>
+    <string name="error_manager_not_running">Η υπηρεσία ComputerManager δεν εκτελείται. Περιμένετε μερικά δευτερόλεπτα ή επανεκκινήστε την εφαρμογή.</string>
+    <string name="message_decoding_error">Το Moonlight κατέρρευσε λόγω ασυμβατότητας με τον αποκωδικοποιητή βίντεο αυτής της συσκευής. Βεβαιωθείτε ότι το GeForce Experience έχει ενημερωθεί στην τελευταία έκδοση στον υπολογιστή σας. Δοκιμάστε να προσαρμόσετε τις ρυθμίσεις ροής, εάν οι καταρρεύσεις συνεχίζονται.</string>
+    <string name="help_loading_title">Πρόγραμμα προβολής βοήθειας</string>
+    <string name="help_loading_msg">Φόρτωση σελίδας βοήθειας…</string>
+    <string name="pcview_menu_header_online">Σε σύνδεση</string>
+    <string name="pcview_menu_header_unknown">Ανανέωση</string>
+    <string name="pcview_menu_app_list">Προβολή όλων των εφαρμογών</string>
+    <string name="pcview_menu_pair_pc">Σύζευξη με υπολογιστή</string>
+    <string name="pcview_menu_unpair_pc">Κατάργηση ζεύξης</string>
+    <string name="pcview_menu_send_wol">Αποστολή αιτήματος Wake-On-LAN</string>
+    <string name="nettest_title_waiting">Δοκιμή σύνδεσης δικτύου</string>
+    <string name="nettest_title_done">Ολοκληρώθηκε η δοκιμή δικτύου</string>
+    <string name="nettest_text_inconclusive">Η δοκιμή δικτύου δεν μπορούσε να πραγματοποιηθεί επειδή κανένας από τους διακομιστές δοκιμής σύνδεσης της Moonlight δεν ήταν προσβάσιμος. Ελέγξτε τη σύνδεσή σας στο Internet ή δοκιμάστε ξανά αργότερα.</string>
+    <string name="nettest_text_blocked">Η τρέχουσα σύνδεση δικτύου της συσκευής σας εμποδίζει το Moonlight. Η ροή μέσω του Internet ενδέχεται να μην λειτουργεί ενώ είστε συνδεδεμένοι σε αυτό το δίκτυο.</string>
+    <string name="pairing">Σύζευξη…</string>
+    <string name="pair_pc_offline">Ο υπολογιστής είναι εκτός σύνδεσης</string>
+    <string name="pair_pc_ingame">Ο υπολογιστής βρίσκεται αυτή τη στιγμή σε παιχνίδι. Πρέπει να κλείσετε το παιχνίδι πριν κάνετε σύζευξη.</string>
+    <string name="pair_pairing_title">Σύζευξη</string>
+    <string name="pair_pairing_msg">Εισαγάγετε τον ακόλουθο κωδικό PIN στον υπολογιστή προορισμού:</string>
+    <string name="pair_incorrect_pin">Λανθασμένο PIN</string>
+    <string name="pair_already_in_progress">Η σύζευξη βρίσκεται ήδη σε εξέλιξη</string>
+    <string name="wol_pc_online">Ο υπολογιστής είναι συνδεδεμένος</string>
+    <string name="wol_waking_pc">Αφύπνιση υπολογιστή…</string>
+    <string name="wol_waking_msg">Μπορεί να χρειαστούν μερικά δευτερόλεπτα για να αφυπνισθεί ο υπολογιστής σας. Αν δεν το κάνει, βεβαιωθείτε ότι έχει ρυθμιστεί σωστά για Wake-On-LAN.</string>
+    <string name="scut_invalid_app_id">Η παρεχόμενη εφαρμογή δεν είναι έγκυρη</string>
+    <string name="scut_invalid_uuid">Ο παρεχόμενος υπολογιστής δεν είναι έγκυρος</string>
+    <string name="pcview_menu_details">Προβολή λεπτομερειών</string>
+    <string name="nettest_text_failure">Η τρέχουσα σύνδεση δικτύου της συσκευής σας φαίνεται να εμποδίζει το Moonlight. Η ροή μέσω του Internet ενδέχεται να μην λειτουργεί ενώ είστε συνδεδεμένοι σε αυτό το δίκτυο.
+\n
+\nΟι ακόλουθες θύρες δικτύου αποκλείστηκαν:
+\n</string>
+    <string name="perf_overlay_netlatency">Μέσος λανθάνων χρόνος δικτύου: %1$d MS (διακύμανση: %2$d ms)</string>
+    <string name="applist_menu_hide_app">Απόκρυψη εφαρμογής</string>
+    <string name="applist_refresh_title">Λίστα εφαρμογών</string>
+    <string name="applist_refresh_error_title">Σφάλμα</string>
+    <string name="applist_refresh_error_msg">Απέτυχε η λήψη λίστας εφαρμογών</string>
+    <string name="applist_quit_fail">Αποτυχία διακοπής</string>
+    <string name="applist_quit_confirmation">Είστε σίγουροι ότι θέλετε να τερματίσετε την τρέχουσα εφαρμογή; Όλα τα μη αποθηκευμένα δεδομένα θα χαθούν.</string>
+    <string name="dialog_text_reset_osc">Είστε βέβαιοι ότι θέλετε να διαγράψετε την αποθηκευμένη διάταξη στοιχείων ελέγχου στην οθόνη;</string>
+    <string name="unpair_error">Η συσκευή δεν είχε συζευξηθεί</string>
+    <string name="error_pc_offline">Ο υπολογιστής είναι εκτός σύνδεσης</string>
+    <string name="error_unknown_host">Αποτυχία επίλυσης ονόματος κεντρικού υπολογιστή</string>
+    <string name="title_decoding_error">Ο αποκωδικοποιητής βίντεο κατέρρευσε</string>
+    <string name="title_decoding_reset">Επαναφορά ρυθμίσεων βίντεο</string>
+    <string name="message_decoding_reset">Ο αποκωδικοποιητής βίντεο της συσκευής σας συνεχίζει να κολλάει στις επιλεγμένες ρυθμίσεις ροής. Οι ρυθμίσεις ροής σας επαναφέρθηκαν στις προεπιλογές.</string>
+    <string name="error_usb_prohibited">Η πρόσβαση μέσω USB απαγορεύεται από το διαχειριστή της συσκευής σας. Ελέγξτε τις ρυθμίσεις Knox ή MDM.</string>
+    <string name="no_video_received_error">Δεν ελήφθη βίντεο από τον κεντρικό υπολογιστή.</string>
+    <string name="no_frame_received_error">Η σύνδεσή σας στο δίκτυο δεν αποδίδει καλά. Μειώστε το bitrate ή δοκιμάστε μια ταχύτερη σύνδεση.</string>
+    <string name="check_ports_msg">Ελέγξτε το τείχος προστασίας και τους κανόνες προώθησης θυρών για τις θύρες:</string>
+    <string name="conn_establishing_title">Δημιουργία σύνδεσης</string>
+    <string name="conn_establishing_msg">Έναρξη σύνδεσης</string>
+    <string name="conn_metered">Προειδοποίηση: Η ενεργή σύνδεσή σας στο δίκτυο έχει όριο δεδομένων!</string>
+    <string name="conn_client_latency">Μέσος χρόνος αποκωδικοποίησης πλαισίων:</string>
+    <string name="conn_client_latency_hw">Λανθάνων χρόνος αποκωδικοποιητή υλικού:</string>
+    <string name="conn_hardware_latency">Μέση καθυστέρηση αποκωδικοποίησης υλικού:</string>
+    <string name="conn_starting">Εκκίνηση</string>
+    <string name="conn_terminated_msg">Η σύνδεση τερματίστηκε</string>
+    <string name="ip_hint">Διεύθυνση IP του υπολογιστή GeForce</string>
+    <string name="yes">Ναί</string>
+    <string name="perf_overlay_streamdetails">Ροή βίντεο: %1$s %2$.2f FPS</string>
+    <string name="perf_overlay_decoder">Αποκωδικοποιητής: %1$s</string>
+    <string name="perf_overlay_incomingfps">Ρυθμός εισερχόμενων καρέ από το δίκτυο: %1$.2f FPS</string>
+    <string name="applist_menu_cancel">Ακύρωση</string>
+    <string name="applist_menu_tv_channel">Προσθήκη στο κανάλι</string>
+    <string name="applist_refresh_msg">Ανανέωση εφαρμογών…</string>
+    <string name="addpc_success">Ο υπολογιστής προστέθηκε με επιτυχία</string>
+    <string name="addpc_unknown_host">Αδυναμία επίλυσης διεύθυνσης υπολογιστή. Βεβαιωθείτε ότι δεν κάνατε τυπογραφικό λάθος στη διεύθυνση.</string>
+    <string name="title_fps_list">Ρυθμός καρέ βίντεο</string>
+    <string name="summary_fps_list">Αύξηση για πιο ομαλή ροή βίντεο. Μειώστε για καλύτερες επιδόσεις σε συσκευές χαμηλότερων προδιαγραφών.</string>
+    <string name="title_seekbar_bitrate">Ρυθμός bit βίντεο</string>
+    <string name="summary_seekbar_bitrate">Ο υψηλότερος ρυθμός bit βελτιώνει την ποιότητα εικόνας, αλλά χρησιμοποιεί περισσότερο εύρος ζώνης· ο χαμηλότερος είναι καταλληλότερος για πιο αργά ή ασταθή δίκτυα. Αν η ροή κολλάει, μειώστε τον πρώτα και αυξήστε τον όταν το δίκτυο είναι σταθερό αλλά η εικόνα δεν είναι αρκετά καθαρή· για 1080p60 ξεκινήστε περίπου στα 10–20 Mbps.</string>
+    <string name="suffix_seekbar_bitrate_mbps">Mbps</string>
+    <string name="title_checkbox_stretch_video">Επέκταση βίντεο σε πλήρη οθόνη</string>
+    <string name="resolution_prefix_native">Εγγενής</string>
+    <string name="category_audio_settings">Ρυθμίσεις ήχου</string>
+    <string name="title_audio_config_list">Ρύθμιση παραμέτρων ήχου surround</string>
+    <string name="suffix_seekbar_deadzone">%</string>
+    <string name="title_checkbox_xb1_driver">Πρόγραμμα οδήγησης για Xbox 360/One USB gamepad</string>
+    <string name="summary_checkbox_xb1_driver">Ενεργοποιεί ένα ενσωματωμένο πρόγραμμα οδήγησης USB για συσκευές χωρίς εγγενή υποστήριξη χειριστηρίου Xbox</string>
+    <string name="title_checkbox_usb_bind_all">Παράκαμψη εγγενούς υποστήριξης του Xbox gamepad</string>
+    <string name="summary_checkbox_usb_bind_all">Χρησιμοποιήστε το πρόγραμμα οδήγησης USB του Moonlight για όλα τα υποστηριζόμενα gamepad, ακόμα και αν υπάρχει υποστήριξη εγγενούς ελεγκτή Xbox</string>
+    <string name="title_checkbox_mouse_emulation">Εξομοίωση ποντικιού μέσω gamepad</string>
+    <string name="title_checkbox_mouse_nav_buttons">Ενεργοποίηση κουμπιών ποντικιού πίσω και εμπρός</string>
+    <string name="summary_checkbox_mouse_nav_buttons">Η ενεργοποίηση αυτής της επιλογής μπορεί να διακόψει το δεξί κλικ σε ορισμένες συσκευές με σφάλματα</string>
+    <string name="title_checkbox_flip_face_buttons">Αναστροφή κουμπιών πρόσωψης</string>
+    <string name="summary_checkbox_flip_face_buttons">Αλλάζει τα κουμπιά πρόσοψης A/B και X/Y για τα gamepad και τα χειριστήρια στην οθόνη</string>
+    <string name="summary_checkbox_show_onscreen_controls">Εμφάνιση επικάλυψης εικονικού ελεγκτή στην οθόνη αφής</string>
+    <string name="title_checkbox_vibrate_osc">Ενεργοποίηση δόνησης</string>
+    <string name="title_only_l3r3">Εμφάνιση μόνο των L3 και R3</string>
+    <string name="summary_only_l3r3">Απόκρυψη όλων των εικονικών κουμπιών εκτός των L3 και R3</string>
+    <string name="dialog_title_reset_osc">Επαναφορά διάταξης</string>
+    <string name="toast_reset_osc_success">Επαναφορά των στοιχείων ελέγχου στην οθόνη στις προεπιλογές</string>
+    <string name="summary_osc_opacity">Κάντε τα στοιχεία ελέγχου στην οθόνη περισσότερο/λιγότερο διαφανή</string>
+    <string name="suffix_osc_opacity">%</string>
+    <string name="category_ui_settings">Ρυθμίσεις διεπαφής χρήστη</string>
+    <string name="title_checkbox_enable_pip">Ενεργοποίηση της λειτουργίας παρατηρητή εικόνας μέσα σε εικόνα</string>
+    <string name="summary_checkbox_enable_pip">Επιτρέπει την προβολή της ροής (αλλά όχι τον έλεγχο) κατά την εκτέλεση πολλαπλών εργασιών</string>
+    <string name="title_language_list">Γλώσσα</string>
+    <string name="summary_language_list">Γλώσσα που χρησιμοποιείται για το Moonlight</string>
+    <string name="title_checkbox_small_icon_mode">Χρησιμοποιήστε μικρά κουτιά</string>
+    <string name="scut_not_paired">Ο υπολογιστής δεν έχει συζευχθεί</string>
+    <string name="pcview_menu_header_offline">Εκτός σύνδεσης</string>
+    <string name="pcview_menu_test_network">Δοκιμή σύνδεσης δικτύου</string>
+    <string name="nettest_text_waiting">Το Moonlight δοκιμάζει τη σύνδεση δικτύου σας για να διαπιστώσει εάν κάποια θύρα είναι αποκλεισμένη.
+\n
+\n
+\nΑυτό μπορεί να πάρει μερικά δευτερόλεπτα…</string>
+    <string name="pair_fail">Η σύζευξη απέτυχε</string>
+    <string name="wol_no_mac">Δεν είναι δυνατή η αφύπνιση του υπολογιστή επειδή το GFE δεν έστειλε διεύθυνση MAC</string>
+    <string name="wol_fail">Απέτυχε η αποστολή πακέτων Wake-On-LAN</string>
+    <string name="unpairing">Κατάργηση σύζευξης…</string>
+    <string name="unpair_success">Καταργήθηκε η σύζευξη με επιτυχία</string>
+    <string name="unpair_fail">Αποτυχία κατάργησης σύζευξης</string>
+    <string name="summary_checkbox_small_icon_mode">Το μικρότερο box art στο πλέγμα εφαρμογών επιτρέπει σε περισσότερες εφαρμογές να είναι ορατές στην οθόνη</string>
+    <string name="category_host_settings">Ρυθμίσεις κεντρικού υπολογιστή</string>
+    <string name="title_checkbox_host_audio">Αναπαραγωγή ήχου στον υπολογιστή</string>
+    <string name="summary_checkbox_host_audio">Αναπαραγωγή ήχου από τον υπολογιστή και αυτή τη συσκευή</string>
+    <string name="title_checkbox_disable_warnings">Απενεργοποίηση προειδοποιητικών μηνυμάτων</string>
+    <string name="summary_checkbox_disable_warnings">Απενεργοποίηση των προειδοποιητικών μηνυμάτων σύνδεσης στην οθόνη κατά τη ροή</string>
+    <string name="summary_disable_frame_drop">Μπορεί να μειώσει το micro-stuttering σε ορισμένες συσκευές, αλλά μπορεί να αυξήσει την καθυστέρηση</string>
+    <string name="title_enable_hdr">Ενεργοποίηση HDR (πειραματικό)</string>
+    <string name="summary_enable_hdr">Μεταδώστε HDR όταν το παιχνίδι και η GPU του υπολογιστή το υποστηρίζουν. Το HDR απαιτεί GPU της σειράς GTX 1000 ή νεότερη.</string>
+    <string name="summary_enable_post_stream_toast">Εμφάνιση ενός μηνύματος πληροφοριών καθυστέρησης μετά το τέλος της ροής</string>
+    <string name="scut_deleted_pc">Ο υπολογιστής διαγράφηκε</string>
+    <string name="scut_pc_not_found">Ο υπολογιστής δεν βρέθηκε</string>
+    <string name="early_termination_error">Κάτι πήγε στραβά στον κεντρικό υπολογιστή σας κατά την εκκίνηση της ροής.
+\n
+\nΒεβαιωθείτε ότι δεν έχετε ανοιχτό περιεχόμενο που προστατεύεται από DRM στον κεντρικό υπολογιστή σας. Μπορείτε επίσης να δοκιμάσετε να κάνετε επανεκκίνηση του κεντρικού υπολογιστή σας.
+\n
+\nΑν το πρόβλημα παραμένει, δοκιμάστε να επανεγκαταστήσετε τα προγράμματα οδήγησης της κάρτας γραφικών και το GeForce Experience.</string>
+    <string name="conn_terminated_title">Η σύνδεση τερματίστηκε</string>
+    <string name="help">Βοήθεια</string>
+    <string name="perf_overlay_netdrops">Πλαίσια που απορρίπτονται από τη σύνδεση δικτύου σας: %1$.2f%%</string>
+    <string name="applist_quit_app">Εγκατάλειψη</string>
+    <string name="msg_add_pc">Σύνδεση στον υπολογιστή…</string>
+    <string name="error_404">Το GFE επέστρεψε ένα σφάλμα HTTP 404. Βεβαιωθείτε ότι ο υπολογιστής σας χρησιμοποιεί μια υποστηριζόμενη κάρτα γραφικών. Η χρήση λογισμικού απομακρυσμένης επιφάνειας εργασίας μπορεί επίσης να προκαλέσει αυτό το σφάλμα. Δοκιμάστε την επανεκκίνηση του υπολογιστή σας ή την επανεγκατάσταση του GFE.</string>
+    <string name="video_decoder_init_failed">Απέτυχε η προετοιμασία του αποκωδικοποιητή βίντεο. Η συσκευή σας ενδέχεται να μην υποστηρίζει την επιλεγμένη ανάλυση ή ρυθμό καρέ.</string>
+    <string name="perf_overlay_dectime">Μέσος χρόνος αποκωδικοποίησης: %1$.2f ms</string>
+    <string name="title_add_pc">Προσθήκη υπολογιστή χειροκίνητα</string>
+    <string name="lost_connection">Χάθηκε η σύνδεση με τον υπολογιστή</string>
+    <string name="title_details">Λεπτομέρειες</string>
+    <string name="applist_menu_resume">Συνέχιση περιόδου λειτουργίας</string>
+    <string name="applist_menu_quit">Έξοδος από τη συνεδρία</string>
+    <string name="addpc_wrong_sitelocal">Αυτή η διεύθυνση δεν φαίνεται σωστή. Πρέπει να χρησιμοποιείτε τη δημόσια διεύθυνση IP του δρομολογητή σας για ροή μέσω του Διαδικτύου.</string>
+    <string name="conn_error_title">Σφάλμα σύνδεσης</string>
+    <string name="conn_error_msg">Απέτυχε η εκκίνηση</string>
+    <string name="searching_pc">Αναζήτηση για υπολογιστές με GameStream σε λειτουργία...
+\n
+\n Βεβαιωθείτε ότι το GameStream είναι ενεργοποιημένο στις ρυθμίσεις GeForce Experience SHIELD.</string>
+    <string name="no">Οχι</string>
+    <string name="delete_pc_msg">Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτόν τον υπολογιστή;</string>
+    <string name="slow_connection_msg">Αργή σύνδεση με υπολογιστή
+\nΜειώστε το bitrate σας</string>
+    <string name="poor_connection_msg">Κακή σύνδεση με τον υπολογιστή</string>
+    <string name="applist_connect_msg">Σύνδεση σε υπολογιστή…</string>
+    <string name="applist_menu_quit_and_start">Τερματισμός τρέχοντος παιχνιδιού και έναρξη</string>
+    <string name="summary_checkbox_touchscreen_trackpad">Εάν είναι ενεργοποιημένη, η οθόνη αφής λειτουργεί σαν trackpad. Εάν είναι απενεργοποιημένη, η οθόνη αφής ελέγχει απευθείας τον κέρσορα του ποντικιού.</string>
+    <string name="title_checkbox_multi_controller">Αυτόματη ανίχνευση παρουσίας gamepad</string>
+    <string name="applist_menu_details">Προβολή λεπτομερειών</string>
+    <string name="applist_quit_success">Επιτυχής έξοδος</string>
+    <string name="applist_menu_scut">Δημιουργία συντόμευσης</string>
+    <string name="applist_details_id">Αναγνωριστικό εφαρμογής:</string>
+    <string name="addpc_fail">Αδυναμία σύνδεσης με τον καθορισμένο υπολογιστή. Βεβαιωθείτε ότι οι απαιτούμενες θύρες επιτρέπονται μέσω του τείχους προστασίας.</string>
+    <string name="addpc_enter_ip">Πρέπει να εισαγάγετε μια διεύθυνση IP</string>
+    <string name="title_resolution_list">Ανάλυση βίντεο</string>
+    <string name="summary_audio_config_list">Ενεργοποίηση ήχου surround 5.1 ή 7.1 για συστήματα οικιακού κινηματογράφου</string>
+    <string name="category_input_settings">Ρυθμίσεις εισόδου</string>
+    <string name="title_checkbox_touchscreen_trackpad">Χρήση της οθόνης αφής ως trackpad</string>
+    <string name="summary_checkbox_multi_controller">Η απενεργοποίηση αυτής της επιλογής αναγκάζει ένα gamepad να είναι πάντα παρόν</string>
+    <string name="category_basic_settings">Βασικές ρυθμίσεις</string>
+    <string name="summary_resolution_list">Αυξήστε για να βελτιώσετε την ευκρίνεια της εικόνας. Μειώστε για καλύτερη απόδοση σε συσκευές χαμηλότερων επιδόσεων και σε πιο αργά δίκτυα.</string>
+    <string name="title_native_res_dialog">Προειδοποίηση εγγενούς ανάλυσης</string>
+    <string name="text_native_res_dialog">Οι λειτουργίες εγγενούς ανάλυσης δεν υποστηρίζονται επίσημα από το GeForce Experience, επομένως δεν θα ορίσει το ίδιο την ανάλυση της οθόνης υποδοχής σας. Θα πρέπει να τη ρυθμίσετε χειροκίνητα κατά τη διάρκεια του παιχνιδιού.
+\n
+\nΕάν επιλέξετε να δημιουργήσετε μια προσαρμοσμένη ανάλυση στον Πίνακα Ελέγχου της NVIDIA για να ταιριάζει με την ανάλυση της συσκευής σας, βεβαιωθείτε ότι έχετε διαβάσει και κατανοήσει την προειδοποίηση της NVIDIA σχετικά με πιθανή βλάβη της οθόνης, αστάθεια του υπολογιστή και άλλα πιθανά προβλήματα.
+\n
+\nΔεν είμαστε υπεύθυνοι για τυχόν προβλήματα που προκύπτουν από τη δημιουργία προσαρμοσμένης ανάλυσης στον υπολογιστή σας.
+\n
+\nΤέλος, η συσκευή ή ο κεντρικός υπολογιστής σας ενδέχεται να μην υποστηρίζει ροή σε εγγενή ανάλυση. Εάν δεν λειτουργεί στη συσκευή σας, δυστυχώς δεν είστε τυχεροί.</string>
+    <string name="title_seekbar_deadzone">Ρύθμιση της νεκρής ζώνης του αναλογικού μοχλού</string>
+    <string name="summary_checkbox_mouse_emulation">Με παρατεταμένο πάτημα του κουμπιού Έναρξη θα αλλάξει το gamepad σε λειτουργία ποντικιού</string>
+    <string name="category_on_screen_controls_settings">Ρυθμίσεις στοιχείων ελέγχου στην οθόνη</string>
+    <string name="summary_reset_osc">Επαναφέρει όλα τα στοιχεία ελέγχου στην οθόνη στο προεπιλεγμένο μέγεθος και τη θέση τους</string>
+    <string name="title_checkbox_show_onscreen_controls">Εμφάνιση στοιχείων ελέγχου στην οθόνη</string>
+    <string name="summary_checkbox_vibrate_osc">Δονεί τη συσκευή σας για να μιμηθεί το rumble για τα χειριστήρια στην οθόνη</string>
+    <string name="title_reset_osc">Εκκαθάριση αποθηκευμένης διάταξης στοιχείων ελέγχου στην οθόνη</string>
+    <string name="dialog_title_osc_opacity">Αλλαγή αδιαφάνειας</string>
+    <string name="title_checkbox_enable_sops">Βελτιστοποίηση ρυθμίσεων παιχνιδιού</string>
+    <string name="summary_checkbox_enable_sops">Επιτρέψτε στη GFE να τροποποιήσει τις ρυθμίσεις του παιχνιδιού για βέλτιστη ροή</string>
+    <string name="category_advanced_settings">Προηγμένες ρυθμίσεις</string>
+    <string name="title_video_format">Αλλαγή ρυθμίσεων HEVC</string>
+    <string name="title_enable_post_stream_toast">Εμφάνιση μηνύματος λανθάνοντος χρόνου μετά τη ροή</string>
+    <string name="summary_video_format">Δεν είστε σίγουροι τι να επιλέξετε; Χρησιμοποιήστε την επιλογή «Αυτόματα». Το HEVC συνιστάται για τις περισσότερες σύγχρονες συσκευές και συνήθως ισορροπεί ποιότητα εικόνας, εύρος ζώνης και HDR· το AV1 μπορεί να εξοικονομήσει εύρος ζώνης όταν υποστηρίζεται και από τις δύο πλευρές, αλλά σε ορισμένες συσκευές μπορεί να έχει μεγαλύτερη καθυστέρηση αποκωδικοποίησης· το H.264 έχει την καλύτερη συμβατότητα, αλλά χρειάζεται περισσότερο εύρος ζώνης και δεν υποστηρίζει HDR.</string>
+    <string name="error_code_prefix">Κωδικός σφάλματος:</string>
+    <string name="frame_conversion_error">Ο υπολογιστής φιλοξενίας ανέφερε ένα σφάλμα κωδικοποίησης βίντεο.
+\n
+\nΔοκιμάστε να απενεργοποιήσετε τη λειτουργία HDR, να αλλάξετε την ανάλυση ροής ή να αλλάξετε την ανάλυση οθόνης του υπολογιστή φιλοξενίας.</string>
+    <string name="pcview_menu_eol">Λήξη Υποστήριξης NVIDA GameStream</string>
+    <string name="pair_pairing_help">Εάν ο υπολογιστής οικοδεσπότης χρησιμοποιεί το Sunshine, πλοηγηθείτε στην διαδικτυακή διεπαφή χρήστη του Sunshine για να εισάγετε το PIN.</string>
+    <string name="title_config_sync_backup_password">Κωδικός κρυπτογράφησης αντιγράφου ασφαλείας</string>
+    <string name="category_help">Βοήθεια</string>
+    <string name="title_document_handbook">Τεκμηρίωση</string>
+    <string name="summary_document_handbook">Προβολή σχετικής τεκμηρίωσης</string>
+    <string name="title_about_us">Σχετικά με εμάς</string>
+    <string name="title_checkbox_mic_volume_processing">Επεξεργασία έντασης μικροφώνου</string>
+    <string name="summary_checkbox_mic_volume_processing">Ρυθμίστε την ένταση του μικροφώνου πριν σταλεί στον κεντρικό υπολογιστή. Η σταθερή ενίσχυση και η εξισορρόπηση έντασης δεν μπορούν να χρησιμοποιούνται ταυτόχρονα.</string>
+    <string name="title_checkbox_mic_gain">Ενίσχυση έντασης</string>
+    <string name="summary_checkbox_mic_gain">Ρυθμίστε την ένταση του μικροφώνου κατά μια σταθερή τιμή. Οι θετικές τιμές την ενισχύουν και οι αρνητικές την εξασθενούν.</string>
+    <string name="title_seekbar_mic_gain">Ενίσχυση</string>
+    <string name="summary_seekbar_mic_gain">Ορίστε τη σταθερή ενίσχυση. Τα 0 dB διατηρούν την αρχική ένταση και βρίσκονται στο κέντρο του ρυθμιστικού.</string>
+    <string name="suffix_seekbar_mic_gain_db">dB</string>
+    <string name="title_checkbox_mic_balance">Εξισορρόπηση έντασης</string>
+    <string name="summary_checkbox_mic_balance">Συμπιέζει τις δυνατές εισόδους για να μειώσει τις διακυμάνσεις έντασης και τον κίνδυνο αποκοπής.</string>
+    <string name="title_seekbar_mic_balance">Αντιστάθμιση εξόδου</string>
+    <string name="summary_seekbar_mic_balance" formatted="false">Ορίστε την ενίσχυση αντιστάθμισης μετά την εξισορρόπηση έντασης. Το 50% αντιστοιχεί σε +4 dB και είναι η προτεινόμενη τιμή.</string>
+    <string name="suffix_seekbar_mic_balance_target" formatted="false">%</string>
+    <string name="title_checkbox_mic_voice_enhancement">Βελτίωση φωνής</string>
+    <string name="summary_checkbox_mic_voice_enhancement">Μειώνει τον θόρυβο χαμηλών συχνοτήτων και βελτιώνει την καθαρότητα της ομιλίας. Διατίθεται με σταθερή ενίσχυση και εξισορρόπηση έντασης.</string>
+    <string name="title_pyrowave_capability_diagnostic">Έλεγχος δυνατοτήτων PyroWave</string>
+    <string name="summary_pyrowave_capability_diagnostic">Προβολή δυνατοτήτων Vulkan και απαιτήσεων του τρέχοντος αποκωδικοποιητή PyroWave.</string>
+    <string name="pyrowave_diag_loading">Έλεγχος δυνατοτήτων PyroWave…</string>
+    <string name="pyrowave_diag_runtime">API της ενσωματωμένης βιβλιοθήκης PyroWave</string>
+    <string name="pyrowave_diag_gpu_frontend">Μονάδα παρουσίασης GPU</string>
+    <string name="pyrowave_diag_gpu_gate">Η παρουσίαση GPU απαιτεί Android 10+, arm64-v8a και Vulkan 1.3. Η εφεδρική διαδρομή SDR απαιτεί Vulkan 1.2 και τις παρακάτω λειτουργίες αποκωδικοποιητή· δεν αποκωδικοποιεί μόνο στη CPU.</string>
+    <string name="pyrowave_diag_ready">Οι ελεγμένες προϋποθέσεις πληρούνται</string>
+    <string name="pyrowave_diag_missing">Δεν πληρούνται προϋποθέσεις της τρέχουσας υλοποίησης</string>
+    <string name="pyrowave_diag_scope">Αυτή η αναφορά ελέγχει μόνο τις δυνατότητες που δηλώνει ο οδηγός. Η παρουσίαση σε παράθυρο, οι μορφές εικόνας, η ανάλυση στόχου, η έξοδος HDR και η απόδοση αποκωδικοποίησης χρειάζονται ακόμη έλεγχο κατά τη ροή.</string>
+    <string name="pyrowave_diag_loader_missing">Δεν υπάρχει προσβάσιμος φορτωτής Vulkan</string>
+    <string name="pyrowave_diag_no_devices">Δεν βρέθηκε φυσική συσκευή Vulkan</string>
+    <string name="pyrowave_diag_query_failed">Δεν ήταν δυνατή η ανάγνωση δυνατοτήτων Vulkan. Αυτό δεν επιβεβαιώνει έλλειψη υποστήριξης.</string>
+    <string name="pyrowave_diag_storage_path">Αποθήκευση 8 bit ή μεγάλα buffer texel</string>
+    <string name="pyrowave_diag_gpu_backend">Προϋποθέσεις παρουσίασης GPU</string>
+    <string name="pyrowave_diag_staging_backend">Προϋποθέσεις εφεδρικής διαδρομής SDR</string>
+    <string name="pyrowave_diag_subgroup_range">Πλήρεις υποομάδες υπολογισμού εντός wave4–wave128</string>
+    <string name="pyrowave_diag_max_workgroup">Νήματα ανά ομάδα εργασίας</string>
+    <string name="pyrowave_diag_shared_memory">Κοινόχρηστη μνήμη ομάδας εργασίας</string>
+    <string name="pyrowave_diag_queue">Συνδυασμένη ουρά γραφικών και υπολογισμού</string>
+    <string name="pyrowave_diag_android_surface">Επεκτάσεις Vulkan Surface για Android</string>
+    <string name="pyrowave_diag_copy_failed">Δεν ήταν δυνατή η αντιγραφή της αναφοράς</string>
+    <string name="pyrowave_diag_present">Διαθέσιμο</string>
+    <string name="pyrowave_diag_absent">Δεν διατίθεται</string>
+    <string name="pyrowave_diag_vulkan_loader">Φορτωτής Vulkan</string>
+    <string name="pyrowave_diag_subgroup_ops">Λειτουργίες υποομάδων</string>
+    <string name="pyrowave_diag_subgroup_size">Μέγεθος υποομάδας</string>
+    <string name="pyrowave_diag_subgroup_limits">Ελάχ. / μέγ. μέγεθος υποομάδας</string>
+    <string name="pyrowave_diag_required_subgroup">Απαιτούμενες λειτουργίες υποομάδων</string>
+    <string name="pyrowave_diag_texel_limit">Μέγιστος αριθμός στοιχείων buffer texel</string>
+    <string name="pyrowave_diag_back">Πίσω</string>
+    <string name="pyrowave_diag_copy">Αντιγραφή</string>
+    <string name="pyrowave_diag_copy_success">Η αναφορά αντιγράφηκε στο πρόχειρο</string>
+    <string name="pyrowave_diag_unavailable">Δεν είναι διαθέσιμο</string>
+    <string name="image_saved_successfully">Η εικόνα αποθηκεύτηκε επιτυχώς στο: Pictures/vplus</string>
+    <string name="image_save_failed_with_error">Αποτυχία αποθήκευσης εικόνας: %1$s</string>
+    <string name="tip_double_tap_mouse">Συμβουλή: πατήστε παρατεταμένα την κενή περιοχή στο πάνω μέρος της λίστας υπολογιστών για να αποθηκεύσετε την τρέχουσα εικόνα φόντου.</string>
+    <string name="pyrowave_negotiation_fallback">Η διαπραγμάτευση PyroWave απέτυχε. Μετάβαση σε %1$s.</string>
+    <string name="title_list_mouse_axis_correction">Διόρθωση κατεύθυνσης ποντικιού</string>
+    <string name="summary_list_mouse_axis_correction">Περιστροφή της καταγεγραμμένης κίνησης του ποντικιού πριν από την αποστολή στον κεντρικό υπολογιστή. Αλλάξτε το μόνο αν μια συσκευή Android αναφέρει περιστραμμένους άξονες ποντικιού.</string>
+    <string name="mouse_axis_correction_off">Απενεργοποιημένο</string>
+    <string name="mouse_axis_correction_90">Περιστροφή 90 μοιρών</string>
+    <string name="mouse_axis_correction_180">Περιστροφή 180 μοιρών</string>
+    <string name="mouse_axis_correction_270">Περιστροφή 270 μοιρών</string>
+    <string name="summary_checkbox_reverse_resolution">Ενεργοποιήστε το μόνο όταν ο προσανατολισμός ή οι διαστάσεις της εικόνας είναι λανθασμένα· μπορεί να έρχεται σε σύγκρουση με την περιστροφή σύμφωνα με τη συσκευή.</string>
+    <string name="summary_checkbox_rotable_screen">Συγχρονίζει αυτόματα τη διάταξη της ροής όταν η συσκευή αλλάζει μεταξύ κατακόρυφου και οριζόντιου προσανατολισμού.</string>
+    <string name="layout_page_device_text_1a70f">Εναλλαγή αφής</string>
+    <string name="game_menu_perf_metrics">Μετρικές προς εμφάνιση</string>
+    <string name="game_menu_perf_orientation_fixed">Αυτό το στυλ χρησιμοποιεί σταθερή διάταξη. Ο επιλεγμένος προσανατολισμός εφαρμόζεται στο τυπικό στυλ.</string>
+    <string name="game_menu_perf_orientation_docked">Ο επιλεγμένος προσανατολισμός εφαρμόζεται όταν η διάταξη δεν είναι πλέον αγκυρωμένη.</string>
+    <string name="game_menu_perf_orientation_portrait">Σε κατακόρυφο προσανατολισμό, η διάταξη είναι πάντα κατακόρυφη.</string>
+    <string name="perf_sheet_previous_page">Προηγούμενη σελίδα</string>
+    <string name="perf_sheet_next_page">Επόμενη σελίδα</string>
+    <string name="perf_sheet_settings">Ρυθμίσεις</string>
+    <string name="game_menu_perf_position_reset">Επαναφορά θέσης</string>
+    <string name="game_menu_perf_gestures">Χειρονομίες</string>
+    <string name="game_menu_perf_gestures_full">Όλες</string>
+    <string name="game_menu_perf_gestures_long_only">Μόνο παρατεταμένο</string>
+    <string name="game_menu_perf_gestures_custom">Οι τρέχουσες χειρονομίες είναι προσαρμοσμένες</string>
+    <string name="game_menu_perf_moon">Φάση σελήνης</string>
+    <string name="crown_config_segment_layout">Διάταξη</string>
+    <string name="crown_config_segment_touch">Αφή</string>
+    <string name="crown_config_segment_feedback">Δόνηση</string>
+    <string name="toast_absolute_mouse_mode_enabled">Η λειτουργία απόλυτου ποντικιού ενεργοποιήθηκε</string>
+    <string name="toast_relative_mouse_mode_enabled">Η λειτουργία σχετικού ποντικιού ενεργοποιήθηκε</string>
+</resources>
