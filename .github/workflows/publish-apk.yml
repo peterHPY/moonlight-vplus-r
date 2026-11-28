@@ -69,13 +69,18 @@ jobs:
           sha="${{ github.event.workflow_run.head_sha }}"
           short=$(git rev-parse --short "$sha")
           # 上游基线只认上游仓库真实存在的 tag；fork 发布的 v<version>.<run> 标签不算。
-          upstream=$(git for-each-ref --format='%(refname:short)' refs/remotes/upstream-tags \
+          # 只取本提交祖先里确实存在的上游 tag；优先稳定版（如 v1.2.3），没有稳定版才退回预发布（如 v1.2.3-rc1）。
+          mapfile -t upstream_candidates < <(git for-each-ref --format='%(refname:short)' refs/remotes/upstream-tags \
             | sed 's#^upstream-tags/##' | sort -V \
             | while read -r t; do
                 if git merge-base --is-ancestor "refs/remotes/upstream-tags/${t}^{commit}" "$sha" 2>/dev/null; then
                   echo "$t"
                 fi
-              done | tail -1)
+              done)
+          upstream=$(printf '%s\n' "${upstream_candidates[@]}" | grep -E '^v[0-9]+(\.[0-9]+)*$' | sort -V | tail -1 || true)
+          if [ -z "$upstream" ]; then
+            upstream=$(printf '%s\n' "${upstream_candidates[@]}" | sort -V | tail -1 || true)
+          fi
           upstream=${upstream:-"(unknown)"}
           apk=$(find apk -maxdepth 2 -type f -name '*.apk' -print -quit)
           test -n "$apk"
@@ -108,7 +113,7 @@ jobs:
           - DS5 触感频响补偿（ct1 定稿）与平板加速度计单音标定流程
           - Chroma 灯效同步与 DS5 灯效匹配
           - DS5 触摸板按下双槽按键映射：可把任意手柄按键（含 L4/R4 背键）映射为触摸板按下
-          - 应用名改为 “Moonlight V+ R”，包名改为 `com.limelight.razer`（首次安装新版会与旧调试包并存，请手动卸载旧版后重新配对电脑）
+          - 应用名改为 “Moonlight V+ R”，包名改为 \`com.limelight.razer\`（首次安装新版会与旧调试包并存，请手动卸载旧版后重新配对电脑）
           - 国内更新通道：App 内更新优先走 CNB 镜像，失败自动回退 GitHub
 
           | | |
