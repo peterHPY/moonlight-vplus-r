@@ -481,7 +481,7 @@
             android:name=".HapticProbeReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.limelight.vplus_debug.HAPTIC_PROBE" />
+                <action android:name="com.limelight.vplus.HAPTIC_PROBE" />
             </intent-filter>
         </receiver>
     </application>

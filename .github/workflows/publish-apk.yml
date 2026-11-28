@@ -100,7 +100,7 @@ jobs:
           - DS5 触感频响补偿（ct1 定稿）与平板加速度计单音标定流程
           - Chroma 灯效同步与 DS5 灯效匹配
           - DS5 触摸板按下双槽按键映射：可把任意手柄按键（含 L4/R4 背键）映射为触摸板按下
-          - 应用名改为 “Moonlight V+ R”，与上游版本区分
+          - 应用名改为 “Moonlight V+ R”，包名改为 `com.limelight.razer`（首次安装新版会与旧调试包并存，请手动卸载旧版后重新配对电脑）
           - 国内更新通道：App 内更新优先走 CNB 镜像，失败自动回退 GitHub
 
           | | |
@@ -124,15 +124,18 @@ jobs:
           )
           run_number="${{ github.event.workflow_run.run_number }}"
           tag="v${base}.${run_number}"
+          # 发布资产别再用 "app-nonRoot-debug.apk" 这种名字，改成可读的版本化名称。
+          asset="/tmp/Moonlight-VPlus-R-${tag}.apk"
+          cp "$apk" "$asset"
           # one legacy rolling tag from earlier experiments may still exist
           gh release delete razer-latest --repo "$GH_REPO" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$tag" "$apk" \
+          gh release create "$tag" "$asset" \
             --repo "$GH_REPO" --target "$sha" \
             --title "Razer Kishi APK — ${upstream} + ${short} (${tag})" \
             --notes-file /tmp/notes.md \
             --latest
           printf 'TAG=%s\nAPK=%s\nSHA=%s\nUPSTREAM=%s\n' \
-            "$tag" "$apk" "$sha" "$upstream" > /tmp/release.env
+            "$tag" "$asset" "$sha" "$upstream" > /tmp/release.env
           echo "Published release $tag"
 
       - name: Mirror APK to the CNB release repository

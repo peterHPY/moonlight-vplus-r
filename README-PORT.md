@@ -57,6 +57,10 @@ to an Android tablet (OPPO Pad, Android 17 / API 37) streaming from Sunshine.
    - *DS5 LED sync* — mirror host lightbar colour to the Kishi Chroma LEDs.
    - *DS5 touchpad-press mapping* — two capture slots (see feature 3).
 
+## Package name
+
+Published debug builds use the application id `com.limelight.razer` (the upstream debug suffix `.vplus_debug` is gone). Because Android treats a different application id as a different app, switching from an older `com.limelight.vplus_debug` install requires installing the new build once and re-pairing the host; the old package can then be uninstalled.
+
 ## Updates and releases
 
 The fork ships its own update channel instead of the upstream one, so the

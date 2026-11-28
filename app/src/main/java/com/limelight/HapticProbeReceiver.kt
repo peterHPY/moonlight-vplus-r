@@ -40,6 +40,6 @@ class HapticProbeReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        private const val ACTION = "com.limelight.vplus_debug.HAPTIC_PROBE"
+        private const val ACTION = "com.limelight.vplus.HAPTIC_PROBE"
     }
 }

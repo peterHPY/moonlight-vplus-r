@@ -346,7 +346,7 @@ com.limelight.binding.input.driver.HAPTIC_OFFICIALMATH_ON/OFF   # 官方数学�
 ...HAPTIC_COMPTABLE_1 … _7                                      # 补偿表版本
 ```
 
-另有开发用离线探针 `HapticProbeReceiver`（`com.limelight.vplus_debug.HAPTIC_PROBE`，
+另有开发用离线探针 `HapticProbeReceiver`（`com.limelight.vplus.HAPTIC_PROBE`，
 extras `pcm`/`out`/`gain`）：不需要串流/真实回放，直接对 48 kHz PCM 逐帧输出
 `fi ampL ampR fidxL fidxR hzL hzR hex`，用于和参考实现逐帧比对。
 
