@@ -203,6 +203,11 @@ jobs:
             mkdir -p "$HOME/.android"
             printf '%s' "${{ secrets.DEBUG_KEYSTORE_B64 }}" | base64 -d > "$HOME/.android/debug.keystore"
             chmod 600 "$HOME/.android/debug.keystore"
+            # 也放到 RUNNER_TEMP 并通过 DEBUG_KEYSTORE_PATH 显式传给 Gradle：
+            # AGP 默认 debug keystore 路径在不同 runner 上不稳定，显式指定才不会打到随机签名的包。
+            cp "$HOME/.android/debug.keystore" "$RUNNER_TEMP/debug.keystore"
+            chmod 600 "$RUNNER_TEMP/debug.keystore"
+            echo "DEBUG_KEYSTORE_PATH=$RUNNER_TEMP/debug.keystore" >> "$GITHUB_ENV"
             echo "Restored shared debug keystore ($(stat -c%s "$HOME/.android/debug.keystore") bytes)"
           else
             echo "::warning::DEBUG_KEYSTORE_B64 not set - CI debug keystore is throwaway, in-app updates over local builds will fail with a signature mismatch"
@@ -251,6 +256,22 @@ jobs:
 
       - name: Build NonRoot Debug APK
         run: ./gradlew :app:assembleNonRootDebug --stacktrace
+
+      - name: Verify debug APK signing certificate
+        shell: bash
+        env:
+          EXPECTED_DEBUG_CERT_SHA256: "2B:8B:C0:15:E9:F8:1C:3F:01:D9:24:02:46:A0:65:B2:4E:40:3A:0E:E9:33:5D:4E:5B:94:DD:A7:ED:00:30:FE"
+        run: |
+          set -euo pipefail
+          apk=$(find app/build/outputs/apk/nonRoot/debug -maxdepth 1 -type f -name '*.apk' -print -quit)
+          test -n "$apk"
+          certificate=$("$JAVA_HOME/bin/keytool" -printcert -jarfile "$apk" | sed -n 's/^[[:space:]]*SHA256: //p' | head -1)
+          echo "debug APK certificate SHA-256: ${certificate}"
+          echo "expected debug certificate SHA-256: ${EXPECTED_DEBUG_CERT_SHA256}"
+          if [ -n "${DEBUG_KEYSTORE_PATH:-}" ] && [ "${certificate}" != "${EXPECTED_DEBUG_CERT_SHA256}" ]; then
+            echo "::error::APK is signed with an unexpected certificate; refusing to publish an APK that cannot overwrite previous installs"
+            exit 1
+          fi
 
       - name: Build NonRoot Release validation APK
         if: (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && !startsWith(github.ref, 'refs/tags/')

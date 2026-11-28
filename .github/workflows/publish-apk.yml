@@ -74,23 +74,44 @@ jobs:
           size=$(du -h "$apk" | cut -f1)
           sha256=$(sha256sum "$apk" | cut -d' ' -f1)
 
+          run_id="${{ github.event.workflow_run.id }}"
+
+          # 更新日志：上游部分原样复制上游 release notes，本分支改动用中文列出。
+          upstream_notes=""
+          if [ "$upstream" != "(unknown)" ]; then
+            upstream_notes=$(curl -fsSL --retry 3 --max-time 30 \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/qiin2333/moonlight-vplus/releases/tags/${upstream}" \
+              | python3 -c 'import json,sys; print((json.load(sys.stdin).get("body") or "").strip())' || true)
+          fi
+          if [ -z "$upstream_notes" ]; then
+            upstream_notes="（上游 ${upstream} 暂未提供发布说明，详见上游仓库。）"
+          fi
+
           cat > /tmp/notes.md <<EOF
-          Automatically built debug APK.
+          ${upstream_notes}
+
+          ---
+
+          ## 本分支改动（Moonlight V+ R · Razer Kishi 移植）
+
+          - 雷蛇 Kishi Ultra 0x0E 高清触感：官方编码器数学的 clean-room 重实现，输出与官方逐字节一致
+          - DS5 触感频响补偿（ct1 定稿）与平板加速度计单音标定流程
+          - Chroma 灯效同步与 DS5 灯效匹配
+          - DS5 触摸板按下双槽按键映射：可把任意手柄按键（含 L4/R4 背键）映射为触摸板按下
+          - 应用名改为 “Moonlight V+ R”，与上游版本区分
+          - 国内更新通道：App 内更新优先走 CNB 镜像，失败自动回退 GitHub
 
           | | |
           |---|---|
-          | Upstream base | \`${upstream}\` ([qiin2333/moonlight-vplus](https://github.com/qiin2333/moonlight-vplus)) |
-          | Port commit | [\`${short}\`](https://github.com/peterHPY/moonlight-vplus-razer/commit/${sha}) |
-          | CI run | [\`${{ github.event.workflow_run.id }}\`](https://github.com/peterHPY/moonlight-vplus-razer/actions/runs/${{ github.event.workflow_run.id }}) |
-          | APK size | ${size} |
+          | 上游基线 | \`${upstream}\` ([qiin2333/moonlight-vplus](https://github.com/qiin2333/moonlight-vplus)) |
+          | 移植提交 | [\`${short}\`](https://github.com/peterHPY/moonlight-vplus-razer/commit/${sha}) |
+          | CI 运行 | [\`${run_id}\`](https://github.com/peterHPY/moonlight-vplus-razer/actions/runs/${run_id}) |
+          | APK 大小 | ${size} |
           | SHA-256 | \`${sha256}\` |
 
-          Features on top of upstream: Razer Kishi Ultra 0x0E HD haptics
-          (clean-room official encoder math), Chroma lighting sync, DS5
-          touchpad-press button mapping.
-
-          Install with \`adb install -r <apk>\`. Debug-signed; a previous install
-          of the same application id can be upgraded in place.
+          自动构建的 debug 签名 APK，与本地构建使用同一签名，可直接覆盖安装旧版本。
           EOF
 
           base=$(python3 - <<'PY'

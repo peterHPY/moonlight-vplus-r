@@ -172,7 +172,20 @@ android {
     def envKeyPassword = System.getenv("KEY_PASSWORD")
     def hasSigningConfig = keystorePath != null && keystorePassword != null && envKeyAlias != null && envKeyPassword != null && new File(keystorePath).exists()
 
+    // 可选：用环境变量指定 debug 签名。CI 用它指定分享的 debug keystore，
+    // 保证 CI 打出的 APK 与本地构建同一签名，已安装版本可以直接覆盖升级。
+    def debugKeystorePath = System.getenv("DEBUG_KEYSTORE_PATH")
+    def hasDebugSigningConfig = debugKeystorePath != null && new File(debugKeystorePath).exists()
+
     signingConfigs {
+        if (hasDebugSigningConfig) {
+            debug {
+                storeFile file(debugKeystorePath)
+                storePassword System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "android"
+                keyAlias System.getenv("DEBUG_KEY_ALIAS") ?: "androiddebugkey"
+                keyPassword System.getenv("DEBUG_KEY_PASSWORD") ?: "android"
+            }
+        }
         if (hasSigningConfig) {
             release {
                 storeFile file(keystorePath)
@@ -192,6 +205,10 @@ android {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                     'proguard-rules.pro', 'proguard-debug.pro'
+
+            if (hasDebugSigningConfig) {
+                signingConfig signingConfigs.debug
+            }
         }
         release {
             // To whomever is releasing/using an APK in release mode with
