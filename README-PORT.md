@@ -57,6 +57,29 @@ to an Android tablet (OPPO Pad, Android 17 / API 37) streaming from Sunshine.
    - *DS5 LED sync* — mirror host lightbar colour to the Kishi Chroma LEDs.
    - *DS5 touchpad-press mapping* — two capture slots (see feature 3).
 
+## Updates and releases
+
+The fork ships its own update channel instead of the upstream one, so the
+port's changelog/CI follow upstream tags while the APKs stay signed the same way
+as the locally installed test builds.
+
+- `.github/workflows/sync-upstream.yml` runs daily (and on demand): it finds the
+  newest `qiin2333/moonlight-vplus` tag, merges it into `rebuilt` (our working /
+  default branch), keeps this fork's own `.github/workflows/*` and debug keystore
+  signing, and pushes `rebuilt` when the merge is conflict-free.
+- `.github/workflows/android-ci.yml` builds `:app:assembleNonRootDebug` for
+  `rebuilt`, stamps the version as `<upstream version>.<CI run number>`
+  (e.g. `12.15.39-rc1.42`) and uploads the APK.
+- `.github/workflows/publish-apk.yml` turns a successful `rebuilt` CI run into a
+  GitHub release `v<version>` (the same version the APK reports) and mirrors the
+  APK to the CNB release repository
+  [`hpy-moonlight/moonlight-vplus-razer-release`](https://cnb.cool/hpy-moonlight/moonlight-vplus-razer-release/-/releases)
+  when the `CNB_TOKEN` secret is configured.
+- In the app, `UpdateMetadataClient.fetchForChinese()` reads the fork's CNB
+  release page first (fast inside China) and falls back to the fork's GitHub
+  releases; `UpdateManager` downloads from the CNB CDN with the GitHub release
+  URL as the second candidate.
+
 ## Docs
 
 - [`docs/OPEN-HAPTICS-ENCODER.md`](docs/OPEN-HAPTICS-ENCODER.md) — 0x0E frame
