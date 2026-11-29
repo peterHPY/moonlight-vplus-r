@@ -115,17 +115,17 @@ jobs:
         if: steps.upstream.outputs.up_to_date == 'false' && steps.merge.outputs.conflict == 'false'
         shell: bash
         env:
-          SYNC_PAT: ${{ secrets.SYNC_PAT }}
-          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           TAG="${{ steps.upstream.outputs.tag }}"
           BRANCH="${{ steps.merge.outputs.branch }}"
           # `rebuilt` is protected and only moves through reviewed pull requests,
           # so push the merge to a throw-away branch and open a PR instead.
-          # A PAT is used because the default GITHUB_TOKEN cannot create pull
-          # requests in this repository configuration.
-          git push --force "https://x-access-token:${SYNC_PAT}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          # The workflow has `contents: write` / `pull-requests: write`, and the
+          # sync branch keeps this fork's own `.github/workflows/*`, so the
+          # default GITHUB_TOKEN is allowed to push it (no PAT required).
+          git push --force origin "$BRANCH"
           body=$(cat <<EOF
           自动合并上游 \`${TAG}\` 到 \`rebuilt\`。
 
