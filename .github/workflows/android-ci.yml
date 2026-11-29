@@ -16,6 +16,14 @@ on:
       - main
       - rebuilt
     tags: [ 'v*' ]
+    # CI-only / docs-only pushes don't need a build, and skipping them also skips
+    # the Publish APK workflow that follows a successful run (no approval noise).
+    # Pull requests are still always built so the required checks stay meaningful.
+    paths-ignore:
+      - '.github/**'
+      - 'docs/**'
+      - '**/*.md'
+      - '.gitignore'
   workflow_dispatch:
 
 concurrency:
