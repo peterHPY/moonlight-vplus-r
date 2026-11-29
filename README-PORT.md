@@ -76,15 +76,17 @@ port's changelog/CI follow upstream tags while the APKs stay signed the same way
 as the locally installed test builds.
 
 - `.github/workflows/sync-upstream.yml` runs daily (and on demand): it finds the
-  newest `qiin2333/moonlight-vplus` tag, merges it into `rebuilt` (our working /
-  default branch), keeps this fork's own `.github/workflows/*` and debug keystore
-  signing, and pushes `rebuilt` when the merge is conflict-free.
+  newest stable `qiin2333/moonlight-vplus` tag, merges it on a
+  `sync/upstream-<tag>` branch, keeps this fork's own `.github/workflows/*`, and
+  opens a pull request against `rebuilt` (the protected default branch). The
+  merge only lands after the maintainer reviews it and the CI checks pass.
 - `.github/workflows/android-ci.yml` builds `:app:assembleNonRootDebug` for
   `rebuilt`, stamps the version as `<upstream version>.<CI run number>`
   (e.g. `12.15.39-rc1.42`) and uploads the APK.
 - `.github/workflows/publish-apk.yml` turns a successful `rebuilt` CI run into a
-  GitHub release `v<version>` (the same version the APK reports) and mirrors the
-  APK to the CNB release repository
+  GitHub release `v<version>` (the same version the APK reports) after a manual
+  approval from the protected `production` environment, and mirrors the APK to
+  the CNB release repository
   [`hpy-moonlight/moonlight-vplus-razer-release`](https://cnb.cool/hpy-moonlight/moonlight-vplus-razer-release/-/releases)
   when the `CNB_TOKEN` secret is configured.
 - In the app, `UpdateMetadataClient.fetchForChinese()` reads the fork's CNB
@@ -94,6 +96,8 @@ as the locally installed test builds.
 
 ## Docs
 
+- [`SECURITY.md`](SECURITY.md) — how to report issues, release/supply-chain
+  hardening, signing key and licensing notes.
 - [`docs/OPEN-HAPTICS-ENCODER.md`](docs/OPEN-HAPTICS-ENCODER.md) — 0x0E frame
   format (reverse-engineered), the open-source official-math encoder, and the
   byte-exact verification against the official encoder.
