@@ -2,14 +2,20 @@ name: Sync upstream
 
 # Keeps this port in sync with qiin2333/moonlight-vplus.
 #
-# Nightly (and on demand) we look for the newest upstream release tag, merge it
-# into a throw-away branch and open a pull request. "Android CI" then builds the
-# resulting tree, so a green PR means upstream + the Razer Kishi port still
-# compile together; merging it publishes a fresh APK via "Publish APK".
+# Nightly (and on demand) we take the diff between the last synced upstream tag
+# (recorded in .github/upstream-base) and the newest upstream tag, apply it to a
+# throw-away branch with `git apply --3way`, and open a pull request. "Android CI"
+# then builds the resulting tree, so a green PR means upstream + the Razer Kishi
+# port still compile together; merging it publishes a fresh APK via "Publish APK".
+#
+# Why not `git merge`? The fork's history was rewritten (docs/PII scrub) with
+# git-filter-repo, so the upstream commits are not ancestors of `rebuilt`
+# anymore. Applying the tag-to-tag diff does a 3-way merge per file against the
+# upstream preimage and works without a shared ancestor.
 #
 # Merge conflicts (upstream touched one of the files we patch) are not resolved
-# automatically: the job stops, aborts the merge and files an issue listing the
-# conflicting paths so the conflict can be fixed by hand.
+# automatically: the job stops and files an issue listing the conflicting paths
+# so the conflict can be fixed by hand.
 
 on:
   schedule:
@@ -47,7 +53,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Resolve newest upstream tag
+      - name: Resolve newest upstream tag and last synced tag
         id: upstream
         shell: bash
         run: |
@@ -58,78 +64,90 @@ jobs:
             | awk -F/ '{print $NF}' \
             | python3 scripts/newest_upstream_tag.py)
           test -n "$latest"
+          base=$(tr -d '[:space:]' < .github/upstream-base 2>/dev/null || true)
           echo "tag=$latest" >> "$GITHUB_OUTPUT"
-          echo "Newest upstream tag: $latest"
-          if git merge-base --is-ancestor "refs/tags/$latest" HEAD; then
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "Newest upstream tag: $latest (last synced: ${base:-none})"
+          if [ "$latest" = "$base" ]; then
             echo "up_to_date=true" >> "$GITHUB_OUTPUT"
-            echo "Already contains $latest — nothing to do."
+            echo "Already synced $latest — nothing to do."
           else
             echo "up_to_date=false" >> "$GITHUB_OUTPUT"
+            git rev-parse -q --verify "refs/tags/$base" >/dev/null \
+              || { echo "::error::last synced tag '$base' not found upstream"; exit 1; }
           fi
 
-      - name: Merge upstream tag into sync branch
+      - name: Apply upstream tag diff to sync branch
         if: steps.upstream.outputs.up_to_date == 'false'
-        id: merge
+        id: apply
         shell: bash
         run: |
           set -uo pipefail
           TAG="${{ steps.upstream.outputs.tag }}"
+          BASE="${{ steps.upstream.outputs.base }}"
           BRANCH="sync/upstream-${TAG}"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           # -C：允许重跑（远端分支可能已存在）
           git switch -C "$BRANCH"
-          if git merge --no-edit "refs/tags/$TAG"; then
+          git diff --binary "$BASE" "refs/tags/$TAG" > /tmp/upstream.patch
+          echo "patch size: $(wc -c < /tmp/upstream.patch) bytes"
+          test -s /tmp/upstream.patch || { echo "::error::empty upstream diff between $BASE and $TAG"; exit 1; }
+          if git apply --3way --whitespace=nowarn /tmp/upstream.patch; then
             echo "conflict=false" >> "$GITHUB_OUTPUT"
-            echo "Merged $TAG cleanly."
+            echo "Applied upstream changes from $BASE to $TAG."
           else
             echo "conflict=true" >> "$GITHUB_OUTPUT"
             git diff --name-only --diff-filter=U > /tmp/conflicts.txt || true
-            git merge --abort || true
+            if [ ! -s /tmp/conflicts.txt ]; then
+              grep -E '^diff --git ' /tmp/upstream.patch \
+                | sed -E 's#^diff --git a/([^ ]+).*#\1#' > /tmp/conflicts.txt || true
+            fi
+            git reset --hard HEAD
             echo "Conflicting files:"
             cat /tmp/conflicts.txt || true
             exit 1
           fi
 
-      - name: Keep fork CI workflows
-        if: steps.upstream.outputs.up_to_date == 'false' && steps.merge.outputs.conflict == 'false'
+      - name: Keep fork CI workflows and record the synced tag
+        if: steps.upstream.outputs.up_to_date == 'false' && steps.apply.outputs.conflict == 'false'
         shell: bash
         run: |
           set -euo pipefail
+          TAG="${{ steps.upstream.outputs.tag }}"
           # Upstream also edits .github/workflows/*. Two reasons to keep ours:
           #  1. GITHUB_TOKEN is not allowed to push workflow files (workflows permission),
           #     which would make this job fail at the push step.
           #  2. Our CI is the one that builds/publishes the Razer Kishi port (rebuilt
           #     branch triggers, version stamping, versioned releases), so upstream
           #     edits would break the release pipeline anyway.
-          BASE_SHA="$(git rev-parse HEAD^1)"
-          echo "Restoring .github/workflows from the rebuilt tip $BASE_SHA"
-          find .github/workflows -type f -delete
-          git checkout "$BASE_SHA" -- .github/workflows
-          git add -A .github/workflows
-          if ! git diff --cached --quiet; then
-            git commit --amend --no-edit
-          fi
+          git checkout HEAD -- .github/workflows
+          printf '%s\n' "$TAG" > .github/upstream-base
+          git add -A
+          git commit -m "chore(sync): merge upstream ${TAG} into the Razer Kishi port"
           git log --oneline -1
 
       - name: Push sync branch and open pull request
-        if: steps.upstream.outputs.up_to_date == 'false' && steps.merge.outputs.conflict == 'false'
+        if: steps.upstream.outputs.up_to_date == 'false' && steps.apply.outputs.conflict == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           TAG="${{ steps.upstream.outputs.tag }}"
-          BRANCH="${{ steps.merge.outputs.branch }}"
-          # `rebuilt` is protected and only moves through reviewed pull requests,
-          # so push the merge to a throw-away branch and open a PR instead.
-          # The workflow has `contents: write` / `pull-requests: write`, and the
-          # sync branch keeps this fork's own `.github/workflows/*`, so the
-          # default GITHUB_TOKEN is allowed to push it (no PAT required).
+          BASE="${{ steps.upstream.outputs.base }}"
+          BRANCH="${{ steps.apply.outputs.branch }}"
+          # `rebuilt` only moves through reviewed pull requests, so push the sync
+          # commit to a throw-away branch and open a PR instead. The workflow has
+          # `contents: write` / `pull-requests: write`, and the sync branch keeps
+          # this fork's own `.github/workflows/*`, so the default GITHUB_TOKEN is
+          # allowed to push it (no PAT required).
           git push --force origin "$BRANCH"
           body=$(cat <<EOF
-          自动合并上游 \`${TAG}\` 到 \`rebuilt\`。
+          自动把上游 \`${BASE}\` → \`${TAG}\` 的变更应用到 \`rebuilt\`。
 
-          - 上游 tag 由 \`scripts/newest_upstream_tag.py\` 选出
+          - 两边的 git 历史没有共同祖先（本仓库做过历史重写），所以这里用
+            \`git diff --binary ${BASE} refs/tags/${TAG}\` + \`git apply --3way\` 而不是 \`git merge\`
+          - 已记录同步基线：\`.github/upstream-base\` = \`${TAG}\`
           - 保留本仓库自己的 CI workflow（不包含上游对 \`.github/workflows/\` 的修改）
           - 需 CI 全绿后才可合并；发布另有 \`production\` 环境人工审批
           EOF
@@ -139,16 +157,17 @@ jobs:
             || echo "A pull request for ${BRANCH} already exists."
 
       - name: Report merge conflict as an issue
-        if: steps.merge.outputs.conflict == 'true'
+        if: failure() && steps.apply.outputs.conflict == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           TAG="${{ steps.upstream.outputs.tag }}"
+          BASE="${{ steps.upstream.outputs.base }}"
           BRANCH="sync/upstream-${TAG}"
           {
-            echo "Upstream \`${TAG}\` does not merge cleanly into \`${BRANCH}\`."
+            echo "Upstream \`${TAG}\` does not apply cleanly on top of \`${BASE}\`."
             echo
             echo "Conflicting files:"
             echo
@@ -160,17 +179,16 @@ jobs:
             echo
             echo '```bash'
             echo "git fetch upstream --tags"
-            echo "git switch -c ${BRANCH}"
-            echo "git merge ${TAG}"
+            echo "git switch -C ${BRANCH} origin/rebuilt"
+            echo "git diff --binary ${BASE} refs/tags/${TAG} > /tmp/upstream.patch"
+            echo "git apply --3way /tmp/upstream.patch"
             echo "# resolve conflicts, run a local build, then:"
-            echo "git push origin ${BRANCH}"
+            echo "git add -A && git commit -m 'chore(sync): merge upstream ${TAG}'"
+            echo "git push --force origin ${BRANCH}"
             echo '```'
           } > /tmp/issue-body.md
           gh issue create \
             --title "Upstream sync conflict: ${TAG}" \
             --body-file /tmp/issue-body.md \
-            || gh issue create \
-                 --title "Upstream sync conflict: ${TAG}" \
-                 --body-file /tmp/issue-body.md \
             || echo "An issue for ${TAG} already exists — leaving it as is."
           exit 1
