@@ -155,7 +155,7 @@ internal class KishiUsbHapticsSink(
             }
             connection = usb
             com.limelight.LimeLog.info("KishiPcm: openDevice 成功，准备 claim iface=${iface.id}")
-            // OEM 客户端 在真机 Ultra 上用 force=true claim interface 3；这里跟它对齐，
+            // 第三方客户端 在真机 Ultra 上用 force=true claim interface 3；这里跟它对齐，
             // 避免内核 HID 驱动残留导致 claim 失败、整个 55AA 路由直接 FAILED。
             val claimOk = usb.claimInterface(iface, true)
             com.limelight.LimeLog.info("KishiPcm: claimInterface(force=true) iface=${iface.id} -> $claimOk")
@@ -227,7 +227,7 @@ internal class KishiUsbHapticsSink(
                 if (!enabled) {
                     playback(true)
                     val stateOk = setLevel(usb, 1)
-                    // OEM 客户端 的 SetHapticIntensity 用 0x64（HIGH）；上游旧值 0x21 是
+                    // 第三方客户端 的 SetHapticIntensity 用 0x64（HIGH）；上游旧值 0x21 是
                     // LOW 档，真机上可能弱到听不出来，这里对齐成 HIGH。
                     val intensityOk = setLevel(usb, 0x64)
                     enabled = true
@@ -276,7 +276,7 @@ internal class KishiUsbHapticsSink(
     /**
      * 发 SetHapticStateControl / SetHapticIntensity。
      *
-     * OEM 客户端 发的是 3 字节载荷，但真机 Protocol2.5 接口（iface 3）的 HID feature
+     * 第三方客户端 发的是 3 字节载荷，但真机 Protocol2.5 接口（iface 3）的 HID feature
      * report 长度是 90B（我们自己的 Chroma 实现就往同一个接口发 90B 帧且已验证
      * 可用）。用 3B 发很可能会被设备 STALL（controlTransfer 返回 -1）。这里依次
      * 尝试：90B 填充版 → 3B feature → 3B output，并把每次返回值打进日志，方便

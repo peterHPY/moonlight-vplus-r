@@ -73,7 +73,6 @@ docs/*
 !docs/DS5-HAPTICS-RECONSTRUCTION.md
 !docs/DS5-HAPTICS-CAPTURE-CALIBRATION.md
 !docs/OPEN-HAPTICS-ENCODER.md
-!docs/PEASYO-DENISE-ANALYSIS.md
 
 # Kotlin build cache
 .kotlin/

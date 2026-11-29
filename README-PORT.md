@@ -59,7 +59,15 @@ to an Android tablet (OPPO Pad, Android 17 / API 37) streaming from Sunshine.
 
 ## Package name
 
-Published debug builds use the application id `com.limelight.razer` (the upstream debug suffix `.vplus_debug` is gone). Because Android treats a different application id as a different app, switching from an older `com.limelight.vplus_debug` install requires installing the new build once and re-pairing the host; the old package can then be uninstalled.
+Published debug builds use the application id `com.limelight.vplusr` (the upstream debug suffix `.vplus_debug` is gone). Because Android treats a different application id as a different app, switching from an older `com.limelight.vplus_debug` install requires installing the new build once and re-pairing the host; the old package can then be uninstalled.
+
+## Repository
+
+The canonical public repository is
+[`peterHPY/moonlight-vplus-r`](https://github.com/peterHPY/moonlight-vplus-r).
+The predecessor `moonlight-vplus-razer` repository is archived; its git history
+was rewritten to drop non-public reverse-engineering notes and personal data
+before the code was moved here.
 
 ## Updates and releases
 
@@ -94,8 +102,6 @@ as the locally installed test builds.
   DS5 compensation tables and why `ct1` is the shipped default.
 - [`docs/DS5-HAPTICS-RECONSTRUCTION.md`](docs/DS5-HAPTICS-RECONSTRUCTION.md) —
   DS5 vs Kishi signal-chain analysis and the physical limits.
-- [`docs/PEASYO-DENISE-ANALYSIS.md`](docs/PEASYO-DENISE-ANALYSIS.md) — OEM app
-  (OEM 客户端) chain reverse engineering.
 
 ## Build
 

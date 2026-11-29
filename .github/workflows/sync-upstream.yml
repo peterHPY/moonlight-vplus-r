@@ -111,20 +111,32 @@ jobs:
           fi
           git log --oneline -1
 
-      - name: Fast-forward rebuilt and publish
+      - name: Push sync branch and open pull request
         if: steps.upstream.outputs.up_to_date == 'false' && steps.merge.outputs.conflict == 'false'
         shell: bash
+        env:
+          SYNC_PAT: ${{ secrets.SYNC_PAT }}
+          GH_TOKEN: ${{ secrets.SYNC_PAT }}
         run: |
           set -euo pipefail
           TAG="${{ steps.upstream.outputs.tag }}"
           BRANCH="${{ steps.merge.outputs.branch }}"
-          # 保留同步分支（便于追溯/手工修复），并把 rebuilt 快进到合并提交：
-          # GITHUB_TOKEN 不能创建 PR（Resource not accessible by integration），
-          # 但可以推分支；rebuilt 更新后 "Android CI" 自动编译，"Publish APK"
-          # 编译通过后发布新版本，App 内更新器即可下载。
-          git push --force origin "$BRANCH"
-          git push origin "$BRANCH:rebuilt"
-          echo "::notice::Merged upstream ${TAG} into rebuilt; Android CI will build it and Publish APK will cut a release if it stays green."
+          # `rebuilt` is protected and only moves through reviewed pull requests,
+          # so push the merge to a throw-away branch and open a PR instead.
+          # A PAT is used because the default GITHUB_TOKEN cannot create pull
+          # requests in this repository configuration.
+          git push --force "https://x-access-token:${SYNC_PAT}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          body=$(cat <<EOF
+          自动合并上游 \`${TAG}\` 到 \`rebuilt\`。
+
+          - 上游 tag 由 \`scripts/newest_upstream_tag.py\` 选出
+          - 保留本仓库自己的 CI workflow（不包含上游对 \`.github/workflows/\` 的修改）
+          - 需 CI 全绿后才可合并；发布另有 \`production\` 环境人工审批
+          EOF
+          )
+          gh pr create --repo "$GITHUB_REPOSITORY" --base rebuilt --head "$BRANCH" \
+            --title "Sync upstream ${TAG}" --body "$body" \
+            || echo "A pull request for ${BRANCH} already exists."
 
       - name: Report merge conflict as an issue
         if: steps.merge.outputs.conflict == 'true'

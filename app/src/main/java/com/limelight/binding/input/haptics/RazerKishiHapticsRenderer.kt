@@ -39,8 +39,8 @@ import kotlin.math.roundToInt
  *  → 4 子带频谱谐波映射 → 确定性 jitter 颗粒 → 单侧补底 → BitWriter 打包。
  *
  * ⚠️ 已作废、禁止重新引入的实现：
- *  - `55 AA` + 48B PCM + XOR（Android 开源版 OEM 客户端 抄错协议，鸿蒙 v23~v30 全静音）。
- *  - 私有 OEM 编码库 / OEM 编码器 编码器（v52~v57 体感更低 + 无再分发授权）。
+ *  - `55 AA` + 48B PCM + XOR（Android 开源版 第三方客户端 抄错协议，鸿蒙 v23~v30 全静音）。
+ *  - 私有 官方编码器 / 厂商编码器 编码器（v52~v57 体感更低 + 无再分发授权）。
  */
 internal class RazerKishiHapticsRenderer {
 
@@ -273,7 +273,7 @@ internal class RazerKishiHapticsRenderer {
         writer.put(durationMs, 7)
         for (c in 0..1) {
             // A2：present 位按声道独立 —— 单侧静音时该声道 present=0（位流结构仍固定 55 bit，
-            // 与 OEM 客户端 官方解码器 decode15BytePayload() 一致），不再「0 幅度 + 有效频率」占位。
+            // 与 第三方客户端 官方解码器 decode15BytePayload() 一致），不再「0 幅度 + 有效频率」占位。
             writer.put(if (amps[c] > 0) 1 else 0, 1)
             val bandFreqs = when {
                 useSpectral -> if (c == 0) PCM_SPECTRAL_HEAVY else PCM_SPECTRAL_LIGHT

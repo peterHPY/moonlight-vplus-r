@@ -33,7 +33,7 @@
 
 - 开关：广播 `com.limelight.binding.input.driver.HAPTIC_PCM_DUMP_START`
   / `...HAPTIC_PCM_DUMP_STOP`。
-- 落盘位置：App 外部私有目录 `Android/data/com.limelight.razer/files/`。
+- 落盘位置：App 外部私有目录 `Android/data/com.limelight.vplusr/files/`。
 - 格式：48 kHz / 16 bit / stereo WAV，最长 60 s（到时限自动停止）。
 - 用途：DS5 触感通道的"参考真值"——当用户实际玩同一段内容时，它记录主机**送给 DS5**
   的触感 PCM；把同一段 PCM 回放给 Kishi，就能做同内容、同电位的双轨对比。
@@ -149,15 +149,15 @@ DEV=192.0.2.10:5555   # 平板无线调试地址（重启后会变）
 # 1) 采集 30 s 真实游戏触感 PCM（开始后立即去游戏里操作）
 "$ADB" -s $DEV shell am broadcast -a com.limelight.binding.input.driver.HAPTIC_PCM_DUMP_START
 "$ADB" -s $DEV shell am broadcast -a com.limelight.binding.input.driver.HAPTIC_PCM_DUMP_STOP
-"$ADB" -s $DEV pull /storage/emulated/0/Android/data/com.limelight.razer/files/ds5_cmd_<ts>.wav
+"$ADB" -s $DEV pull /storage/emulated/0/Android/data/com.limelight.vplusr/files/ds5_cmd_<ts>.wav
 
 # 2) 单音回放（先把 tone_040.pcm 等 push 到 files/）
 "$ADB" -s $DEV shell am broadcast -a com.limelight.binding.input.driver.TABLET_ACCEL_START
 "$ADB" -s $DEV shell am broadcast -a com.limelight.binding.input.driver.PCM_REPLAY_START \
-  --es mode kishi --es path /storage/emulated/0/Android/data/com.limelight.razer/files/tone_063.pcm \
+  --es mode kishi --es path /storage/emulated/0/Android/data/com.limelight.vplusr/files/tone_063.pcm \
   --ei loops 1 --ed gain 1.0
 "$ADB" -s $DEV shell am broadcast -a com.limelight.binding.input.driver.TABLET_ACCEL_STOP
-"$ADB" -s $DEV pull /storage/emulated/0/Android/data/com.limelight.razer/files/tablet_accel_<ts>.csv
+"$ADB" -s $DEV pull /storage/emulated/0/Android/data/com.limelight.vplusr/files/tablet_accel_<ts>.csv
 ```
 
 同一段 PCM 换 `mode ds5`（需 DS5 作为触感 sink、且平板平放）重复一遍即可得到参考录。

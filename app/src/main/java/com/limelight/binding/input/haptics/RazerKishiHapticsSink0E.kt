@@ -142,7 +142,7 @@ internal class RazerKishiHapticsSink0E(private val manager: UsbManager) {
      */
     @Volatile private var outputSuppressed = false
 
-    // v22：55AA 原始 PCM 试音（OEM 客户端 那条路）。0x0E 使用的 HD 触感接口本身就是
+    // v22：55AA 原始 PCM 试音（第三方客户端 那条路）。0x0E 使用的 HD 触感接口本身就是
     // 64B interrupt OUT，理论上也可能按首字节区分协议（0x02=参数帧 / 0x55=裸 PCM 帧）；
     // 用 150Hz 测试音验证「iface 4 EP 0x05 能不能直接吃 55AA 4kHz 帧」。
     private val rawToneEncoder = KishiPcmEncoder()
@@ -330,7 +330,7 @@ internal class RazerKishiHapticsSink0E(private val manager: UsbManager) {
 
     /**
      * 生成并发送一帧 55AA 4kHz 原始 PCM。每帧 = 12 stereo 采样（3ms），
-     * 与 OEM 客户端 的 64B 帧一致；测试音固定 150Hz（HD 触感最容易听/摸到的频率）。
+     * 与 第三方客户端 的 64B 帧一致；测试音固定 150Hz（HD 触感最容易听/摸到的频率）。
      */
     private fun pumpRawTone() {
         val conn = connection ?: return

@@ -198,7 +198,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix ".razer"
+            applicationIdSuffix ".vplusr"
             resValue "string", "app_label", audioHapticsAppLabel
             resValue "string", "app_label_root", audioHapticsAppLabel
 

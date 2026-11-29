@@ -1,14 +1,15 @@
 name: Publish APK
 
-# Whenever "Android CI" finishes successfully on `main`, attach the freshly
-# built debug APK to a rolling GitHub release tagged `razer-latest`.
+# Whenever "Android CI" finishes successfully on `rebuilt`, attach the freshly
+# built APK to a versioned GitHub release (tag `<version>.<CI run number>`).
 #
-# The release is replaced on every successful build, so this URL always points
-# at the newest APK that upstream + the Razer Kishi port compiled together:
-#   https://github.com/peterHPY/moonlight-vplus-razer/releases/latest
+# The job runs in the `production` environment, which requires a manual
+# approval before anything is published, so a compromised or buggy build can
+# never be shipped automatically.
 #
-# The APK is debug-signed (upstream release signing keys are not available to
-# this fork), which is exactly what the on-device testing so far used.
+# The APK is signed with this port's own keystore (not the upstream release
+# key, which is unavailable); the same keystore is used for local builds and CI
+# so updates can overwrite previous installs.
 
 on:
   workflow_run:
@@ -31,9 +32,12 @@ jobs:
       github.event.workflow_run.head_branch == 'rebuilt'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Manual approval required before publishing (configure the `production`
+    # environment with a required reviewer in the repository settings).
+    environment: production
     steps:
       - name: Checkout build commit
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
@@ -50,7 +54,7 @@ jobs:
           echo "upstream tags visible: $(git for-each-ref refs/remotes/upstream-tags | wc -l)"
 
       - name: Download APK from the CI run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           run-id: ${{ github.event.workflow_run.id }}
           name: app-nonroot-debug-apk
@@ -113,18 +117,18 @@ jobs:
           - DS5 触感频响补偿（ct1 定稿）与平板加速度计单音标定流程
           - Chroma 灯效同步与 DS5 灯效匹配
           - DS5 触摸板按下双槽按键映射：可把任意手柄按键（含 L4/R4 背键）映射为触摸板按下
-          - 应用名改为 “Moonlight V+ R”，包名改为 \`com.limelight.razer\`（首次安装新版会与旧调试包并存，请手动卸载旧版后重新配对电脑）
+          - 应用名改为 “Moonlight V+ R”，包名改为 \`com.limelight.vplusr\`（首次安装新版会与旧调试包并存，请手动卸载旧版后重新配对电脑）
           - 国内更新通道：App 内更新优先走 CNB 镜像，失败自动回退 GitHub
 
           | | |
           |---|---|
           | 上游基线 | \`${upstream}\` ([qiin2333/moonlight-vplus](https://github.com/qiin2333/moonlight-vplus)) |
-          | 移植提交 | [\`${short}\`](https://github.com/peterHPY/moonlight-vplus-razer/commit/${sha}) |
-          | CI 运行 | [\`${run_id}\`](https://github.com/peterHPY/moonlight-vplus-razer/actions/runs/${run_id}) |
+          | 移植提交 | [\`${short}\`](https://github.com/${GITHUB_REPOSITORY}/commit/${sha}) |
+          | CI 运行 | [\`${run_id}\`](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${run_id}) |
           | APK 大小 | ${size} |
           | SHA-256 | \`${sha256}\` |
 
-          自动构建的 debug 签名 APK，与本地构建使用同一签名，可直接覆盖安装旧版本。
+          自动构建 APK，用本分支自己的签名密钥（与本地构建相同），可直接覆盖安装旧版本。
           EOF
 
           base=$(python3 - <<'PY'
@@ -144,7 +148,7 @@ jobs:
           gh release delete razer-latest --repo "$GH_REPO" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$tag" "$asset" \
             --repo "$GH_REPO" --target "$sha" \
-            --title "Razer Kishi APK — ${upstream} + ${short} (${tag})" \
+            --title "Moonlight V+ R — ${upstream} + ${short} (${tag})" \
             --notes-file /tmp/notes.md \
             --latest
           printf 'TAG=%s\nAPK=%s\nSHA=%s\nUPSTREAM=%s\n' \
@@ -167,5 +171,5 @@ jobs:
             --repo "$CNB_REPO" \
             --tag "$TAG" \
             --apk "$APK" \
-            --title "Razer Kishi APK - ${UPSTREAM} + ${SHA:0:7} (${TAG})" \
+            --title "Moonlight V+ R - ${UPSTREAM} + ${SHA:0:7} (${TAG})" \
             --notes-file /tmp/notes.md

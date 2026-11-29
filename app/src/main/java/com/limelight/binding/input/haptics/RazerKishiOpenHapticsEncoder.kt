@@ -5,7 +5,7 @@
  * Copyright (C) 2026 peterHPY
  *
  * 本文件是**独立编写**的开源 0x0E 触感编码器，不包含任何 Razer / Interhaptics
- * 专有代码，也不链接 OEM SDK 库 / OEM 编码库。它只使用公开逆向资料
+ * 专有代码，也不链接 厂商 SDK 库 / 官方编码器。它只使用公开逆向资料
  * （Mokomis/rumblebridge, MIT）与本项目自行反汇编得到的**协议事实**：
  *
  *   20B 报告 = 5B 头 [02][len][00][01][0E] + 15B MSB-first 位流（len = 4 + 帧长）；
@@ -172,8 +172,8 @@ internal class RazerKishiOpenHapticsEncoder {
         private const val FREQ_SMOOTH = 0.55
         private const val FREQ_MIN_PEAK_DB = -48.0
 
-        // ---- 官方（KishiBridgePC `denise_encoder.cpp` → `kishi::analyze`）风格分析 ----
-        // 由 KishiBridgePC.exe 的 COFF 符号 + 反汇编还原（符号未剥离，2026-11 逆向）：
+        // ---- 官方编码器风格分析（对照官方参考实现还原）----
+        // 由官方参考实现的符号信息还原（符号未剥离）：
         //  - 每次分析 120 个 int16（2.5 ms @48k）；
         //  - 幅度 = round(min(1, 7 × RMS × binFactor) × 63)，binFactor 按所选频点分档；
         //  - 频率只从 10 个候选点里选（bin × 3000/64 = 46.875·bin Hz，上限 400 Hz）。
@@ -197,7 +197,7 @@ internal class RazerKishiOpenHapticsEncoder {
         private const val OFFICIAL_FREQ_WINDOW = 960
 
         // ---- v64：官方 Kishi 编码器数学（clean-room 重写，离线 byte-exact 验证）----
-        // 依据官方 OEM 编码库 反汇编 + clean-room 参考实现 official_math.py，
+        // 依据官方 官方编码器 反汇编 + clean-room 参考实现 official_math.py，
         // 用 p15 业务 profile（1 band 30–400、window_length 0.02 s、阈值 0.006、
         // 默认 compressor 1.0/0.5/0.5/γ=3）对官方真值 dump 验证：
         //   3 kHz 语料 walk/attack/landing/menu/ds5_* 全部 1207/1207 帧 byte-exact 100%；
@@ -473,7 +473,7 @@ internal class RazerKishiOpenHapticsEncoder {
     @Volatile var transientsEnabled: Boolean = false
 
     /**
-     * v23 实验开关：官方风格分析（KishiBridgePC `denise_encoder` 反汇编还原）。
+     * v23 实验开关：官方风格分析（对照官方参考实现还原）。
      * 打开后幅度改用「每子窗 RMS × 7 × binFactor」线性映射，频率改用 10 个
      * 候选频点（46.875 Hz 网格）的加窗 DFT 选峰；仍走同一 0x0E 报告封装。
      * 关闭则回到 v22 的「带通包络 + dB 压缩/EQ」路径，便于 A/B。
@@ -2210,7 +2210,7 @@ internal class RazerKishiOpenHapticsEncoder {
     }
 
     /**
-     * 官方风格幅度映射（KishiBridgePC `kishi::analyze` 反汇编还原）：
+     * 官方风格幅度映射（对照官方参考实现还原）：
      *   amp = round(clamp(7 × RMS × binFactor, 0, 1) × 63)
      * binFactor 按所选频点档位：最低档（46.875 Hz）0.55、≤ 375 Hz 0.96、再高 0.90。
      *
@@ -2597,7 +2597,7 @@ internal class RazerKishiOpenHapticsEncoder {
     }
 
     /**
-     * 打包 0x0E 报告（位流与 rumblebridge / OEM 客户端 官方解码器逐位一致）：
+     * 打包 0x0E 报告（位流与 rumblebridge / 第三方客户端 官方解码器逐位一致）：
      * 7bit duration
      * + 每声道：1bit band present（**恒为 1**）+ 4×(6bit amp + 7bit freq)
      * + 每声道：2bit transient 槽 present（[transientsEnabled] 时才是 1 + 6bit amp + 7bit freq + 7bit time）

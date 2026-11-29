@@ -46,7 +46,7 @@ PR 上跑绿了再合并，就等于“上游新版本 + 我的代码”能一�
 固定下载地址：
 
 ```
-https://github.com/peterHPY/moonlight-vplus-razer/releases/latest
+https://github.com/peterHPY/moonlight-vplus-r/releases/latest
 ```
 
 APK 是 debug 签名（上游正式签名密钥没有给本 fork），和目前真机验证用的是同一个签名，

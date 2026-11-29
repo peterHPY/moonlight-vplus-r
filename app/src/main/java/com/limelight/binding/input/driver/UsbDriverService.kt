@@ -1535,7 +1535,7 @@ class UsbDriverService : Service(), UsbDriverListener {
 
     /**
      * v22 探针：在 0x0E 的 HD 触感端点（iface 4 / EP 0x05，64B）发 8 秒 55AA 原始 PCM
-     * 测试音（150Hz / 4kHz），验证该端点是否能直接吃 OEM 客户端 式裸 PCM 帧。
+     * 测试音（150Hz / 4kHz），验证该端点是否能直接吃 第三方客户端 式裸 PCM 帧。
      */
     private fun triggerRawTone() {
         val sink = RazerKishiFeatureHub.getInstance().debugSink()
@@ -1620,7 +1620,7 @@ class UsbDriverService : Service(), UsbDriverListener {
     }
 
     /**
-     * v16 原始 PCM 直通试运行（OEM 客户端 路线）开关：
+     * v16 原始 PCM 直通试运行（第三方客户端 路线）开关：
      *  开 → 允许上游 interface 3 的 55AA 波形路由建立并接收主机 PCM，同时抑制 0x0E 写帧；
      *  关 → 移除上游路由、恢复 0x0E 输出。
      * 无论开关都重新跑一遍设备发现，让路由状态立即生效。

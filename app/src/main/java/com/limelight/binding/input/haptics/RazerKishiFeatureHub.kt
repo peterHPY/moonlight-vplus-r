@@ -92,7 +92,7 @@ class RazerKishiFeatureHub private constructor() {
     internal fun debugSink(): RazerKishiHapticsSink0E? = sink
 
     /**
-     * v16：原始 PCM 试运行（OEM 客户端 路线）。开着时：
+     * v16：原始 PCM 试运行（第三方客户端 路线）。开着时：
      *  ① 上游 interface 3 的 55AA Kishi 波形路由不再让路，允许它建 sink 并接收主机 PCM；
      *  ② 0x0E 通道停止写帧，避免两条链路同时驱动同一组执行器。
      * 关闭后恢复“0x0E 优先 + 上游 55AA 让路”的默认行为。

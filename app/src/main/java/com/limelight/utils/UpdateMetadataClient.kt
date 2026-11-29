@@ -40,13 +40,13 @@ internal object UpdateMetadataClient {
     // APK downloads do not depend on github.com reachability.
     private const val FORK_CNB_RELEASE_PAGE_URL =
         "https://cnb.cool/hpy-moonlight/moonlight-vplus-razer-release/-/releases"
-    private const val FORK_GITHUB_REPO = "peterHPY/moonlight-vplus-razer"
+    private const val FORK_GITHUB_REPO = "peterHPY/moonlight-vplus-r"
     // The Kishi port ships its own builds; upstream V+ releases do not contain
     // the haptics / mapping work, so the whole update chain points at this fork.
     private const val GITHUB_API_URL =
-        "https://api.github.com/repos/peterHPY/moonlight-vplus-razer/releases/latest"
+        "https://api.github.com/repos/peterHPY/moonlight-vplus-r/releases/latest"
     internal const val GITHUB_RELEASE_PAGE_URL =
-        "https://github.com/peterHPY/moonlight-vplus-razer/releases/latest"
+        "https://github.com/peterHPY/moonlight-vplus-r/releases/latest"
 
     private const val PRODUCT = "moonlight-vplus"
     private const val CHANNEL = "latest"

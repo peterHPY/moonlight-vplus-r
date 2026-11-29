@@ -145,7 +145,7 @@ change does not repair Android isochronous transport support or establish Blueto
 capability. Merely finding a USB sound card does not establish motor channel mapping.
 
 The Kishi initialization and packet-format reference is the public
-[OEM 客户端 implementation](https://github.com/Geocld/OEM 客户端/blob/master/android/app/src/main/java/com/peasyo/input/RazerKishiController.java),
+第三方客户端实现（协议事实来源，链接从略）,
 reviewed on 2026-09-18. Initialization success is transport evidence, not proof of XL
 compatibility, mechanical waveform fidelity, channel polarity or firmware compatibility.
 
@@ -159,7 +159,7 @@ its protocol knowledge came from. The current ones:
   the frame parser and control packets are reused from it unchanged.
 - **Razer Kishi USB PCM** — wire-format facts only (frame header and checksum range,
   interface and endpoint layout, feature-report controls) taken from the public
-  OEM 客户端 implementation (AGPL-3.0, link and review date above). The encoder
+  第三方客户端 implementation (AGPL-3.0, link and review date above). The encoder
   (windowed-sinc FIR with ring-buffer history), output worker, queue discipline and
   lifecycle in `KishiPcmEncoder`/`KishiUsbHapticsSink` are independent code, not a
   translation of that reference. AGPL-3.0 and GPLv3 are compatible for combining

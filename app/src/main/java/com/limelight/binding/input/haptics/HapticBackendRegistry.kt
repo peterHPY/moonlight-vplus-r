@@ -61,7 +61,7 @@ object KishiUsbHapticProfile : HapticProtocolProfile {
     override fun probe(device: HapticDeviceIdentity): HapticCandidate? {
         if (!matchesIdentity(device)) return null
         // Interface number is a protocol constraint, never a position in the descriptor list.
-        // 真机 Ultra 的 interface 3（Razer Protocol2.5，OEM 客户端 用 HAPTIC_INTERFACE_INDEX=3）
+        // 真机 Ultra 的 interface 3（Razer Protocol2.5，第三方客户端 用 HAPTIC_INTERFACE_INDEX=3）
         // 只有一个 16 字节的 INTERRUPT OUT 端点；旧实现要求 64 字节端点，直接把
         // layoutMatches 判成 false，55AA 原始 PCM 路径永远建不起来。64 字节的 URB
         // 在 usbfs 层会被拆成多个 16 字节 interrupt 包，仍可正常发送。

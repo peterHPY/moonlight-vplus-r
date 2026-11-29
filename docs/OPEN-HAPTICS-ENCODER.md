@@ -1,13 +1,12 @@
 # Kishi 0x0E 开源编码器：官方编码器逆向 + 自研实现
 
 > 适用对象：Razer Kishi Ultra（1532:071a）0x0E HD 触感通道。
-> 相关文档：[`PEASYO-DENISE-ANALYSIS.md`](PEASYO-DENISE-ANALYSIS.md)（OEM 客户端 链路逆向）、
-> [`DS5-HAPTICS-RECONSTRUCTION.md`](DS5-HAPTICS-RECONSTRUCTION.md)（DS5 vs Kishi 信号链对比）。
-> 许可证：本仓库 GPL-3.0。本文只记录**协议事实与算法结构**，不含任何 Razer / Interhaptics 代码，
-> 也不链接 `OEM SDK 库` / `OEM 编码库`。
+> 相关文档：[`DS5-HAPTICS-RECONSTRUCTION.md`](DS5-HAPTICS-RECONSTRUCTION.md)（DS5 vs Kishi 信号链对比）。
+> 许可证：本仓库 GPL-3.0。本文只记录**协议事实与算法结构**，不含任何厂商专有代码，
+> 也不链接厂商私有库。
 
 > **定稿说明（v64–v68）**：本仓库最终发货的是 **§8「定稿实现：官方数学链」**，
-> 它是对官方编码器数学的 clean-room 重实现，产出与官方 `OEM 编码库` 逐字节一致。
+> 它是对官方编码器数学的 clean-room 重实现，产出与官方 官方编码器 逐字节一致。
 > §4–§7 描述的是早期自研实验链（3 带 Goertzel + dB 压缩器 + 瞬态检测），
 > 现在保留为 `officialMathEnabled=false` 时的 A/B 对照，不再是默认路径。
 > DS5 频响补偿与标定方法见
@@ -15,7 +14,7 @@
 
 ## 1. 一句话结论
 
-官方 `OEM 编码库` 的 15 字节 payload = **7 bit 帧时长 + 每声道（1 bit band present +
+官方 官方编码器 的 15 字节 payload = **7 bit 帧时长 + 每声道（1 bit band present +
 4 × (6 bit 幅度 + 7 bit 频率) + 2 bit 尾部标志）**，共 117 bit；其中 4 个 `(amp,freq)`
 是**同一帧内按时间顺序排列的包络关键帧（keyframe）**，不是 4 个同时发声的频带。
 
@@ -28,7 +27,7 @@
 
 ## 2. 位流规格（反汇编确认）
 
-来源：`OEM 编码库`（538,384 B，未 strip）的
+来源：官方编码器（538,384 B，未 strip）的
 `Protocol::BitstreamWriter::*`、`Protocol::ActuatorBitstream::*`、
 `Protocol::InterhapticsHapticProtocolBitstream::*`、`Devices::DeviceReport::GenerateBitstreamStructure`。
 
@@ -86,10 +85,10 @@ payload_bits = 7 + Σ_actuator (1 + bands[keyframe] * 13 + transients_flags)
 7 + 2 * (1 + 4*13 + 1 + 1) = 117 bit = 15 B  (120 bit 容量，余 3 bit 填充)
 ```
 
-和 `0213 0001 0e …` 实测帧、OEM 客户端 `decode15BytePayload`、rumblebridge `stream_frame()` 三者逐位一致。
+和 `0213 0001 0e …` 实测帧、第三方客户端 `decode15BytePayload`、rumblebridge `stream_frame()` 三者逐位一致。
 
 > 注意 report 里的 `Bands=3` 是编码器内部要分析的"底层频带数"（underlying bands），
-> 分析完**合并**成 1 个 band 输出——这才是 `OEM 编码库` 里 `EncodeUnderlyingBands`
+> 分析完**合并**成 1 个 band 输出——这才是 官方编码器 里 `EncodeUnderlyingBands`
 > 循环处理多个 band、却只 `AddBand` 若干次的原因。
 
 ## 3. 官方编码器做了什么
@@ -124,7 +123,7 @@ if (profile->transients_enabled > 0)  EncodeTransients(signal, len, duration, ou
   也好多少，它靠的是 **50 帧/秒 × 帧内常数**；
 * 官方真正的信息量在**带通包络 + 压缩器 + EQ + 瞬态**，而不在"4 个频带"。
 
-这解释了为什么 OEM 客户端（直接用官方编码器）手感好，而我们"4 频带塞 keyframe"手感糊：
+这解释了为什么 第三方客户端（直接用官方编码器）手感好，而我们"4 频带塞 keyframe"手感糊：
 不是位流写错，是**语义用反了 + 少了压缩/EQ/包络整形**。
 
 ## 4. 自研开源编码器设计
@@ -188,7 +187,7 @@ if (profile->transients_enabled > 0)  EncodeTransients(signal, len, duration, ou
 
 ### 4.5 官方编码器结构 ↔ 本项目实现对照
 
-| 官方（`OEM 编码库`，反汇编得到的结构） | 本项目实现（`RazerKishiOpenHapticsEncoder.kt`） | 状态 |
+| 官方（官方编码器，反汇编得到的结构） | 本项目实现（`RazerKishiOpenHapticsEncoder.kt`） | 状态 |
 | --- | --- | --- |
 | `underlying_bands.bands[]`：每带 `frequency_range` / `output_frequency_range` / `amplitude_window_length` / `frequency_window_length` / `minimal_amplitude_threshold` / `volume` | `BAND_COUNT=3` 的带通包络组（`BAND_LOW={30,80,180}`、`BAND_HIGH={80,180,400}`），每带独立 RBJ 带通 + 峰值包络；子窗挑最强带 | ✅ 已实现（单带输出，3 带用于分析/选带） |
 | `FilterTools::PassBandFilter` + `SearchMaxAmplitude` + `SearchMaxFrequency` | 每带带通 → 4 子窗包络；频率用该带范围内的 2048 点 FFT 谱峰 + 抛物线插值 | ✅ 等价实现 |
@@ -197,7 +196,7 @@ if (profile->transients_enabled > 0)  EncodeTransients(signal, len, duration, ou
 | 输出频率边缘 50 Hz 滚降（频带上下沿过渡带） | `edgeRolloffDb()`：30 Hz 与 400 Hz 两端各 `EDGE_ROLLOFF_HZ=50` 线性过渡，下限 `-18 dB` | ✅ 已实现 |
 | `transients.volume/prominence/duration` + `AddTransient(amp, freq, 帧内 time)`（2 槽） | 子窗 dB 突增检测（≥`TRANSIENT_RISE_DB=10` 且 ≥`TRANSIENT_MIN_DB=-36`），最多 2 个槽，写 `1bit present + 6bit amp + 7bit freq + 7bit time`；`transientsEnabled=false` 默认关闭 | ⚠️ 代码已实现，格式待真机验证 |
 | `ActuatorBitstream::WriteBuffer`：band 槽写 `amp+freq`（无时间位），transient 槽写 `amp+freq+time` | `buildReport()` 按同一顺序打包；报告长度字节随帧长自适应（默认 15B ↔ 19） | ✅ 逐位兼容 |
-| `GenerateBitstreamStructure`：槽数由 device report 的 `StreamCharacteristics` 决定（Kishi：Bands=1 / Points=4 / Transients=2） | 固定 1 个 band 槽 × 4 keyframe × 2 transient 槽 = `7+2×(53+2)=117 bit` | ✅ 与 rumblebridge / OEM 客户端 解码器一致 |
+| `GenerateBitstreamStructure`：槽数由 device report 的 `StreamCharacteristics` 决定（Kishi：Bands=1 / Points=4 / Transients=2） | 固定 1 个 band 槽 × 4 keyframe × 2 transient 槽 = `7+2×(53+2)=117 bit` | ✅ 与 rumblebridge / 第三方客户端 解码器一致 |
 
 安全开关（都是 `@Volatile`，可在真机上逐项 A/B）：`multibandEnabled=true`（3 带分析）、
 `compressorEnabled=true`、`eqEnabled=true`、`highResolution=true`、`transientsEnabled=false`。
@@ -206,7 +205,7 @@ if (profile->transients_enabled > 0)  EncodeTransients(signal, len, duration, ou
 
 1. 装机后看日志：`RazerKishiHaptics0E: 写帧 amp=x/y enc=open f=NNHz hex=…`
    —— `enc=open` 表示走新编码器；`f=` 是当前谱峰频率。
-2. `Sunshine` 日志确认 `mode=authored pcm`、`raw-pcm-chunks>0`（P0 已修，见 PEASYO 文档）。
+2. `Sunshine` 日志确认 `mode=authored pcm`、`raw-pcm-chunks>0`（P0 已修）。
 3. 手感对照（同一段游戏音频）：
    * 低鼓/爆炸：下潜更深（60–110 Hz 走满 6 bit），不再"糊成一片"；
    * 金属/枪栓：高频谱峰能到 240–380 Hz，不再全被压到 130 Hz；
@@ -219,7 +218,7 @@ if (profile->transients_enabled > 0)  EncodeTransients(signal, len, duration, ou
 
 * Mokomis/rumblebridge（MIT）：<https://github.com/Mokomis/rumblebridge> —— 15B 帧与 90B Protocol 2.5 帧的独立实现，本文对位流结构的实测印证来自它。
 * AlkaidLab/moonlight-harmony（GPL-3.0）：鸿蒙侧 0x0E 实现与设备行为记录。
-* 本文的协议结论来自本仓库对 `OEM 编码库`（Razer/Interhaptics 专有）的**独立反汇编分析**，
+* 本文的协议结论来自本仓库对 官方编码器（厂商专有）的**独立反汇编分析**，
   仅使用其中的协议常量与结构语义，未复制任何代码。
 
 ## 7. 开源生态与许可证（调研结论）
@@ -248,7 +247,7 @@ wolverine 的解码器读法与我们的写帧完全对应：
   MPEGGroup/HapticReferenceSoftware（BSD-3，PCM→频带分解 + 关键帧 + 码率控制）、
   meta/haptics-studio（MIT，audio-to-haptics DSP）、AOSP HapticGenerator（Apache-2.0，实时效果链）、
   kissfft/pffft（BSD 系，实时 FFT）。
-* **只能读协议事实、不能抄代码**：Geocld/OEM 客户端（**AGPL-3.0**，与 GPL-3.0 单向不兼容）。
+* **只能读协议事实、不能抄代码**：第三方客户端（**AGPL-3.0**，与 GPL-3.0 单向不兼容）。
 * 不宜引入：Essentia（AGPL）、JUCE（AGPL/商业）。
 
 ### 7.3 尚未解决、需要真机标定的问题
