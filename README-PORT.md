@@ -59,7 +59,7 @@ to an Android tablet (OPPO Pad, Android 17 / API 37) streaming from Sunshine.
 
 ## Package name
 
-Published debug builds use the application id `com.limelight.vplusr` (the upstream debug suffix `.vplus_debug` is gone). Because Android treats a different application id as a different app, switching from an older `com.limelight.vplus_debug` install requires installing the new build once and re-pairing the host; the old package can then be uninstalled.
+Published debug builds use the application id `com.limelight.vplusr` (the upstream debug suffix `.vplus_debug` is gone). Because Android treats a different application id as a different app, switching from an older `com.limelight.vplus_debug` or `com.limelight.razer` install requires installing the new build once and re-pairing the host; the old package can then be uninstalled.
 
 ## Repository
 
