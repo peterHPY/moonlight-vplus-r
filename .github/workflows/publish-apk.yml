@@ -74,17 +74,19 @@ jobs:
           short=$(git rev-parse --short "$sha")
           # 上游基线只认上游仓库真实存在的 tag；fork 发布的 v<version>.<run> 标签不算。
           # 只取本提交祖先里确实存在的上游 tag；优先稳定版（如 v1.2.3），没有稳定版才退回预发布（如 v1.2.3-rc1）。
-          mapfile -t upstream_candidates < <(git for-each-ref --format='%(refname:short)' refs/remotes/upstream-tags \
-            | sed 's#^upstream-tags/##' | sort -V \
-            | while read -r t; do
-                if git merge-base --is-ancestor "refs/remotes/upstream-tags/${t}^{commit}" "$sha" 2>/dev/null; then
-                  echo "$t"
-                fi
-              done)
-          upstream=$(printf '%s\n' "${upstream_candidates[@]}" | grep -E '^v[0-9]+(\.[0-9]+)*$' | sort -V | tail -1 || true)
-          if [ -z "$upstream" ]; then
-            upstream=$(printf '%s\n' "${upstream_candidates[@]}" | sort -V | tail -1 || true)
-          fi
+          # 历史被重写后，上游 commit 不再是本仓库的祖先，无法再用 merge-base 判定基线；
+          # 改为按版本号匹配：取 versionName 与本次构建源码相同的、版本号最高的上游 tag。
+          base_version=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' app/build.gradle | head -1)
+          upstream=""
+          while IFS= read -r t; do
+            tag_version=$(git show "refs/remotes/upstream-tags/${t}:app/build.gradle" 2>/dev/null \
+              | sed -n 's/.*versionName "\([^"]*\)".*/\1/p' | head -1)
+            if [ -n "$tag_version" ] && [ "$tag_version" = "$base_version" ]; then
+              upstream="$t"
+              break
+            fi
+          done < <(git for-each-ref --format='%(refname:short)' --sort=-v:refname refs/remotes/upstream-tags \
+                     | sed 's#^upstream-tags/##')
           upstream=${upstream:-"(unknown)"}
           apk=$(find apk -maxdepth 2 -type f -name '*.apk' -print -quit)
           test -n "$apk"
