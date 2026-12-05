@@ -139,7 +139,7 @@
     <string name="quick_start_load_app_list_first">Список приложений ещё не сохранён. Открываем его для загрузки.</string>
     <string name="error_desktop_special_app_unsupported">ПК не поддерживает быстрый запуск рабочего стола. Откройте список приложений для кеширования или обновите Foundation Sunshine.</string>
     <string name="error_vdd_unsupported">ПК не поддерживает трансляцию виртуального экрана.</string>
-    <string name="error_vdd_unavailable">Драйвер виртуального экрана на ПК недоступен. Установите или восстановите ZakoVDD и повторите попытку.</string>
+    <string name="error_vdd_unavailable">Драйвер виртуального экрана на ПК недоступен. Установите или восстановите Foundation Sunshine\'s ZakoVDD на ПК и повторите попытку.</string>
     <string name="applist_quit_app">Завершение</string>
     <string name="applist_quit_success">Успешно завершено</string>
     <string name="applist_quit_fail">Не удалось завершить</string>
@@ -216,6 +216,13 @@
     <string name="title_seekbar_bitrate">Битрейт видео</string>
     <string name="summary_seekbar_bitrate">Более высокий битрейт улучшает качество изображения, но расходует больше трафика; более низкий подходит для медленных или нестабильных сетей. При рывках сначала снизьте битрейт, а повышайте его, когда сеть стабильна, но изображение недостаточно чёткое; для 1080p60 начните примерно с 10–20 Mbps.</string>
     <string name="suffix_seekbar_bitrate_mbps">Mbps</string>
+    <string name="title_dual_bitrate">Двойной битрейт</string>
+    <string name="title_normal_bitrate">Битрейт сети без оплаты трафика</string>
+    <string name="title_metered_bitrate">Битрейт сети с оплатой трафика</string>
+    <string name="summary_dual_bitrate_values">Без оплаты трафика %1$s · С оплатой трафика %2$s</string>
+    <string name="bitrate_profile_normal">Без оплаты трафика</string>
+    <string name="bitrate_profile_metered">С оплатой трафика</string>
+    <string name="game_menu_bitrate_profile">Текущий профиль: %1$s</string>
     <string name="title_adaptive_bitrate">Адаптивный битрейт</string>
     <string name="summary_adaptive_bitrate">Автоподстройка по потерям пакетов и задержке. Если сервер не поддерживает ABR, битрейтом управляет клиент.</string>
     <string name="game_menu_adaptive_bitrate_tip">Автоматически подстраивать битрейт по потерям пакетов и задержке, отдавая предпочтение управлению на стороне Sunshine. Адаптивный битрейт начинается с базового значения и изменяется вокруг него. Выбранный режим ABR задаёт минимальный и максимальный диапазон.</string>
@@ -347,7 +354,7 @@
     <string name="title_checkbox_mouse_emulation">Режим мыши геймпада (устар.)</string>
     <string name="summary_checkbox_mouse_emulation">Устаревшая настройка сохранена для старых переводов и резервных копий.</string>
     <string name="title_checkbox_enable_start_key_menu">Круговое меню при удержании Start</string>
-    <string name="summary_checkbox_enable_start_key_menu">Удерживайте Start, чтобы открыть колесо: отклоните стик или крестовину к одному из восьми пунктов и отпустите — он выполнится; можно и удерживать направление, отпустив Start. В центре отпускание ничего не выполняет. Отключите, чтобы выключить этот ярлык.</string>
+    <string name="summary_checkbox_enable_start_key_menu">Удерживайте Start, чтобы открыть колесо: наведите стик или крестовину на один из восьми пунктов и отпустите Start, и пункт выполнится. Чтобы отменить выбор, уберите стик или крестовину с пункта и держите Start, пока не исчезнет подсветка. Отключите, чтобы выключить этот ярлык.</string>
     <string name="title_controller_diagnostic">Проверка сочетаний геймпада</string>
     <string name="summary_controller_diagnostic">Изучение и проверка сочетаний кнопок</string>
     <string name="controller_diag_title">Проверка сочетаний геймпада</string>
@@ -367,7 +374,7 @@
     <string name="controller_diag_path_system">Системный ввод Android</string>
     <string name="controller_diag_path_usb_takeover">USB-драйвер V+</string>
     <string name="controller_diag_path_unavailable">Недоступно</string>
-    <string name="usb_shortcut_hold_hint">Наведите стик или крестовину на один из восьми пунктов; отпускание стика или Start выполняет его</string>
+    <string name="usb_shortcut_hold_hint">Наведите стик или крестовину на один из восьми пунктов и отпустите Start; для отмены дождитесь угасания пункта и отпустите Start</string>
     <!-- Start hold wheel: only item names live on the wheel; the hint below it is its whole legend -->
     <string name="start_wheel_item_menu">Игровое меню</string>
     <string name="start_wheel_item_mouse">Мышь</string>
@@ -376,11 +383,12 @@
     <string name="start_wheel_item_perf_hide">Скрыть</string>
     <string name="start_wheel_item_disconnect">Отключить</string>
     <string name="start_wheel_disconnecting">Отключение</string>
+    <string name="start_wheel_control_run">Пуск</string>
+    <string name="start_wheel_hint_cancel">Чтобы отменить, отпустите Start, когда подсветка погаснет</string>
     <string name="start_wheel_control_cancel">Отмена</string>
     <string name="start_wheel_item_gyro">Гироскоп</string>
     <string name="start_wheel_item_game_bar">Game Bar</string>
     <string name="start_wheel_item_win">Win</string>
-    <string name="start_wheel_hint_release_runs">Отпустите, чтобы выполнить</string>
     <string name="start_wheel_toast_perf_floating">Слой статистики: поверх</string>
     <string name="start_wheel_toast_perf_locked">Слой статистики: закреплено</string>
     <string name="start_wheel_toast_perf_hidden">Слой статистики: скрыт</string>
@@ -406,11 +414,11 @@
     <string name="controller_diag_no_buttons_pressed">Нет нажатых кнопок</string>
     <string name="controller_diag_available_shortcuts">Доступные сочетания</string>
     <string name="controller_diag_shortcut_menu_title">Игровое меню</string>
-    <string name="controller_diag_shortcut_menu_system">Удерживайте Start, затем нажмите ↑ на крестовине; отпустите направление, чтобы открыть меню.</string>
-    <string name="controller_diag_shortcut_menu_usb">Удерживайте Start, затем нажмите ↑ на крестовине; отпустите направление, чтобы открыть меню.</string>
+    <string name="controller_diag_shortcut_menu_system">Удерживайте Start. Когда появится колесо, удерживайте ↑ на крестовине и отпустите Start, чтобы открыть меню.</string>
+    <string name="controller_diag_shortcut_menu_usb">Удерживайте Start. Когда появится колесо, удерживайте ↑ на крестовине и отпустите Start, чтобы открыть меню.</string>
     <string name="controller_diag_shortcut_menu_pending">Запустите тест для определения пути ввода и проверки сочетания.</string>
     <string name="controller_diag_shortcut_mouse_title">Режим мыши</string>
-    <string name="controller_diag_shortcut_mouse_usb">Удерживайте Start. Когда появится колесо, нажмите вправо на крестовине; отпустите направление, чтобы переключить мышь.</string>
+    <string name="controller_diag_shortcut_mouse_usb">Удерживайте Start. Когда появится колесо, удерживайте вправо на крестовине и отпустите Start, чтобы переключить мышь.</string>
     <string name="controller_diag_shortcut_exit_title">Выход</string>
     <string name="controller_diag_shortcut_exit_summary">Нажмите Start, Select, LB и RB одновременно.</string>
     <string name="controller_diag_shortcut_performance_title">Переключить статистику</string>
@@ -799,7 +807,8 @@
     <string name="summary_import_super_config">Импорт файла настроек кнопок и трансляции</string>
     <string name="summary_merge_super_config">Добавить кнопки нового профиля в существующий</string>
     <string name="title_crown_config_management">Управление профилями Crown</string>
-    <string name="summary_crown_config_management">Создание, выбор, импорт, экспорт и слияние профилей экранного управления и касаний.</string>
+    <string name="summary_crown_config_management">Здесь можно выбирать, импортировать, экспортировать и объединять профили. Чтобы создать профиль во время трансляции, откройте Crown → Сменить профиль → Раскладка.</string>
+    <string name="crown_profile_created">Профиль «%1$s» создан. Его можно выбрать в списке.</string>
     <string name="summary_crown_config_management_with_count">Доступно профилей: %1$d</string>
     <string name="summary_crown_enabled_state">%1$s · элементов: %2$d · готово для текущего стрима</string>
     <string name="summary_crown_current_profile">Профиль, используемый при включённом вводе Crown.</string>
@@ -836,7 +845,7 @@
     <string name="crown_store_action_back">Назад</string>
     <string name="crown_store_empty_state_title">Здесь пока нет Crown</string>
     <string name="crown_store_empty_state_message">Профиль появится здесь после принятия в репозиторий каталога на GitHub.</string>
-    <string name="crown_store_my_empty_message">Локальных профилей нет. Импортируйте или создайте Crown.</string>
+    <string name="crown_store_my_empty_message">Импортируйте профиль здесь или создайте его во время трансляции через Crown → Сменить профиль → Раскладка.</string>
     <string name="crown_store_local_tools">Инструменты</string>
     <string name="crown_store_layout_basis">Экран: %1$s</string>
     <string name="crown_store_layout_orientation_landscape">альбомный</string>
@@ -1373,8 +1382,6 @@
     <string name="layout_pc_view_cd_0a468">Сценарий 3</string>
     <string name="layout_pc_view_cd_94f3b">Сценарий 4</string>
     <string name="layout_pc_view_cd_4b18b">Сценарий 5</string>
-    <string name="layout_address_list_item_text_12b27">Локальная сеть</string>
-    <string name="layout_address_list_item_cd_30f7d">Подключить</string>
     <string name="layout_config_item_text_c8ce4">Имя</string>
     <string name="layout_config_item_text_2f4aa">Удалить</string>
     <string name="layout_custom_dialog_text_c9831">Включить Crown</string>
@@ -2285,4 +2292,76 @@
     <string name="ds5_touchpad_map_clear">Очистить сопоставление</string>
     <string name="ds5_touchpad_map_saved">Сопоставлено с %1$s</string>
     <string name="ds5_touchpad_map_cleared">Сопоставление очищено</string>
+    <!-- Special key panel: matrix view, reorder, import/share -->
+    <string name="special_key_action_grid">Сетка</string>
+    <string name="special_key_action_list">Список</string>
+    <string name="special_key_action_add">Добавить</string>
+    <string name="special_key_action_delete">Удалить</string>
+    <string name="special_key_action_reorder">Сортировка</string>
+    <string name="special_key_action_done">Готово</string>
+    <string name="special_key_action_import">Импорт</string>
+    <string name="special_key_action_share">Поделиться</string>
+    <string name="special_key_reorder_hint">Удерживайте и перетаскивайте для сортировки. Геймпад: A — взять, крестовина — двигать, A — положить, B — отмена</string>
+    <string name="special_key_reorder_picked_hint">Взято: нажмите A, чтобы положить, B — отмена</string>
+    <string name="special_key_empty_hint">Специальных клавиш пока нет. Нажмите «Добавить», чтобы создать.</string>
+    <string name="dialog_title_edit_custom_key">Изменить специальную клавишу</string>
+    <string name="dialog_hint_short_label">Короткое название (необязательно)</string>
+    <string name="special_key_import_title">Импорт специальных клавиш</string>
+    <string name="special_key_import_scan">Сканировать QR-код</string>
+    <string name="special_key_import_gallery">Выбрать QR-изображение</string>
+    <string name="special_key_import_paste">Вставить текст</string>
+    <string name="special_key_import_paste_hint">Вставьте сюда текст импорта</string>
+    <string name="special_key_import_preview_title">Предпросмотр импорта</string>
+    <string name="special_key_import_preview_count">Клавиш: %1$d</string>
+    <string name="special_key_import_choose_strategy">Выберите режим импорта…</string>
+    <string name="special_key_import_strategy_title">Режим импорта</string>
+    <string name="special_key_import_merge">Объединить</string>
+    <string name="special_key_import_merge_description">Сохранить существующие клавиши и добавить только новые</string>
+    <string name="special_key_import_update">Обновить совпадения</string>
+    <string name="special_key_import_update_description">Обновить записи с тем же именем и кодами</string>
+    <string name="special_key_import_duplicate">Дублировать</string>
+    <string name="special_key_import_duplicate_description">Импортировать как копии; одинаковые имена разрешены</string>
+    <string name="special_key_import_replace">Заменить всё</string>
+    <string name="special_key_import_replace_description">Удалить существующие клавиши и импортировать этот набор (необратимо)</string>
+    <string name="special_key_import_replace_confirm_title">Заменить все клавиши?</string>
+    <string name="special_key_import_replace_confirm">Заменить все существующие специальные клавиши</string>
+    <string name="special_key_import_success">Импортировано клавиш: %1$d</string>
+    <string name="special_key_import_invalid">Недопустимое содержимое импорта</string>
+    <string name="special_key_import_invalid_empty">Содержимое импорта пусто</string>
+    <string name="special_key_import_invalid_json">Некорректный формат содержимого импорта</string>
+    <string name="special_key_import_invalid_type">Неподдерживаемый тип импорта</string>
+    <string name="special_key_import_invalid_version">Неподдерживаемая версия набора</string>
+    <string name="special_key_import_invalid_count">Количество клавиш в наборе вне допустимого диапазона</string>
+    <string name="special_key_import_invalid_name">Имя клавиши пустое или слишком длинное</string>
+    <string name="special_key_import_invalid_short_label">Короткое название слишком длинное</string>
+    <string name="special_key_import_invalid_keys">Для каждой клавиши нужно от 1 до 8 кодов</string>
+    <string name="special_key_import_invalid_keycode">Недопустимый код клавиши</string>
+    <string name="special_key_import_invalid_qr">QR-код недействителен или повреждён</string>
+    <string name="special_key_share_title">Поделиться специальными клавишами</string>
+    <string name="special_key_share_all">Поделиться всеми</string>
+    <string name="special_key_share_selected">Поделиться выбранными</string>
+    <string name="special_key_share_qr_title">QR-код специальных клавиш</string>
+    <string name="special_key_share_qr_too_large">Содержимое слишком велико для QR-кода; текст импорта скопирован</string>
+    <string name="special_key_share_image">Поделиться изображением</string>
+    <string name="special_key_save_image">Сохранить в галерею</string>
+    <string name="special_key_copy_text">Скопировать текст</string>
+    <string name="special_key_text_copied">Текст скопирован</string>
+    <string name="special_key_qr_saved">QR-код сохранён в галерею</string>
+    <string name="special_key_qr_save_failed">Не удалось сохранить QR-код</string>
+    <string name="special_key_qr_permission_retry">Выдайте разрешение на хранение и повторите попытку</string>
+    <string name="special_key_pack_default_name">Специальные клавиши</string>
+    <!-- Special key panel: selection mode & edit hint -->
+    <string name="special_key_selected_count">Выбрано: %1$d</string>
+    <string name="special_key_select_all">Выбрать все</string>
+    <string name="special_key_delete_success">Удалено клавиш: %1$d</string>
+    <string name="special_key_edit_hint">Комбинация клавиш сохраняется, если её не изменять</string>
+    <!-- Special key panel: edit mode -->
+    <string name="special_key_action_edit">Правка</string>
+    <string name="special_key_edit_mode_hint">Перетащите для сортировки · Коснитесь для правки · − удалить</string>
+    <string name="special_key_key_removed">Клавиша %1$s удалена</string>
+    <!-- Special key panel: remove badge a11y -->
+    <string name="special_key_remove_badge">Удалить</string>
+    <!-- Special key panel: import result stats -->
+    <string name="special_key_import_result">Добавлено: %1$d, обновлено: %2$d</string>
+    <!-- Special key panel: list edit hint -->
 </resources>
