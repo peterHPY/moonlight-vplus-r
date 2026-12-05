@@ -122,7 +122,7 @@
     <string name="quick_start_load_app_list_first">还没有应用缓存，正在打开应用列表先加载一次</string>
     <string name="error_desktop_special_app_unsupported">当前主机不支持桌面快速启动。请先打开应用列表加载一次，或升级 Foundation Sunshine。</string>
     <string name="error_vdd_unsupported">当前主机不支持虚拟显示器串流。</string>
-    <string name="error_vdd_unavailable">主机虚拟显示器驱动当前不可用。请安装或修复 ZakoVDD 后重试。</string>
+    <string name="error_vdd_unavailable">主机虚拟显示器驱动当前不可用。请在主机上安装或修复基地虚拟显示器后重试。</string>
     <string name="applist_quit_app"> 退出中 </string>
     <string name="applist_quit_success"> 成功退出串流 </string>
     <string name="applist_quit_fail"> 退出串流失败 </string>
@@ -236,6 +236,13 @@
     <string name="summary_fps_list">高帧数提升视频流流畅度，低帧数提升在低端设备中的串流体验。</string>
     <string name="title_seekbar_bitrate">串流码率</string>
     <string name="summary_seekbar_bitrate">高码率画质更清晰，但更占带宽；低码率适合较慢或不稳定的网络。画面卡顿时先降低码率，画质不够清晰且网络稳定时再提高；1080p60 可先从 10–20 Mbps 试起。</string>
+    <string name="title_dual_bitrate">双码率</string>
+    <string name="title_normal_bitrate">非流量网络码率</string>
+    <string name="title_metered_bitrate">流量网络码率</string>
+    <string name="summary_dual_bitrate_values">非流量 %1$s · 流量 %2$s</string>
+    <string name="bitrate_profile_normal">非流量网络</string>
+    <string name="bitrate_profile_metered">流量网络</string>
+    <string name="game_menu_bitrate_profile">当前档位：%1$s</string>
     <string name="title_adaptive_bitrate">智能码率</string>
     <string name="summary_adaptive_bitrate">根据丢包/延迟自动调节码率，优先由 Sunshine 服务端决策，不支持时回退到客户端本地控制器。</string>
     <string name="game_menu_adaptive_bitrate_tip">根据丢包/延迟自动调节码率，优先由 Sunshine 服务端决策。智能码率从基准码率开始，并围绕它动态调整；最低和最高范围由所选智能码率模式决定。</string>
@@ -310,7 +317,7 @@
     <string name="title_checkbox_usb_bind_all">覆盖 Android 原生手柄支持</string>
     <string name="summary_checkbox_usb_bind_all">强制 Moonlight 的 USB 驱动接管所有受支持的 Xbox 手柄。</string>
     <string name="title_checkbox_enable_start_key_menu">长按 Start 打开操作轮盘</string>
-    <string name="summary_checkbox_enable_start_key_menu">长按 Start 打开轮盘：朝八个入口之一推摇杆或十字键，松开即执行；也可以一直推着，松开 Start 执行。摇杆回到中间时松手不执行任何操作。关闭则停用这组快捷操作。</string>
+    <string name="summary_checkbox_enable_start_key_menu">长按 Start 打开轮盘：摇杆或十字键指向八个入口之一，松开 Start 即执行。要取消，先把摇杆或十字键从入口上移开，等高亮消失后再松开 Start。关闭则停用这组快捷操作。</string>
     <string name="title_controller_diagnostic">手柄快捷键测试</string>
     <string name="summary_controller_diagnostic">学习并测试客户端手柄快捷键</string>
     <string name="controller_diag_title">手柄快捷键测试</string>
@@ -330,7 +337,7 @@
     <string name="controller_diag_path_system">Android 系统输入</string>
     <string name="controller_diag_path_usb_takeover">V+ USB 接管</string>
     <string name="controller_diag_path_unavailable">当前不可用</string>
-    <string name="usb_shortcut_hold_hint">摇杆或十字键指向八个入口之一；松开摇杆或 Start 即执行</string>
+    <string name="usb_shortcut_hold_hint">摇杆或十字键指向八个入口之一，松开 Start 即执行；取消则先移开，等高亮消失后再松开 Start</string>
     <!-- Start hold wheel: only item names live on the wheel; the hint below it is its whole legend -->
     <string name="start_wheel_item_menu">串流菜单</string>
     <string name="start_wheel_item_mouse">鼠标模拟</string>
@@ -339,11 +346,12 @@
     <string name="start_wheel_item_perf_hide">隐藏图层</string>
     <string name="start_wheel_item_disconnect">断开串流</string>
     <string name="start_wheel_disconnecting">正在断开串流</string>
+    <string name="start_wheel_control_run">执行</string>
+    <string name="start_wheel_hint_cancel">高亮消失后再松开即取消</string>
     <string name="start_wheel_control_cancel">取消</string>
     <string name="start_wheel_item_gyro">体感助手</string>
     <string name="start_wheel_item_game_bar">游戏栏</string>
     <string name="start_wheel_item_win">Win 键</string>
-    <string name="start_wheel_hint_release_runs">松开即执行</string>
     <string name="start_wheel_toast_perf_floating">性能图层：悬浮</string>
     <string name="start_wheel_toast_perf_locked">性能图层：固定</string>
     <string name="start_wheel_toast_perf_hidden">性能图层：隐藏</string>
@@ -369,11 +377,11 @@
     <string name="controller_diag_no_buttons_pressed">未按下按键</string>
     <string name="controller_diag_available_shortcuts">可用快捷键</string>
     <string name="controller_diag_shortcut_menu_title">游戏菜单</string>
-    <string name="controller_diag_shortcut_menu_system">长按 Start，轮盘出现后点按十字键上，松开方向即打开菜单。</string>
-    <string name="controller_diag_shortcut_menu_usb">长按 Start，轮盘出现后点按十字键上，松开方向即打开菜单。</string>
+    <string name="controller_diag_shortcut_menu_system">长按 Start，轮盘出现后按住十字键上，再松开 Start 即打开菜单。</string>
+    <string name="controller_diag_shortcut_menu_usb">长按 Start，轮盘出现后按住十字键上，再松开 Start 即打开菜单。</string>
     <string name="controller_diag_shortcut_menu_pending">开始测试后会识别输入路径，并测试这个快捷键。</string>
     <string name="controller_diag_shortcut_mouse_title">鼠标模式</string>
-    <string name="controller_diag_shortcut_mouse_usb">长按 Start，轮盘出现后点按十字键右，松开方向即切换鼠标模拟。</string>
+    <string name="controller_diag_shortcut_mouse_usb">长按 Start，轮盘出现后按住十字键右，再松开 Start 即切换鼠标模拟。</string>
     <string name="controller_diag_shortcut_exit_title">退出串流</string>
     <string name="controller_diag_shortcut_exit_summary">同时按下 Start、Select、LB 和 RB。</string>
     <string name="controller_diag_shortcut_performance_title">切换性能显示/隐藏</string>
@@ -836,7 +844,8 @@
     <string name="summary_import_super_config">导入自定义按钮的和串流内设置的配置文件。</string>
     <string name="summary_merge_super_config">将新的配置的按键合并到现有配置中。</string>
     <string name="title_crown_config_management">管理 Crown 配置</string>
-    <string name="summary_crown_config_management">创建、选择、导入、导出或合并屏幕控制与触控配置。</string>
+    <string name="summary_crown_config_management">在这里选择、导入、导出或合并配置。新建请在串流中打开“王冠 → 切换配置 → 布局”。</string>
+    <string name="crown_profile_created">已创建“%1$s”，可在配置列表中切换。</string>
     <string name="summary_crown_config_management_with_count">%1$d 套配置可切换</string>
     <string name="summary_crown_enabled_state">%1$s · %2$d 个控件 · 已适配当前串流</string>
     <string name="summary_crown_current_profile">启用王冠输入时使用的配置。</string>
@@ -1400,8 +1409,6 @@
     <string name="layout_pc_view_cd_0a468">场景3</string>
     <string name="layout_pc_view_cd_94f3b">场景4</string>
     <string name="layout_pc_view_cd_4b18b">场景5</string>
-    <string name="layout_address_list_item_text_12b27">本地网络</string>
-    <string name="layout_address_list_item_cd_30f7d">连接</string>
     <string name="layout_config_item_text_c8ce4">重命名</string>
     <string name="layout_config_item_text_2f4aa">删除</string>
     <string name="layout_custom_dialog_text_c9831">启用王冠</string>
@@ -1908,7 +1915,7 @@
     <string name="crown_store_action_back">返回</string>
     <string name="crown_store_empty_state_title">这里还没有王冠</string>
     <string name="crown_store_empty_state_message">等配置被合并进 GitHub Store 后，就会乖乖出现在这里。</string>
-    <string name="crown_store_my_empty_message">还没有本地配置。导入或创建一套王冠配置后，它会显示在这里。</string>
+    <string name="crown_store_my_empty_message">可以在这里导入配置，也可以进入串流，在“王冠 → 切换配置 → 布局”中新建。</string>
     <string name="crown_store_local_tools">本地小工具</string>
     <string name="crown_store_action_use_profile">使用这套配置</string>
     <string name="crown_store_layout_basis">适配：%1$s</string>
@@ -2551,4 +2558,76 @@
     <string name="ds5_touchpad_map_clear">清除映射</string>
     <string name="ds5_touchpad_map_saved">已映射为 %1$s</string>
     <string name="ds5_touchpad_map_cleared">已清除映射</string>
+    <!-- Special key panel: matrix view, reorder, import/share -->
+    <string name="special_key_action_grid">矩阵视图</string>
+    <string name="special_key_action_list">列表视图</string>
+    <string name="special_key_action_add">添加</string>
+    <string name="special_key_action_delete">删除</string>
+    <string name="special_key_action_reorder">排序</string>
+    <string name="special_key_action_done">完成</string>
+    <string name="special_key_action_import">导入</string>
+    <string name="special_key_action_share">分享</string>
+    <string name="special_key_reorder_hint">长按拖动调整顺序；手柄：A 选中，方向键移动，A 放置，B 取消</string>
+    <string name="special_key_reorder_picked_hint">已选中：按 A 放置，B 取消</string>
+    <string name="special_key_empty_hint">暂无特殊按键，点击「添加」创建。</string>
+    <string name="dialog_title_edit_custom_key">编辑特殊按键</string>
+    <string name="dialog_hint_short_label">短标题（可选）</string>
+    <string name="special_key_import_title">导入特殊按键</string>
+    <string name="special_key_import_scan">扫描二维码</string>
+    <string name="special_key_import_gallery">选择二维码图片</string>
+    <string name="special_key_import_paste">粘贴导入文本</string>
+    <string name="special_key_import_paste_hint">在此粘贴导入文本</string>
+    <string name="special_key_import_preview_title">导入预览</string>
+    <string name="special_key_import_preview_count">%1$d 个按键</string>
+    <string name="special_key_import_choose_strategy">选择导入方式…</string>
+    <string name="special_key_import_strategy_title">导入方式</string>
+    <string name="special_key_import_merge">合并</string>
+    <string name="special_key_import_merge_description">保留现有按键，仅追加新按键</string>
+    <string name="special_key_import_update">更新同名项</string>
+    <string name="special_key_import_update_description">更新名称与键码相同的条目</string>
+    <string name="special_key_import_duplicate">新建副本</string>
+    <string name="special_key_import_duplicate_description">以副本导入，允许同名共存</string>
+    <string name="special_key_import_replace">替换全部</string>
+    <string name="special_key_import_replace_description">清空现有按键并导入该分享包，不可撤销</string>
+    <string name="special_key_import_replace_confirm_title">确定替换全部按键？</string>
+    <string name="special_key_import_replace_confirm">替换全部现有特殊按键</string>
+    <string name="special_key_import_success">已导入 %1$d 个按键</string>
+    <string name="special_key_import_invalid">导入内容无效</string>
+    <string name="special_key_import_invalid_empty">导入内容为空</string>
+    <string name="special_key_import_invalid_json">导入内容格式错误</string>
+    <string name="special_key_import_invalid_type">不支持的导入类型</string>
+    <string name="special_key_import_invalid_version">不支持的分享包版本</string>
+    <string name="special_key_import_invalid_count">分享包按键数量超出限制</string>
+    <string name="special_key_import_invalid_name">按键名称为空或过长</string>
+    <string name="special_key_import_invalid_short_label">短标题过长</string>
+    <string name="special_key_import_invalid_keys">每个按键需要 1-8 个键码</string>
+    <string name="special_key_import_invalid_keycode">键码无效</string>
+    <string name="special_key_import_invalid_qr">二维码无效或已损坏</string>
+    <string name="special_key_share_title">分享特殊按键</string>
+    <string name="special_key_share_all">分享全部</string>
+    <string name="special_key_share_selected">分享选中项</string>
+    <string name="special_key_share_qr_title">特殊按键二维码</string>
+    <string name="special_key_share_qr_too_large">内容过长，无法生成二维码，已复制导入文本</string>
+    <string name="special_key_share_image">分享图片</string>
+    <string name="special_key_save_image">保存到相册</string>
+    <string name="special_key_copy_text">复制导入文本</string>
+    <string name="special_key_text_copied">导入文本已复制</string>
+    <string name="special_key_qr_saved">二维码已保存到相册</string>
+    <string name="special_key_qr_save_failed">二维码保存失败</string>
+    <string name="special_key_qr_permission_retry">请授予存储权限后重试</string>
+    <string name="special_key_pack_default_name">特殊按键</string>
+    <!-- Special key panel: selection mode & edit hint -->
+    <string name="special_key_selected_count">已选 %1$d 项</string>
+    <string name="special_key_select_all">全选</string>
+    <string name="special_key_delete_success">已删除 %1$d 个按键</string>
+    <string name="special_key_edit_hint">不修改按键组合时，原有键码保持不变</string>
+    <!-- Special key panel: edit mode -->
+    <string name="special_key_action_edit">编辑</string>
+    <string name="special_key_edit_mode_hint">拖动调整顺序 · 点按编辑 · − 移除</string>
+    <string name="special_key_key_removed">已移除 %1$s</string>
+    <!-- Special key panel: remove badge a11y -->
+    <string name="special_key_remove_badge">移除</string>
+    <!-- Special key panel: import result stats -->
+    <string name="special_key_import_result">新增 %1$d 个，更新 %2$d 个</string>
+    <!-- Special key panel: list edit hint -->
 </resources>

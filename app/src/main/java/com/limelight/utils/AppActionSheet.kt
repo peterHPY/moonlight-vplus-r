@@ -649,19 +649,33 @@ object AppActionSheet {
         pressedScale: Float = ExpressiveMotion.PRESS_SCALE,
         focusedScale: Float = 1.02f
     ): Modifier {
-        var confirmPressed by remember(interactionSource, enabled) { mutableStateOf(false) }
+        var confirmPress by remember(interactionSource, enabled) {
+            mutableStateOf<Pair<Int, Long>?>(null)
+        }
         return expressivePressFeedback(
-            interactionSource, enabled, pressedScale, focusedScale, confirmPressed
+            interactionSource, enabled, pressedScale, focusedScale, confirmPress != null
         )
             .onFocusChanged {
                 onFocused(it.isFocused)
-                if (!it.isFocused) confirmPressed = false
+                if (!it.isFocused) confirmPress = null
             }
             .onPreviewKeyEvent { event ->
                 val nativeEvent = event.nativeKeyEvent
                 if (enabled && nativeEvent.keyCode == KeyEvent.KEYCODE_BUTTON_A) {
-                    confirmPressed = nativeEvent.action == KeyEvent.ACTION_DOWN && !nativeEvent.isCanceled
-                    if (nativeEvent.action == KeyEvent.ACTION_UP && !nativeEvent.isCanceled) onClick()
+                    when {
+                        nativeEvent.isCanceled -> confirmPress = null
+                        nativeEvent.action == KeyEvent.ACTION_DOWN -> {
+                            // Repeats can arrive from the press that opened this sheet.
+                            if (nativeEvent.repeatCount == 0) {
+                                confirmPress = nativeEvent.deviceId to nativeEvent.downTime
+                            }
+                        }
+                        nativeEvent.action == KeyEvent.ACTION_UP -> {
+                            val shouldClick = confirmPress == (nativeEvent.deviceId to nativeEvent.downTime)
+                            confirmPress = null
+                            if (shouldClick) onClick()
+                        }
+                    }
                     true
                 } else {
                     false
@@ -879,6 +893,7 @@ object AppActionSheet {
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = action.trailingText.toString(),
+                        modifier = Modifier.widthIn(max = 150.dp),
                         color = MaterialTheme.colorScheme.primary.copy(
                             alpha = if (action.enabled) 1f else 0.38f
                         ),
@@ -886,20 +901,23 @@ object AppActionSheet {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                } else if (action.checked == true) {
+                }
+                if (!action.toggle && action.checked == true) {
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = "✓",
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = if (action.enabled) 1f else 0.38f),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium
                     )
-                } else if (action.opensSubmenu) {
+                } else if (!action.toggle && action.opensSubmenu) {
                     Spacer(Modifier.width(10.dp))
-                    Text(
-                        text = "›",
-                        color = emphasizedColor ?: MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 20.sp
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_right),
+                        contentDescription = null,
+                        tint = (emphasizedColor ?: MaterialTheme.colorScheme.onSurfaceVariant)
+                            .copy(alpha = if (action.enabled) 1f else 0.38f),
+                        modifier = Modifier.size(16.dp)
                     )
                 }
             }

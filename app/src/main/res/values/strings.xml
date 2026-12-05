@@ -171,7 +171,7 @@
     <string name="quick_start_load_app_list_first">No cached apps yet. Opening the app list to load them first.</string>
     <string name="error_desktop_special_app_unsupported">This host does not support Desktop quick start. Open the app list once to load cached apps, or update Foundation Sunshine.</string>
     <string name="error_vdd_unsupported">This host does not support virtual display streaming.</string>
-    <string name="error_vdd_unavailable">The host virtual display driver is unavailable. Install or repair ZakoVDD, then try again.</string>
+    <string name="error_vdd_unavailable">The host virtual display driver is unavailable. Install or repair Foundation Sunshine\'s ZakoVDD on the host, then try again.</string>
     <string name="applist_quit_app">Quitting</string>
     <string name="applist_quit_success">Successfully quit</string>
     <string name="applist_quit_fail">Failed to quit</string>
@@ -267,6 +267,13 @@
     <string name="summary_fps_list">Increase for a smoother video stream. Decrease for better performance on lower end devices.</string>
     <string name="title_seekbar_bitrate">Stream bitrate</string>
     <string name="summary_seekbar_bitrate">Higher bitrate improves image quality but uses more bandwidth; lower bitrate is better for slower or unstable networks. Lower it first if streaming stutters, and raise it when the image is too soft and the network is stable; for 1080p60, start around 10–20 Mbps.</string>
+    <string name="title_dual_bitrate">Dual bitrate</string>
+    <string name="title_normal_bitrate">Unmetered network bitrate</string>
+    <string name="title_metered_bitrate">Metered network bitrate</string>
+    <string name="summary_dual_bitrate_values">Unmetered %1$s · Metered %2$s</string>
+    <string name="bitrate_profile_normal">Unmetered network</string>
+    <string name="bitrate_profile_metered">Metered network</string>
+    <string name="game_menu_bitrate_profile">Profile: %1$s</string>
     <string name="suffix_seekbar_bitrate_mbps">Mbps</string>
     <string name="title_adaptive_bitrate">Adaptive bitrate</string>
     <string name="summary_adaptive_bitrate">Auto-adjust bitrate based on packet loss and latency. Falls back to a local controller when the host doesn\'t support server-side ABR.</string>
@@ -402,7 +409,7 @@
     <string name="title_checkbox_mouse_emulation">Gamepad mouse mode (legacy)</string>
     <string name="summary_checkbox_mouse_emulation">This retired setting is preserved only for older translations and backups.</string>
     <string name="title_checkbox_enable_start_key_menu">Hold Start for the action wheel</string>
-    <string name="summary_checkbox_enable_start_key_menu">Hold Start to open the wheel: push the stick or the D-pad towards one of eight items and let go to run it, or keep pointing and release Start. Released in the middle, nothing runs. Turn off to disable this shortcut.</string>
+    <string name="summary_checkbox_enable_start_key_menu">Hold Start to open the wheel: point the stick or the D-pad at one of eight items and release Start to run it. To call a choice off, point away from the item and keep Start held until its highlight has faded. Turn off to disable this shortcut.</string>
     <string name="title_controller_diagnostic">Controller shortcut test</string>
     <string name="summary_controller_diagnostic">Learn and test controller shortcuts</string>
     <string name="controller_diag_title">Controller shortcut test</string>
@@ -422,7 +429,7 @@
     <string name="controller_diag_path_system">Android system input</string>
     <string name="controller_diag_path_usb_takeover">V+ USB takeover</string>
     <string name="controller_diag_path_unavailable">Unavailable</string>
-    <string name="usb_shortcut_hold_hint">Point the stick or D-pad at one of eight items; letting go of it, or of Start, runs that item</string>
+    <string name="usb_shortcut_hold_hint">Point the stick or D-pad at one of eight items, then release Start to run it. To cancel, let go and release Start once it has faded</string>
     <!-- Start hold wheel: only item names live on the wheel; the hint below it is its whole legend -->
     <string name="start_wheel_item_menu">Stream menu</string>
     <string name="start_wheel_item_mouse">Mouse</string>
@@ -431,11 +438,12 @@
     <string name="start_wheel_item_perf_hide">Hide stats</string>
     <string name="start_wheel_item_disconnect">Disconnect</string>
     <string name="start_wheel_disconnecting">Disconnecting from the stream</string>
+    <string name="start_wheel_control_run">Run</string>
+    <string name="start_wheel_hint_cancel">To cancel, release Start once the highlight has faded</string>
     <string name="start_wheel_control_cancel">Cancel</string>
     <string name="start_wheel_item_gyro">Gyro</string>
     <string name="start_wheel_item_game_bar">Game Bar</string>
     <string name="start_wheel_item_win">Win</string>
-    <string name="start_wheel_hint_release_runs">Release to run</string>
     <string name="start_wheel_toast_perf_floating">Stats overlay: floating</string>
     <string name="start_wheel_toast_perf_locked">Stats overlay: pinned</string>
     <string name="start_wheel_toast_perf_hidden">Stats overlay: hidden</string>
@@ -461,11 +469,11 @@
     <string name="controller_diag_no_buttons_pressed">No buttons pressed</string>
     <string name="controller_diag_available_shortcuts">Available shortcuts</string>
     <string name="controller_diag_shortcut_menu_title">Game menu</string>
-    <string name="controller_diag_shortcut_menu_system">Hold Start. When the wheel appears, tap D-pad Up. Releasing the direction opens the menu.</string>
-    <string name="controller_diag_shortcut_menu_usb">Hold Start. When the wheel appears, tap D-pad Up. Releasing the direction opens the menu.</string>
+    <string name="controller_diag_shortcut_menu_system">Hold Start. When the wheel appears, hold D-pad Up, then release Start to open the menu.</string>
+    <string name="controller_diag_shortcut_menu_usb">Hold Start. When the wheel appears, hold D-pad Up, then release Start to open the menu.</string>
     <string name="controller_diag_shortcut_menu_pending">Start the test to identify the input path and test this shortcut.</string>
     <string name="controller_diag_shortcut_mouse_title">Mouse mode</string>
-    <string name="controller_diag_shortcut_mouse_usb">Hold Start. When the wheel appears, tap D-pad Right. Releasing the direction switches mouse emulation.</string>
+    <string name="controller_diag_shortcut_mouse_usb">Hold Start. When the wheel appears, hold D-pad Right, then release Start to switch mouse emulation.</string>
     <string name="controller_diag_shortcut_exit_title">Exit stream</string>
     <string name="controller_diag_shortcut_exit_summary">Press Start, Select, LB, and RB together.</string>
     <string name="controller_diag_shortcut_performance_title">Toggle performance display</string>
@@ -926,7 +934,8 @@
     <string name="summary_import_super_config">Import custom button and streaming settings configuration file</string>
     <string name="summary_merge_super_config">Merge new configuration buttons into existing configuration</string>
     <string name="title_crown_config_management">Manage Crown profiles</string>
-    <string name="summary_crown_config_management">Create, select, import, export, or merge on-screen control and touch profiles.</string>
+    <string name="summary_crown_config_management">Select, import, export, or merge profiles here. Create a profile during a stream under Crown → Switch Config → Layout.</string>
+    <string name="crown_profile_created">Created %1$s. Select it to switch profiles.</string>
     <string name="summary_crown_config_management_with_count">%1$d profiles ready to switch</string>
     <string name="summary_crown_enabled_state">%1$s · %2$d controls · ready for the current stream</string>
     <string name="summary_crown_current_profile">The profile used when Crown input is enabled.</string>
@@ -976,7 +985,7 @@
     <string name="crown_store_action_back">Back</string>
     <string name="crown_store_empty_state_title">No crowns here yet</string>
     <string name="crown_store_empty_state_message">Once a profile is merged into the GitHub Store repo, it will pop up here.</string>
-    <string name="crown_store_my_empty_message">No local profiles yet. Import or create a Crown profile and it will appear here.</string>
+    <string name="crown_store_my_empty_message">Import a profile here, or start a stream and open Crown → Switch Config → Layout to create one.</string>
     <string name="crown_store_local_tools">Local toolkit</string>
     <string name="crown_store_action_use_profile">Use this profile</string>
     <string name="crown_store_layout_basis">Fit: %1$s</string>
@@ -1748,8 +1757,6 @@ Tap again to replace it.</string>
     <string name="layout_pc_view_cd_0a468">Scene 3</string>
     <string name="layout_pc_view_cd_94f3b">Scene 4</string>
     <string name="layout_pc_view_cd_4b18b">Scene 5</string>
-    <string name="layout_address_list_item_text_12b27">Local Network</string>
-    <string name="layout_address_list_item_cd_30f7d">Connect</string>
     <string name="layout_config_item_text_c8ce4">Rename</string>
     <string name="layout_config_item_text_2f4aa">Delete</string>
     <string name="layout_custom_dialog_text_c9831">Enable Crown</string>
@@ -2631,4 +2638,76 @@ Tap again to replace it.</string>
     <string name="ds5_touchpad_map_clear">Clear mapping</string>
     <string name="ds5_touchpad_map_saved">Mapped to %1$s</string>
     <string name="ds5_touchpad_map_cleared">Mapping cleared</string>
+    <!-- Special key panel: matrix view, reorder, import/share -->
+    <string name="special_key_action_grid">Matrix View</string>
+    <string name="special_key_action_list">List View</string>
+    <string name="special_key_action_add">Add</string>
+    <string name="special_key_action_delete">Delete</string>
+    <string name="special_key_action_reorder">Reorder</string>
+    <string name="special_key_action_done">Done</string>
+    <string name="special_key_action_import">Import</string>
+    <string name="special_key_action_share">Share</string>
+    <string name="special_key_reorder_hint">Long-press and drag to reorder. Gamepad: A to pick, D-pad to move, A to place, B to cancel</string>
+    <string name="special_key_reorder_picked_hint">Picked: press A to place, B to cancel</string>
+    <string name="special_key_empty_hint">No special keys yet. Tap Add to create one.</string>
+    <string name="dialog_title_edit_custom_key">Edit Special Key</string>
+    <string name="dialog_hint_short_label">Short label (optional)</string>
+    <string name="special_key_import_title">Import Special Keys</string>
+    <string name="special_key_import_scan">Scan QR Code</string>
+    <string name="special_key_import_gallery">Pick QR Image</string>
+    <string name="special_key_import_paste">Paste Import Text</string>
+    <string name="special_key_import_paste_hint">Paste the import text here</string>
+    <string name="special_key_import_preview_title">Import Preview</string>
+    <string name="special_key_import_preview_count">%1$d keys</string>
+    <string name="special_key_import_choose_strategy">Choose Import Mode…</string>
+    <string name="special_key_import_strategy_title">Import Mode</string>
+    <string name="special_key_import_merge">Merge</string>
+    <string name="special_key_import_merge_description">Keep existing keys and only append new ones</string>
+    <string name="special_key_import_update">Update Matching</string>
+    <string name="special_key_import_update_description">Update entries with the same name and key codes</string>
+    <string name="special_key_import_duplicate">Duplicate</string>
+    <string name="special_key_import_duplicate_description">Import as new copies; same names allowed</string>
+    <string name="special_key_import_replace">Replace All</string>
+    <string name="special_key_import_replace_description">Clear existing keys and import this pack (irreversible)</string>
+    <string name="special_key_import_replace_confirm_title">Replace All Keys?</string>
+    <string name="special_key_import_replace_confirm">Replace all existing special keys</string>
+    <string name="special_key_import_success">Imported %1$d keys</string>
+    <string name="special_key_import_invalid">Invalid import content</string>
+    <string name="special_key_import_invalid_empty">Import content is empty</string>
+    <string name="special_key_import_invalid_json">Malformed import content</string>
+    <string name="special_key_import_invalid_type">Unsupported import type</string>
+    <string name="special_key_import_invalid_version">Unsupported share pack version</string>
+    <string name="special_key_import_invalid_count">Key count in the pack is out of range</string>
+    <string name="special_key_import_invalid_name">Key name is empty or too long</string>
+    <string name="special_key_import_invalid_short_label">Short label is too long</string>
+    <string name="special_key_import_invalid_keys">Each key needs 1-8 key codes</string>
+    <string name="special_key_import_invalid_keycode">Invalid key code</string>
+    <string name="special_key_import_invalid_qr">Invalid or corrupted QR code</string>
+    <string name="special_key_share_title">Share Special Keys</string>
+    <string name="special_key_share_all">Share All</string>
+    <string name="special_key_share_selected">Share Selected</string>
+    <string name="special_key_share_qr_title">Special Keys QR Code</string>
+    <string name="special_key_share_qr_too_large">Content too large for a QR code; import text copied instead</string>
+    <string name="special_key_share_image">Share Image</string>
+    <string name="special_key_save_image">Save to Gallery</string>
+    <string name="special_key_copy_text">Copy Import Text</string>
+    <string name="special_key_text_copied">Import text copied</string>
+    <string name="special_key_qr_saved">QR code saved to gallery</string>
+    <string name="special_key_qr_save_failed">Failed to save QR code</string>
+    <string name="special_key_qr_permission_retry">Grant storage permission and try again</string>
+    <string name="special_key_pack_default_name">Special Keys</string>
+    <!-- Special key panel: selection mode & edit hint -->
+    <string name="special_key_selected_count">%1$d selected</string>
+    <string name="special_key_select_all">Select All</string>
+    <string name="special_key_delete_success">Deleted %1$d keys</string>
+    <string name="special_key_edit_hint">Key combo stays unchanged unless you edit it</string>
+    <!-- Special key panel: edit mode -->
+    <string name="special_key_action_edit">Edit</string>
+    <string name="special_key_edit_mode_hint">Drag to reorder · Tap to edit · − to remove</string>
+    <string name="special_key_key_removed">Removed %1$s</string>
+    <!-- Special key panel: remove badge a11y -->
+    <string name="special_key_remove_badge">Remove</string>
+    <!-- Special key panel: import result stats -->
+    <string name="special_key_import_result">Added %1$d, updated %2$d</string>
+    <!-- Special key panel: list edit hint -->
 </resources>
