@@ -77,16 +77,29 @@ jobs:
           # 历史被重写后，上游 commit 不再是本仓库的祖先，无法再用 merge-base 判定基线；
           # 改为按版本号匹配：取 versionName 与本次构建源码相同的、版本号最高的上游 tag。
           base_version=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' app/build.gradle | head -1)
-          upstream=""
-          while IFS= read -r t; do
-            tag_version=$(git show "refs/remotes/upstream-tags/${t}:app/build.gradle" 2>/dev/null \
-              | sed -n 's/.*versionName "\([^"]*\)".*/\1/p' | head -1)
-            if [ -n "$tag_version" ] && [ "$tag_version" = "$base_version" ]; then
-              upstream="$t"
-              break
-            fi
-          done < <(git for-each-ref --format='%(refname:short)' --sort=-v:refname refs/remotes/upstream-tags \
-                     | sed 's#^upstream-tags/##')
+          # 稳定版优先：vX.Y / vX.Y.Z。同一版本号可能同时存在 v12.18 与 v12.18-rc1（指向同一提交），
+          # 而 `-v:refname` 会把预发布排在前面，必须显式先筛稳定版，否则发布说明会被标成 rc。
+          # 只有完全没有稳定版匹配时，才退回预发布 tag。
+          resolve_upstream() {
+            local stable_only="$1" t tag_version
+            while IFS= read -r t; do
+              if [ "$stable_only" = "1" ] && ! [[ "$t" =~ ^v[0-9]+(\.[0-9]+)*$ ]]; then
+                continue
+              fi
+              tag_version=$(git show "refs/remotes/upstream-tags/${t}:app/build.gradle" 2>/dev/null \
+                | sed -n 's/.*versionName "\([^"]*\)".*/\1/p' | head -1)
+              if [ -n "$tag_version" ] && [ "$tag_version" = "$base_version" ]; then
+                printf '%s' "$t"
+                return 0
+              fi
+            done < <(git for-each-ref --format='%(refname:short)' --sort=-v:refname refs/remotes/upstream-tags \
+                       | sed 's#^upstream-tags/##')
+            return 0
+          }
+          upstream=$(resolve_upstream 1)
+          if [ -z "$upstream" ]; then
+            upstream=$(resolve_upstream 0)
+          fi
           upstream=${upstream:-"(unknown)"}
           apk=$(find apk -maxdepth 2 -type f -name '*.apk' -print -quit)
           test -n "$apk"
@@ -96,16 +109,44 @@ jobs:
           run_id="${{ github.event.workflow_run.id }}"
 
           # 更新日志：上游部分原样复制上游 release notes，本分支改动用中文列出。
-          upstream_notes=""
-          if [ "$upstream" != "(unknown)" ]; then
-            upstream_notes=$(curl -fsSL --retry 3 --max-time 30 \
+          fetch_upstream_notes() {
+            local tag="$1"
+            curl -fsSL --retry 3 --max-time 30 \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/qiin2333/moonlight-vplus/releases/tags/${upstream}" \
-              | python3 -c 'import json,sys; print((json.load(sys.stdin).get("body") or "").strip())' || true)
+              "https://api.github.com/repos/qiin2333/moonlight-vplus/releases/tags/${tag}" \
+              | python3 -c 'import json,sys; print((json.load(sys.stdin).get("body") or "").strip())' 2>/dev/null || true
+          }
+
+          upstream_notes=""
+          notes_source="$upstream"
+          if [ "$upstream" != "(unknown)" ]; then
+            upstream_notes=$(fetch_upstream_notes "$upstream")
+          fi
+          # 新 tag 的 GitHub release 可能还没建（如 v12.18 先只发了 v12.18-rc1 的说明），
+          # 此时复用同一提交上其它上游 tag 的说明，避免出现「暂未提供发布说明」。
+          if [ -z "$upstream_notes" ] && [ "$upstream" != "(unknown)" ]; then
+            target_commit=$(git rev-parse --verify --quiet "refs/remotes/upstream-tags/${upstream}^{commit}" || true)
+            while IFS= read -r alt; do
+              [ "$alt" = "$upstream" ] && continue
+              [ -n "$target_commit" ] || continue
+              alt_commit=$(git rev-parse --verify --quiet "refs/remotes/upstream-tags/${alt}^{commit}" || true)
+              [ "$alt_commit" = "$target_commit" ] || continue
+              upstream_notes=$(fetch_upstream_notes "$alt")
+              if [ -n "$upstream_notes" ]; then
+                notes_source="$alt"
+                break
+              fi
+            done < <(git for-each-ref --format='%(refname:short)' refs/remotes/upstream-tags \
+                       | sed 's#^upstream-tags/##')
           fi
           if [ -z "$upstream_notes" ]; then
             upstream_notes="（上游 ${upstream} 暂未提供发布说明，详见上游仓库。）"
+          fi
+
+          notes_prefix=""
+          if [ "$notes_source" != "$upstream" ] && [ "$upstream" != "(unknown)" ]; then
+            notes_prefix="> 上游 \`${upstream}\` 与 \`${notes_source}\` 指向同一提交；以下上游说明取自其 \`${notes_source}\` 发布。"
           fi
 
           cat > /tmp/notes.md <<EOF
@@ -132,6 +173,11 @@ jobs:
 
           自动构建 APK，用本分支自己的签名密钥（与本地构建相同），可直接覆盖安装旧版本。
           EOF
+
+          if [ -n "$notes_prefix" ]; then
+            { printf '%s\n\n' "$notes_prefix"; cat /tmp/notes.md; } > /tmp/notes.tmp
+            mv /tmp/notes.tmp /tmp/notes.md
+          fi
 
           base=$(python3 - <<'PY'
           import pathlib, re
