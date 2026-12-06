@@ -78,7 +78,12 @@ LOCAL_CFLAGS := -DHAS_SOCKLEN_T=1 -DLC_ANDROID -DHAVE_CLOCK_GETTIME=1
 # they reach JNI. Keep this enabled for the C++ sources in this module.
 LOCAL_CPPFLAGS += -fexceptions
 
-ifeq ($(NDK_DEBUG),1)
+# The upstream debug build enables LC_DEBUG assertions. One of them treats a
+# first decrypted Opus byte of 0x00 as "header never received" and aborts the
+# process (AudioStream.c: opusHeaderByte != 0x00), which also kills valid
+# streams. Keep the assertions off for shipped builds just like a release
+# build; pass FORCE_LC_DEBUG=1 to ndk-build when debugging the native layer.
+ifeq ($(FORCE_LC_DEBUG),1)
 LOCAL_CFLAGS += -DLC_DEBUG
 endif
 
