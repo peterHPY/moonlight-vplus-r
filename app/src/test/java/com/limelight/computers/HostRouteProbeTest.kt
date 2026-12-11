@@ -5,6 +5,7 @@ import com.limelight.nvstream.http.HostRoute
 import com.limelight.nvstream.http.PairingManager.PairState
 import com.limelight.nvstream.http.RouteEndpoint
 import com.limelight.nvstream.http.RouteSource
+import com.limelight.utils.easytier.LanDirectConfig
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -19,8 +20,30 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.EOFException
+import java.io.IOException
+import java.net.ConnectException
+import java.net.ProtocolException
+import java.net.SocketTimeoutException
+import javax.net.ssl.SSLHandshakeException
 
 class HostRouteProbeTest {
+    @Test fun onlyTransportErrorsQualifyForAppListRecovery() {
+        assertTrue(ConnectException().isAppListTransportFailure())
+        assertTrue(IOException(SocketTimeoutException()).isAppListTransportFailure())
+        assertFalse(IOException("Invalid app list").isAppListTransportFailure())
+        val tlsError = SSLHandshakeException("Untrusted host").apply { initCause(EOFException()) }
+        assertFalse(tlsError.isAppListTransportFailure())
+        assertFalse(IOException(tlsError).isAppListTransportFailure())
+        assertFalse(ProtocolException("invalid HTTP status line").isAppListTransportFailure())
+        assertFalse(EOFException().isAppListTransportFailure())
+    }
+
+    @Test fun incompleteHttpResponsesQualifyForAppListRecovery() {
+        assertTrue(IOException(EOFException()).isAppListTransportFailure())
+        assertTrue(ProtocolException("unexpected end of stream").isAppListTransportFailure())
+    }
+
     private val primary = RouteEndpoint("desk.example", 4800)
     private val secondary = RouteEndpoint("vpn.example", 4900)
     private val certificate by lazy { HeldCertificate.Builder().build().certificate }
@@ -42,6 +65,29 @@ class HostRouteProbeTest {
     private fun PollingTuple.publishActivePort(port: Int) {
         computer.httpsPort = port
         refreshRoutePortVersions()
+    }
+
+    @Test fun publishingRouteEditsKeepsOnlyTheLiveDirectAddress() {
+        val direct = RouteEndpoint(LanDirectConfig.LOOPBACK, 4800)
+        val saved = hostAt(primary, 4810)
+        val savedRoutes = saved.knownRoutes().associateBy(HostRoute::endpoint)
+        val live = trustedReply(direct, 4795).apply {
+            availableAddresses = arrayListOf(direct.asTuple(), primary.asTuple(), secondary.asTuple())
+        }
+
+        live.reconcileSavedRouteAddresses(saved, savedRoutes, direct.asTuple())
+        assertEquals(direct.asTuple(), live.activeAddress)
+        assertEquals(4795, live.httpsPort)
+        assertEquals(listOf(direct.asTuple(), primary.asTuple()), live.availableAddresses)
+        assertEquals(ComputerDetails.State.ONLINE, live.state)
+        assertTrue(live.pairStateTrusted)
+
+        live.reconcileSavedRouteAddresses(saved, savedRoutes, null)
+        assertEquals(primary.asTuple(), live.activeAddress)
+        assertEquals(4810, live.httpsPort)
+        assertEquals(listOf(primary.asTuple()), live.availableAddresses)
+        assertEquals(ComputerDetails.State.UNKNOWN, live.state)
+        assertFalse(live.pairStateTrusted)
     }
 
     @Test fun delayedPollAndReplayPreserveTheLatestPortForEachEndpoint() {
@@ -176,6 +222,22 @@ class HostRouteProbeTest {
 
         reply.serverInfoTrustedByCert = false
         assertFalse(verifiedRouteResult(host, route, reply).reachable)
+    }
+
+    @Test fun routeSelectionIgnoresAReachableResultAfterItsRouteIsRemoved() {
+        val primaryRoute = HostRoute(primary, httpsPort = 4810)
+        val backupRoute = HostRoute(secondary, httpsPort = 4910)
+        val host = hostAt(primary, 4810).apply {
+            serverCert = certificate
+            recordRoute(backupRoute)
+        }
+        val backup = verifiedRouteResult(host, backupRoute, trustedReply(secondary, 4910))
+        val active = verifiedRouteResult(host, primaryRoute, trustedReply(primary, 4810))
+
+        assertEquals(listOf(active, backup), listOf(backup, active).currentReachableRoutes(host))
+        host.savedRoutes = emptyList()
+        assertEquals(listOf(active), listOf(backup, active).currentReachableRoutes(host))
+        assertTrue(listOf(backup).currentReachableRoutes(host).isEmpty())
     }
 
     @Test fun rePairingAcceptsOnlyTheSameHostAndAnAuthenticatedPairState() {

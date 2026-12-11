@@ -6,6 +6,8 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import androidx.annotation.RequiresApi
 import androidx.core.util.AtomicFile
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -36,7 +38,7 @@ internal data class LanEnrollmentRecord internal constructor(
     val discoveryBackupPeers: List<String> = emptyList()
 )
 
-/** A key which has been wrapped and durably recorded before any request is made. */
+/** A key wrapped and durably recorded before it is submitted for approval. */
 internal data class LanEnrollmentIdentity internal constructor(
     val hostUuid: String,
     val hostCertificateSha256: String,
@@ -58,6 +60,8 @@ internal data class ExistingLanEnrollment internal constructor(
  */
 internal object LanEnrollmentStore {
     private val lock = Any()
+    private val _activeRevisions = MutableStateFlow<Map<String, Long>>(emptyMap())
+    val activeRevisions = _activeRevisions.asStateFlow()
     private const val DIRECTORY = "lan-enrollment-v1"
     private const val ALIAS_PREFIX = "vplus-lan-enrollment-"
     private const val DISCOVERY_PEERS = "discovery_peers"
@@ -72,7 +76,7 @@ internal object LanEnrollmentStore {
         record(stored)
     }
 
-    /** A pending record proves this device started enrollment after a local pairing. */
+    /** A pending record holds the local identity for an incomplete enrollment. */
     internal fun pending(context: Context, hostUuid: String, trustedServerCert: X509Certificate, clientCert: X509Certificate): LanEnrollmentIdentity? = synchronized(lock) {
         requireSupported()
         val stored = readStored(context, binding(hostUuid, trustedServerCert, clientCert)) ?: return@synchronized null
@@ -90,7 +94,7 @@ internal object LanEnrollmentStore {
         ExistingLanEnrollment(identity(stored), record(stored))
     }
 
-    /** Called only after the selected GameStream host has genuinely paired on the LAN. */
+    /** Called after the pinned GameStream host accepts the LAN enrollment challenge. */
     fun prepare(context: Context, hostUuid: String, trustedServerCert: X509Certificate, clientCert: X509Certificate): LanEnrollmentIdentity = synchronized(lock) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
             throw IllegalStateException("Secure enrollment requires Android 6 or later")
@@ -124,8 +128,9 @@ internal object LanEnrollmentStore {
         val binding = binding(identity)
         requireNotNull(withStored(context, binding) { stored, privateKey ->
             require(identity(stored) == identity) { "Enrollment identity changed" }
+            val previous = record(stored)
             if (expected != null) {
-                require(expected.identity == identity && record(stored) == expected.activeRecord) { "Enrollment changed during refresh" }
+                require(expected.identity == identity && previous == expected.activeRecord) { "Enrollment changed during refresh" }
             }
             // Reparse the exact public configuration before it becomes trusted state.
             val config = LanEnrollmentProtocol.configuration(configurationJson(configuration).toString(),
@@ -136,10 +141,16 @@ internal object LanEnrollmentStore {
             } else {
                 stored.put(DISCOVERY_PEERS, JSONArray(listOf(config.discoveryPeer) + config.discoveryBackupPeers))
             }
+            val expectedRecord = requireNotNull(record(stored))
+            if (previous == expectedRecord) return@withStored previous
             writeStored(context, binding, stored, privateKey)
             val result = requireNotNull(record(requireNotNull(readStored(context, binding))))
             require(result.clientPublicKeyHex == identity.clientPublicKeyHex) { "Enrollment identity changed" }
-            require(result == record(stored)) { "Enrollment configuration was not committed" }
+            require(result == expectedRecord) { "Enrollment configuration was not committed" }
+            if (result != previous) {
+                val revisions = _activeRevisions.value
+                _activeRevisions.value = revisions + (identity.hostUuid to ((revisions[identity.hostUuid] ?: 0L) + 1))
+            }
             result
         }) { "Enrollment identity unavailable" }
     }
