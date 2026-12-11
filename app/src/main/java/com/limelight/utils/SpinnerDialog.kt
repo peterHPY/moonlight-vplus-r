@@ -4,6 +4,9 @@ package com.limelight.utils
 import android.app.Activity
 import android.app.ProgressDialog
 import android.content.DialogInterface
+import android.view.View
+import android.widget.TextView
+import androidx.core.content.ContextCompat
 
 import com.limelight.R
 
@@ -12,7 +15,8 @@ class SpinnerDialog private constructor(
     private val title: String,
     private val message: String,
     private val finish: Boolean,
-    private val cancelled: (() -> Unit)? = null
+    private val cancelled: (() -> Unit)? = null,
+    private val showCancelButton: Boolean = false
 ) : Runnable, DialogInterface.OnCancelListener {
 
     private var progress: ProgressDialog? = null
@@ -30,6 +34,11 @@ class SpinnerDialog private constructor(
                 setMessage(this@SpinnerDialog.message)
                 setProgressStyle(ProgressDialog.STYLE_SPINNER)
                 setOnCancelListener(this@SpinnerDialog)
+                if (showCancelButton) {
+                    setButton(DialogInterface.BUTTON_NEGATIVE, activity.getText(android.R.string.cancel)) { dialog, _ ->
+                        dialog.cancel()
+                    }
+                }
 
                 if (this@SpinnerDialog.finish || cancelled != null) {
                     setCancelable(true)
@@ -45,6 +54,11 @@ class SpinnerDialog private constructor(
                 rundownDialogs.add(this)
                 newProgress.show()
             }
+            // AlertDialog also inflates a hidden message outside the spinner's custom panel.
+            val content = newProgress.findViewById<View>(android.R.id.custom)
+            val messageView = content?.findViewById<TextView>(android.R.id.message)
+                ?: newProgress.findViewById<TextView>(android.R.id.message)
+            messageView?.setTextColor(ContextCompat.getColor(activity, R.color.app_dialog_text_secondary))
 
             // 设置对话框透明度
             newProgress.window?.let { window ->
@@ -61,6 +75,10 @@ class SpinnerDialog private constructor(
         activity.runOnUiThread {
             dismissFromRundown()
         }
+    }
+
+    fun updateMessage(message: String) {
+        activity.runOnUiThread { progress?.setMessage(message) }
     }
 
     override fun onCancel(dialog: DialogInterface) {
@@ -112,8 +130,12 @@ class SpinnerDialog private constructor(
             return spinner
         }
 
-        fun displayDialog(activity: Activity, title: String, message: String, onCancel: () -> Unit): SpinnerDialog {
-            return SpinnerDialog(activity, title, message, false, onCancel).also { activity.runOnUiThread(it) }
+        fun displayDialog(activity: Activity, title: String, message: String, onCancel: () -> Unit): SpinnerDialog =
+            displayDialog(activity, title, message, showCancelButton = false, onCancel = onCancel)
+
+        fun displayDialog(activity: Activity, title: String, message: String, showCancelButton: Boolean,
+                          onCancel: () -> Unit): SpinnerDialog {
+            return SpinnerDialog(activity, title, message, false, onCancel, showCancelButton).also { activity.runOnUiThread(it) }
         }
 
         fun closeDialogs(activity: Activity) {

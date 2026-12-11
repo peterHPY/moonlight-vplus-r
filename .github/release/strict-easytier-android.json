@@ -1,6 +1,6 @@
 {
-  "url": "https://github.com/AlkaidLab/foundation-build-deps/releases/download/easytier-strict-v1-r1/libeasytier_strict_android_jni.so",
-  "sha256": "6ecf64591b56ad22927f8ad2dc1629d10d60a263747f904224faca97bbbc2917",
-  "source_url": "https://github.com/AlkaidLab/foundation-build-deps/releases/download/easytier-strict-v1-r1/strict-easytier-android-source.zip",
-  "source_sha256": "d5cc2f126b5dd9b57f3808e338009c5fd0a7a1af143cd6c73c4a77cc32c4b32a"
+  "url": "https://github.com/AlkaidLab/EasyTier/releases/download/easytier-strict-v1-r5/libeasytier_ffi.so",
+  "sha256": "eba56c942765120c7ab4b83643860ba9b7695645b0c5e0aa9d41381f49c7563c",
+  "source_url": "https://github.com/AlkaidLab/EasyTier/releases/download/easytier-strict-v1-r5/strict-easytier-android-source.zip",
+  "source_sha256": "1a5c88eaf262301a321df864add9c7d445ca84d26904bb02c8ac7bfa45ae5620"
 }

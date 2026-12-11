@@ -46,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
@@ -54,6 +55,7 @@ import org.xmlpull.v1.XmlPullParserException
 import com.limelight.ui.ThemedComponentActivity
 import com.limelight.binding.PlatformBinding
 import com.limelight.computers.ComputerManagerService
+import com.limelight.computers.InitialAppListRead
 import com.limelight.computers.hasTrustedRouteState
 import com.limelight.nvstream.http.HostRoute
 import com.limelight.nvstream.http.RouteEndpoint
@@ -94,8 +96,13 @@ import com.limelight.utils.Dialog
 import com.limelight.utils.FrameMetricsLogger
 import com.limelight.utils.ServerHelper
 import com.limelight.utils.easytier.LanDirectConfig
+import com.limelight.utils.easytier.LanDirectActivityRoute
 import com.limelight.utils.easytier.LanDirectRuntime
+import com.limelight.utils.easytier.LanEnrollmentClient
+import com.limelight.utils.easytier.LanEnrollmentFlow
 import com.limelight.utils.easytier.LanEnrollmentNetwork
+import com.limelight.utils.easytier.LanEnrollmentStore
+import com.limelight.utils.easytier.LanEnrolledHostRoute
 import com.limelight.utils.ShortcutHelper
 import com.limelight.utils.SoftBackgroundColorExtractor
 import com.limelight.utils.SpinnerDialog
@@ -110,7 +117,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -204,9 +214,18 @@ internal fun restoredDisplaySelection(
 }
 
 class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
+    private val directRoute by lazy { ViewModelProvider(this)[LanDirectActivityRoute::class.java] }
+
+    private fun ownsDirectRoute(host: ComputerDetails, address: ComputerDetails.AddressTuple?): Boolean =
+        directRoute.use?.let { LanDirectRuntime.isCurrent(it, host, address) } == true
 
     // 主线程作用域，用于收集 ComputerManagerService 的 Flow。
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val lanEnrollment = LanEnrollmentFlow(this, uiScope) { inForeground }
+    private var lanEnrollmentCertificate: X509Certificate? = null
+    private var lanApprovalDismissed = false
+    private var lanApprovalText: String? = null
+    private var lanEnrollmentResult: Int? = null
     private var pollingCollectJob: Job? = null
     private var sessionReachabilityJob: Job? = null
     private var nextSessionCheckMs = 0L
@@ -235,6 +254,10 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
         const val STRICT_DIRECT_EXTRA = "StrictDirect"
         internal const val VERIFIED_LAN_NETWORK_EXTRA = "VerifiedLanNetwork"
         internal const val VERIFIED_LAN_CERT_EXTRA = "VerifiedLanCert"
+        internal const val RETRY_INITIAL_ROUTE_EXTRA = "RetryInitialRoute"
+        internal const val INITIAL_ROUTE_CERT_EXTRA = "InitialRouteCert"
+        internal const val RESULT_INITIAL_ROUTE_UNREACHABLE = android.app.Activity.RESULT_FIRST_USER
+        private const val INITIAL_APP_LIST_LOADED_STATE = "InitialAppListLoaded"
 
         // ==================== 布局常量 ====================
         private const val DEFAULT_VERTICAL_SPAN_COUNT = 2
@@ -255,6 +278,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
     private lateinit var computerName: String
     private var lastRawApplist: String? = null
     private var hasUsableAppList = false
+    private var initialAppListLoaded = false
     private var lastRunningAppId = 0
     private var notPairedExitUpdateCount = 0
     private var suspendGridUpdates = false
@@ -328,6 +352,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
             val localBinder = binder as ComputerManagerService.ComputerManagerBinder
 
             uiScope.launch {
+                var routeInvalid = false
                 // Wait in IO to avoid stalling the UI
                 val ready = withContext(Dispatchers.IO) {
                     localBinder.waitForReady()
@@ -336,11 +361,11 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
                     val selectedAddress = intent.getStringExtra(SELECTED_ADDRESS_EXTRA)
                     val selectedPort = intent.getIntExtra(SELECTED_PORT_EXTRA, -1)
                     val selectedHttpsPort = intent.getIntExtra(SELECTED_HTTPS_PORT_EXTRA, 0)
-                    val direct = LanDirectRuntime.activeAddress(comp)
-                    if (intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false) &&
-                        (direct == null || direct.address != selectedAddress || direct.port != selectedPort)) return@withContext false
                     sessionRoute = restoreAppViewRoute(comp, selectedAddress, selectedPort, selectedHttpsPort)
-                    if (!isSelectedLanCurrent(comp, sessionRoute)) return@withContext false
+                    val invalidDirect = intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false) &&
+                        !ownsDirectRoute(comp, initialEndpoint()?.asTuple())
+                    routeInvalid = invalidDirect || !isSelectedLanCurrent(comp, sessionRoute)
+                    if (routeInvalid) return@withContext false
                     computer = sessionRoute?.let(comp::forRoute) ?: ComputerDetails(comp)
 
                     shortcutHelper.createAppViewShortcut(computer!!, true, intent.getBooleanExtra(NEW_PAIR_EXTRA, false))
@@ -363,7 +388,9 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
                 }
 
                 if (!ready) {
-                    finish()
+                    if (!routeInvalid || !finishInitialRouteFailure(localBinder.getComputerSnapshot(uuidString), initialEndpoint())) {
+                        finish()
+                    }
                     return@launch
                 }
 
@@ -437,17 +464,31 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
         if (!inForeground) return
 
         pollingCollectJob?.cancel()
-        pollingCollectJob = uiScope.launch {
-            binder.computerUpdates
-                .filter { !suspendGridUpdates }
-                .filter { it.uuid.equals(uuidString, ignoreCase = true) }
-                .collect {
-                    val snapshot = binder.getComputerSnapshot(uuidString)
-                    if (snapshot == null) finishDisconnected() else handleComputerUpdate(snapshot)
+        pollingCollectJob = uiScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            if (intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false)) {
+                val use = directRoute.use
+                val ready = use != null && withContext(Dispatchers.IO) {
+                    LanDirectRuntime.verifyUse(applicationContext, use)
                 }
+                if (!ready) {
+                    if (!finishInitialRouteFailure(binder.getComputerSnapshot(uuidString), sessionRoute?.endpoint)) {
+                        finishDisconnected()
+                    }
+                    return@launch
+                }
+            }
+            launch(start = CoroutineStart.UNDISPATCHED) {
+                binder.computerUpdates
+                    .filter { !suspendGridUpdates }
+                    .filter { it.uuid.equals(uuidString, ignoreCase = true) }
+                    .collect {
+                        val snapshot = binder.getComputerSnapshot(uuidString)
+                        if (snapshot == null) finishDisconnected() else handleComputerUpdate(snapshot)
+                    }
+            }
+            binder.startPolling()
+            binder.getComputerSnapshot(uuidString)?.let { prepareAppListPoller(it, resume = true) }
         }
-        binder.startPolling()
-        binder.getComputerSnapshot(uuidString)?.let { prepareAppListPoller(it, resume = true) }
     }
 
     private fun isSelectedLanCurrent(details: ComputerDetails, route: HostRoute?): Boolean {
@@ -460,7 +501,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
             route.httpsPort != intent.getIntExtra(SELECTED_HTTPS_PORT_EXTRA, 0)) return false
         return try {
             details.serverCert?.encoded?.contentEquals(certificate) == true &&
-                LanEnrollmentNetwork.acquire(this, endpoint.host).network.networkHandle ==
+                LanEnrollmentNetwork.routeNetwork(this, endpoint.host).networkHandle ==
                 intent.getLongExtra(VERIFIED_LAN_NETWORK_EXTRA, 0)
         } catch (_: Exception) {
             false
@@ -469,17 +510,11 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
 
     private fun prepareAppListPoller(details: ComputerDetails, resume: Boolean = false): Boolean {
         val route = sessionRoute
-        if (!isSelectedLanCurrent(details, route)) {
-            finishDisconnected()
-            return false
-        }
-        if (intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false) &&
-            (route == null || LanDirectRuntime.activeAddress(details) != route.endpoint.asTuple())) {
-            finishDisconnected()
-            return false
-        }
-        if (route != null && !details.allowsSessionRoute(route)) {
-            finishDisconnected()
+        val invalidDirect = intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false) &&
+            !ownsDirectRoute(details, route?.endpoint?.asTuple())
+        if (!isSelectedLanCurrent(details, route) || invalidDirect ||
+            (route != null && !details.allowsSessionRoute(route))) {
+            if (!finishInitialRouteFailure(details, route?.endpoint)) finishDisconnected()
             return false
         }
         if (computer?.serverCert != details.serverCert) {
@@ -494,8 +529,81 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
         }
         val previous = poller
         poller = managerBinder?.getAppListPoller(details, sessionRoute, previous)
-        if (resume || poller !== previous) poller?.start()
+        if (resume || poller !== previous) poller?.let(::startAppListPolling)
+        if (poller != null) beginLanEnrollment(details, route)
         return poller != null
+    }
+
+    private fun beginLanEnrollment(details: ComputerDetails, route: HostRoute?) {
+        val certificate = details.serverCert ?: return
+        if (!inForeground || lanEnrollmentCertificate != null || !LanDirectRuntime.isFeatureEnabled() ||
+            details.pairState == PairingManager.PairState.NOT_PAIRED || intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false)) return
+        lanEnrollmentCertificate = certificate
+        if (intent.getBooleanExtra(NEW_PAIR_EXTRA, false)) {
+            observeFreshLanEnrollment(details, certificate)
+            return
+        }
+        val target = route?.let(details::forRoute) ?: details
+        var wasEnrolled: Boolean? = null
+        lanEnrollment.start(uuidString, certificate, onApproval = ::showLanApproval, onActivation = { message ->
+            if (managerBinder?.getComputerSnapshot(uuidString)?.serverCert == certificate &&
+                (message == R.string.lan_enrollment_expired ||
+                    (message == R.string.lan_pair_direct_ready && wasEnrolled == false))) {
+                showLanEnrollmentResult(message)
+            }
+        }) {
+            if (wasEnrolled == null) wasEnrolled = LanEnrolledHostRoute.hasEnrollment(applicationContext, target)
+            LanEnrollmentClient.enrollPairedHost(applicationContext, target,
+                PlatformBinding.getCryptoProvider(applicationContext))
+        }
+    }
+
+    private fun observeFreshLanEnrollment(details: ComputerDetails, certificate: X509Certificate) {
+        // PcView owns the PIN enrollment. Saved grants survive process-local revisions.
+        uiScope.launch {
+            val pending = launch {
+                lanEnrollment.approvalUpdates(uuidString, certificate).collect(::showLanApprovalMessage)
+            }
+            try {
+                LanEnrollmentStore.activeRevisions.map { it[uuidString] }.distinctUntilChanged().first {
+                    withContext(Dispatchers.IO) {
+                        LanEnrolledHostRoute.hasEnrollment(applicationContext, details)
+                    }
+                }
+                if (managerBinder?.getComputerSnapshot(uuidString)?.serverCert == certificate) {
+                    showLanEnrollmentResult(R.string.lan_pair_direct_ready)
+                }
+            } finally {
+                pending.cancel()
+            }
+        }
+    }
+
+    private fun showLanEnrollmentResult(message: Int) {
+        lanEnrollmentResult = message
+        lanApprovalDismissed = false
+        showLanApproval(null)
+    }
+
+    private fun showLanApproval(code: String?) {
+        showLanApprovalMessage(code?.let { getString(R.string.lan_enrollment_approval, it) })
+    }
+
+    private fun showLanApprovalMessage(message: String?) {
+        lanApprovalText = message
+        renderLanEnrollmentNotice()
+    }
+
+    private fun renderLanEnrollmentNotice() {
+        val banner = findViewById<View>(R.id.lanApprovalNotice)
+        val message = lanApprovalText ?: lanEnrollmentResult?.let { getString(it) }
+        if (message == null || lanApprovalDismissed || !inForeground ||
+            lanEnrollmentCertificate != computer?.serverCert) {
+            banner.visibility = View.GONE
+            return
+        }
+        findViewById<TextView>(R.id.lanApprovalMessage).text = message
+        banner.visibility = View.VISIBLE
     }
 
     private fun handleComputerUpdate(details: ComputerDetails) {
@@ -587,12 +695,67 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
         sessionRoute = route
         if (portChanged) {
             poller = managerBinder?.getAppListPoller(host, route, poller)
-            poller?.start()
+            poller?.let(::startAppListPolling)
         }
     }
 
+    private fun startAppListPolling(current: ComputerManagerService.ApplistPoller) {
+        if (!intent.hasExtra(RETRY_INITIAL_ROUTE_EXTRA) || initialAppListLoaded) {
+            current.start()
+            return
+        }
+        current.start { result ->
+            uiScope.launch { handleInitialAppListRead(current, result) }
+        }
+    }
+
+    private fun handleInitialAppListRead(current: ComputerManagerService.ApplistPoller, result: InitialAppListRead) {
+        if (isFinishing || isDestroyed) return
+        when (result) {
+            is InitialAppListRead.Loaded -> {
+                // A port refresh can replace the poller after it has published a valid list.
+                val host = managerBinder?.getComputerSnapshot(uuidString) ?: return
+                if (host.serverCert == result.certificate && host.pairState != PairingManager.PairState.NOT_PAIRED) {
+                    initialAppListLoaded = true
+                }
+            }
+            InitialAppListRead.TransportFailed -> if (poller === current) {
+                finishInitialRouteFailure(managerBinder?.getComputerSnapshot(uuidString), sessionRoute?.endpoint)
+            }
+        }
+    }
+
+    private fun initialEndpoint(): RouteEndpoint? = intent.getStringExtra(SELECTED_ADDRESS_EXTRA)?.let {
+        RouteEndpoint.fromLegacy(ComputerDetails.AddressTuple(it, intent.getIntExtra(SELECTED_PORT_EXTRA, 0)))
+    }
+
+    private fun finishInitialRouteFailure(host: ComputerDetails?, endpoint: RouteEndpoint?): Boolean {
+        if (!inForeground || isFinishing || isDestroyed || initialAppListLoaded || endpoint == null ||
+            host == null || host.preferredRoute != null || host.pairState == PairingManager.PairState.NOT_PAIRED ||
+            !intent.hasExtra(RETRY_INITIAL_ROUTE_EXTRA)) return false
+        val certificate = intent.getByteArrayExtra(INITIAL_ROUTE_CERT_EXTRA) ?: return false
+        if (host.serverCert?.encoded?.contentEquals(certificate) != true) return false
+        if (intent.getBooleanExtra(RETRY_INITIAL_ROUTE_EXTRA, false)) {
+            setResult(RESULT_INITIAL_ROUTE_UNREACHABLE, Intent()
+                .putExtra(UUID_EXTRA, uuidString)
+                .putExtra(INITIAL_ROUTE_CERT_EXTRA, certificate)
+                .putExtra(SELECTED_ADDRESS_EXTRA, endpoint.host)
+                .putExtra(SELECTED_PORT_EXTRA, endpoint.httpPort)
+                .putExtra(STRICT_DIRECT_EXTRA, intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false))
+                .putExtra(SHOW_HIDDEN_APPS_EXTRA, showHiddenApps))
+            finish()
+        } else finishDisconnected()
+        return true
+    }
+
     private fun useSession(session: ComputerDetails) {
+        val certificateChanged = computer?.serverCert != session.serverCert
         computer = session
+        if (certificateChanged) {
+            lanApprovalText = null
+            lanEnrollmentResult = null
+            renderLanEnrollmentNotice()
+        }
         appGridAdapter?.updateSessionComputer(session)
         scheduleDisplayCheck()
     }
@@ -678,6 +841,12 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        initialAppListLoaded = savedInstanceState?.getBoolean(INITIAL_APP_LIST_LOADED_STATE) == true
+
+        if (intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false)) {
+            directRoute.claim(intent, intent.getStringExtra(UUID_EXTRA),
+                intent.getStringExtra(SELECTED_ADDRESS_EXTRA), intent.getIntExtra(SELECTED_PORT_EXTRA, 0))
+        }
 
         // Assume we're in the foreground when created to avoid a race
         // between binding to CMS and onResume()
@@ -692,6 +861,10 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
                 or View.SYSTEM_UI_FLAG_LAYOUT_STABLE)
 
         setContentView(R.layout.activity_app_view)
+        findViewById<View>(R.id.lanApprovalDismiss).setOnClickListener {
+            lanApprovalDismissed = true
+            renderLanEnrollmentNotice()
+        }
 
         // Initialize background image views
         appBackgroundImageBlur = findViewById(R.id.appBackgroundImageBlur)
@@ -874,6 +1047,11 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
             BIND_AUTO_CREATE
         )
 
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(INITIAL_APP_LIST_LOADED_STATE, initialAppListLoaded)
     }
 
     private fun openStreamSettings() {
@@ -1494,7 +1672,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
         } else comp
         val direct = LanDirectRuntime.activeAddress(target)?.takeIf { it == target.activeAddress }
         if (intent.getBooleanExtra(STRICT_DIRECT_EXTRA, false) &&
-            (direct == null || sessionRoute?.endpoint?.asTuple() != direct)) {
+            !ownsDirectRoute(target, sessionRoute?.endpoint?.asTuple())) {
             Toast.makeText(this, R.string.lan_direct_connect_failed, Toast.LENGTH_SHORT).show()
             return
         }
@@ -1507,7 +1685,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
                 useVdd = useVdd, forceResumeCurrentSession = forceResumeCurrentSession)
         }
         if (direct != null) {
-            if (LanDirectRuntime.activeAddress(target) != direct) {
+            if (!LanDirectRuntime.hasLaunchClaim(startIntent) || LanDirectRuntime.activeAddress(target) != direct) {
                 Toast.makeText(this, R.string.lan_direct_connect_failed, Toast.LENGTH_SHORT).show()
                 return
             }
@@ -1760,6 +1938,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
 
         inForeground = true
         managerBinder?.setForegroundComputer(uuidString)
+        renderLanEnrollmentNotice()
         refreshScreenCombinationModeFromPreferences()
         startComputerUpdates()
         scheduleDisplayCheck()
@@ -1805,6 +1984,7 @@ class AppView : ThemedComponentActivity(), AdapterFragmentCallbacks {
         super.onPause()
 
         inForeground = false
+        lanEnrollment.dismissConfirmation()
         managerBinder?.clearForegroundComputer(uuidString)
         displayLookup.pause()
         stopComputerUpdates()
