@@ -215,7 +215,7 @@
     <string name="summary_checkbox_disable_warnings">Desativa as mensagens de aviso de conexão na tela durante a transmissão</string>
     <string name="title_disable_frame_drop">Nunca dropar quadros</string>
     <string name="summary_disable_frame_drop">Talvez reduza o micro-stuttering em alguns dispositivos, mas pode aumentar a latência</string>
-    <string name="title_enable_hdr">Habilitar HDR (Experimental)</string>
+    <string name="title_enable_hdr">Habilitar HDR</string>
     <string name="title_enable_post_stream_toast">Mostrar aviso de latência após terminar a transmissão</string>
     <string name="category_help">Ajuda</string>
     <string name="title_troubleshooting">Guia de solução de problemas</string>
@@ -232,7 +232,7 @@
     <string name="summary_checkbox_reduce_refresh_rate">Taxas menores de atualização do display podem salvar energia ao custo de latência de video adicional</string>
     <string name="title_checkbox_enable_audiofx">Habilitar sistema de suporte à equalização</string>
     <string name="summary_checkbox_enable_audiofx">Permitir que efeitos de audio funcionem durante o streaming, pode acrescentar latência de audio</string>
-    <string name="title_full_range">Forçar vídeo de gama completa de cores (Experimental)</string>
+    <string name="title_full_range">Forçar vídeo de gama completa de cores</string>
     <string name="frame_conversion_error">O PC host relatou um erro fatal de codificação de vídeo.
 \n
 \nTente desativar o modo HDR, alterar a resolução de streaming ou alterar a resolução do PC host.</string>
@@ -413,4 +413,8 @@
     <!-- Special key panel: import result stats -->
     <string name="special_key_import_result">%1$d adicionadas, %2$d atualizadas</string>
     <!-- Special key panel: list edit hint -->
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Atalho de teclado multitoque</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">Toque com vários dedos ao mesmo tempo na transmissão para mostrar ou ocultar o teclado na tela do Android. Funciona nos modos toque direto e touchpad.</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Número de dedos para o gesto do teclado</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Número mínimo de dedos simultâneos no modo de toque aprimorado. Os modos de toque de compatibilidade e touchpad sempre usam três ou mais dedos.</string>
 </resources>

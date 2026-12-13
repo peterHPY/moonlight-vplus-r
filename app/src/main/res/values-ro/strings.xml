@@ -164,7 +164,7 @@
     <string name="summary_disable_frame_drop">Poate să reducă micro-stuttering pe anumite device-uri, dar s-ar putea să crească latența</string>
     <string name="title_video_format">Modifica setările HEVC</string>
     <string name="summary_video_format">Nu știți ce să alegeți? Folosiți opțiunea Automat. HEVC este recomandat pentru majoritatea dispozitivelor moderne și oferă de obicei un echilibru bun între calitatea imaginii, lățimea de bandă și HDR. AV1 poate economisi lățime de bandă dacă este acceptat de ambele părți, dar pe unele dispozitive poate avea o latență de decodare mai mare. H.264 are cea mai bună compatibilitate, dar necesită mai multă lățime de bandă și nu acceptă HDR.</string>
-    <string name="title_enable_hdr">Activează HDR (Experimental)</string>
+    <string name="title_enable_hdr">Activează HDR</string>
     <string name="summary_enable_hdr">Folosește HDR daca aplicația si placa video suportă. Necesită o placa video seria GTX 1000 sau mai nouă.</string>
     <!-- Array strings -->
     <string name="audioconf_stereo">Stereo</string>
@@ -328,4 +328,8 @@
     <!-- Special key panel: import result stats -->
     <string name="special_key_import_result">Adăugate: %1$d, actualizate: %2$d</string>
     <!-- Special key panel: list edit hint -->
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Scurtătură tastatură multi-deget</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">Atingeți cu mai multe degete simultan pe flux pentru a afișa sau ascunde tastatura pe ecran Android. Funcționează în modurile atingere directă și touchpad.</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Număr de degete pentru gestul tastaturii</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Numărul minim de degete simultane în modul de atingere îmbunătățit. Modurile atingere compatibilă și touchpad folosesc întotdeauna trei sau mai multe degete.</string>
 </resources>
