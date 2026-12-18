@@ -77,7 +77,7 @@
     <string name="title_checkbox_mouse_emulation">Emulace myši pomocí herního ovladače</string>
     <string name="title_checkbox_flip_face_buttons">Přehodit tlačítka A/B, X/Y</string>
     <string name="title_checkbox_absolute_mouse_mode">Režim myši pro vzdálenou plochu</string>
-    <string name="summary_checkbox_absolute_mouse_mode">Tímto zapnete přirozenější zrychlování myši pro použití ve vzdálené ploše, ale možnost je nekompatibilní se spoustou her.</string>
+    <string name="summary_checkbox_absolute_mouse_mode">Zapnuto: myš je přímější. Vypněte ve hrách, které řídí kameru. Zkratka: Ctrl+Alt+Shift+M</string>
     <string name="summary_osc_opacity">Zmenšete či zvětšete průhlednost ovladače na obrazovce</string>
     <string name="summary_only_l3r3">Skryje veškerá virtuální tlačítka kromě L3 a R3</string>
     <string name="category_ui_settings">Nastavení zobrazení</string>
@@ -227,7 +227,7 @@
     <string name="summary_disable_frame_drop">Může na některých zařízeních snížit mikrozádrhy, ale může zvýšit zpoždění</string>
     <string name="title_video_format">Změnit nastavení HEVC</string>
     <string name="summary_video_format">Nejste si jistí, co zvolit? Použijte možnost Automaticky. HEVC doporučujeme pro většinu moderních zařízení a obvykle dobře vyvažuje kvalitu obrazu, datový tok a HDR; AV1 může při podpoře na obou stranách ušetřit datový tok, ale na některých zařízeních může mít vyšší latenci dekódování; H.264 má nejlepší kompatibilitu, potřebuje však více dat a nepodporuje HDR.</string>
-    <string name="title_enable_hdr">Povolit HDR (experimentální)</string>
+    <string name="title_enable_hdr">Povolit HDR</string>
     <string name="summary_enable_hdr">Streamovat v HDR, pokud jej hra a GPU počítače podporují. HDR vyžaduje GPU GTX 1000 nebo novější.</string>
     <string name="videoformat_hevcalways">Vždy použít HEVC (může padat)</string>
     <string name="title_frame_pacing">Frame pacing videa</string>
@@ -406,4 +406,12 @@
     <!-- Special key panel: import result stats -->
     <string name="special_key_import_result">Přidáno: %1$d, aktualizováno: %2$d</string>
     <!-- Special key panel: list edit hint -->
+    <string name="absolute_mouse_lock">Vylepšené místní zachytávání myši</string>
+    <string name="absolute_mouse_lock_summary">Myš nespustí gesto zpět ani panel oznámení. Ctrl+Alt+Shift+L přepíná.</string>
+    <string name="absolute_mouse_lock_failed">Myš se nepodařilo zachytit. Použije se systémový ukazatel.</string>
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Vícedotyková zkratka klávesnice</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">Klepnutím několika prsty najednou na stream zobrazíte nebo skryjete klávesnici Android na obrazovce. Funguje v režimech přímého dotyku a touchpadu.</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Počet prstů pro gesto klávesnice</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Minimální počet současných prstů v režimu vylepšeného dotyku. Režimy kompatibilního dotyku a touchpadu vždy používají tři nebo více prstů.</string>
+    <string name="game_menu_external_mouse_desktop_summary">Zapnuto: myš je přímější. Vypněte ve hrách, které řídí kameru. Zkratka: Ctrl+Alt+Shift+M</string>
 </resources>

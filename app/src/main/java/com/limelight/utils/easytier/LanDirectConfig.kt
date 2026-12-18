@@ -1,8 +1,17 @@
 package com.limelight.utils.easytier
 
+import com.limelight.nvstream.http.ComputerDetails
+import com.limelight.nvstream.http.RouteEndpoint
+import com.limelight.nvstream.http.RouteSource
 import org.bouncycastle.util.encoders.Base64
 import org.json.JSONArray
 import org.json.JSONObject
+
+/** A numeric match alone must preserve an explicitly configured manual route. */
+internal fun ComputerDetails.isTemporaryDirectEndpoint(endpoint: RouteEndpoint): Boolean =
+    endpoint.host == LanDirectConfig.LOOPBACK &&
+        RouteEndpoint.fromLegacy(manualAddress) != endpoint &&
+        savedRoutes.none { it.endpoint == endpoint && RouteSource.MANUAL in it.sources }
 
 /** Build the only application forwards a locally enrolled Sunshine host needs. */
 internal object LanDirectConfig {
@@ -74,7 +83,8 @@ internal object LanDirectConfig {
             appendLine("bind_device = false")
             appendLine("disable_upnp = true")
             appendLine("latency_first = false")
-            appendLine("enable_ipv6 = false")
+            // Allow IPv6 peer transports alongside IPv4. The enrolled overlay stays IPv4.
+            appendLine("enable_ipv6 = true")
             appendLine("enable_exit_node = false")
             appendLine("proxy_forward_by_system = false")
             appendLine("enable_kcp_proxy = false")

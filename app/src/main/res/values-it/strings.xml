@@ -136,7 +136,7 @@
     <string name="summary_disable_frame_drop">Potrebbe ridurre il micro-stuttering su alcuni dispositivi, ma può aumentare la latenza</string>
     <string name="title_video_format">Modifica impostazioni del codec</string>
     <string name="summary_video_format">Non sai quale scegliere? Usa Automatico. HEVC è consigliato per la maggior parte dei dispositivi moderni e offre in genere un buon equilibrio tra qualità dell’immagine, banda e HDR; AV1 può ridurre il consumo di banda se supportato da entrambi i lati, ma su alcuni dispositivi può avere una latenza di decodifica maggiore; H.264 offre la compatibilità migliore, ma richiede più banda e non supporta HDR.</string>
-    <string name="title_enable_hdr">Abilita HDR (sperimentale)</string>
+    <string name="title_enable_hdr">Abilita HDR</string>
     <string name="summary_enable_hdr">Utilizza l\'HDR quando il gioco e la scheda video del PC lo supportano. L\'HDR richiede una scheda video col supporto dell\'encoding HEVC Main 10.</string>
     <string name="suffix_osc_opacity">%</string>
     <string name="pcview_menu_header_online">Online</string>
@@ -236,7 +236,7 @@
     <string name="pacing_balanced_alt">Limita gli FPS in uscita (fino alla frequenza di aggiornamento)</string>
     <string name="summary_seekbar_deadzone">Nota: Alcuni giochi possono imporre una deadzone più grande di quella che Moonlight è configurato per utilizzare.</string>
     <string name="title_checkbox_absolute_mouse_mode">Modalità mouse desktop remoto</string>
-    <string name="summary_checkbox_absolute_mouse_mode">Questo può rendere l\'accelerazione del mouse più naturale per l\'utilizzo del desktop remoto, ma è incompatibile con molti giochi.</string>
+    <string name="summary_checkbox_absolute_mouse_mode">Attivo: il mouse è più diretto. Disattivalo nei giochi che controllano la visuale. Scorciatoia: Ctrl+Alt+Shift+M</string>
     <string name="summary_setup_guide">Visualizza le istruzioni su come configurare il tuo PC da gaming per lo streaming</string>
     <string name="title_troubleshooting">Guida alla risoluzione dei problemi</string>
     <string name="title_privacy_policy">Informativa sulla privacy</string>
@@ -250,8 +250,8 @@
     <string name="summary_checkbox_enable_audiofx">Consente agli effetti audio di funzionare durante lo streaming, ma può aumentare la latenza audio</string>
     <string name="title_checkbox_reduce_refresh_rate">Consenti riduzione della frequenza di aggiornamento</string>
     <string name="summary_full_range">Ciò causerà la perdita di dettagli in aree chiare e scure se il dispositivo non visualizza correttamente i contenuti video a gamma completa.</string>
-    <string name="title_full_range">Forza video full range (sperimentale)</string>
-    <string name="videoformat_av1always">Preferisci AV1 (Sperimentale)</string>
+    <string name="title_full_range">Forza video full range</string>
+    <string name="videoformat_av1always">Preferisci AV1</string>
     <string name="pcview_menu_eol">Terminazione del servizio NVIDIA GameStream</string>
     <string name="title_checkbox_gamepad_motion_sensors">Permetti l\'uso dei sensori giroscopici del gamepad</string>
     <string name="summary_checkbox_gamepad_touchpad_as_mouse">Forza l\'input del touchpad del gamepad a controllare il mouse dell\'host, anche quando si sta emulando un gamepad col touchpad.</string>
@@ -437,4 +437,12 @@
     <!-- Special key panel: import result stats -->
     <string name="special_key_import_result">%1$d aggiunti, %2$d aggiornati</string>
     <!-- Special key panel: list edit hint -->
+    <string name="absolute_mouse_lock">Cattura locale del mouse migliorata</string>
+    <string name="absolute_mouse_lock_summary">Il mouse non attiva il gesto indietro né la barra delle notifiche. Ctrl+Alt+Shift+L alterna il blocco.</string>
+    <string name="absolute_mouse_lock_failed">Impossibile catturare il mouse. Verrà usato il puntatore di sistema.</string>
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Scorciatoia tastiera multi-dito</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">Tocca contemporaneamente con più dita sullo streaming per mostrare o nascondere la tastiera su schermo Android. Funziona in modalità tocco diretto e touchpad.</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Numero di dita per il gesto tastiera</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Numero minimo di dita simultanee in modalità tocco avanzato. Le modalità tocco compatibile e touchpad usano sempre tre o più dita.</string>
+    <string name="game_menu_external_mouse_desktop_summary">Attivo: il mouse è più diretto. Disattivalo nei giochi che controllano la visuale. Scorciatoia: Ctrl+Alt+Shift+M</string>
 </resources>

@@ -161,7 +161,7 @@
     <string name="addpc_fail">Kunne ikke koble til angitt datamaskin. Forsikre deg om at påkrevde porter er tillatt gjennom brannmuren.</string>
     <string name="summary_enable_post_stream_toast">Vis en informasjonsmelding om latens etter at strømmen sluttføres</string>
     <string name="title_enable_post_stream_toast">Vis latensmelding etter strømming</string>
-    <string name="title_enable_hdr">Skru på HDR (eksperimentelt)</string>
+    <string name="title_enable_hdr">Skru på HDR</string>
     <string name="summary_video_format">Usikker på hva du bør velge? Bruk Automatisk. HEVC anbefales for de fleste moderne enheter og gir vanligvis en god balanse mellom bildekvalitet, båndbredde og HDR. AV1 kan spare båndbredde når begge sider støtter det, men kan gi høyere dekodingsforsinkelse på enkelte enheter. H.264 har best kompatibilitet, men krever mer båndbredde og støtter ikke HDR.</string>
     <string name="summary_disable_frame_drop">Kan redusere mikro-hakking på noen enheter, men kan øke latens</string>
     <string name="summary_checkbox_disable_warnings">Skru av visning av tilkoblingsadvarsler på skjermen under strømming</string>
@@ -356,4 +356,13 @@
     <!-- Special key panel: import result stats -->
     <string name="special_key_import_result">La til %1$d, oppdaterte %2$d</string>
     <!-- Special key panel: list edit hint -->
+    <string name="absolute_mouse_lock">Forbedret lokal musfangst</string>
+    <string name="absolute_mouse_lock_summary">Musen utløser ikke tilbake-bevegelsen eller varselpanelet. Ctrl+Alt+Shift+L slår om.</string>
+    <string name="absolute_mouse_lock_failed">Kunne ikke låse musen. Systempekeren brukes.</string>
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Flerfingers tastatursnarvei</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">Trykk med flere fingre samtidig på strømmen for å vise eller skjule Android-skjermtastaturet. Fungerer i modusene direkte berøring og styreflate.</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Antall fingre for tastaturbevegelse</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Minimum antall samtidige fingre i forbedret berøringsmodus. Kompatibel berøring og styreflate bruker alltid tre eller flere fingre.</string>
+    <string name="summary_checkbox_absolute_mouse_mode">På: musen føles direkte. Slå av for spill som styrer kameraet. Snarvei: Ctrl+Alt+Shift+M</string>
+    <string name="game_menu_external_mouse_desktop_summary">På: musen føles direkte. Slå av for spill som styrer kameraet. Snarvei: Ctrl+Alt+Shift+M</string>
 </resources>

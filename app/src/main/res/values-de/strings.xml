@@ -188,7 +188,7 @@
     <string name="summary_disable_frame_drop">Kann das Mikro-Ruckeln auf einigen Geräten reduzieren, allerdings erhöht dies gleichzeitig die Latenz</string>
     <string name="title_video_format">HEVC Einstellungen ändern</string>
     <string name="summary_video_format">Unsicher, was du wählen sollst? Verwende „Automatisch“. HEVC wird für die meisten modernen Geräte empfohlen und bietet meist ein gutes Gleichgewicht aus Bildqualität, Bandbreite und HDR; AV1 kann bei Unterstützung auf beiden Seiten Bandbreite sparen, verursacht auf manchen Geräten aber eine höhere Dekodierlatenz; H.264 ist am kompatibelsten, benötigt jedoch mehr Bandbreite und unterstützt kein HDR.</string>
-    <string name="title_enable_hdr">HDR aktivieren (experimentell)</string>
+    <string name="title_enable_hdr">HDR aktivieren</string>
     <string name="summary_enable_hdr">HDR-Streaming sofern dies von der Host-GPU unterstützt wird. HDR erfordert eine GPU der GTX 1000 Serie oder neuer.</string>
     <string name="title_enable_post_stream_toast">Zeige Latenz-Informationen nach dem Streaming</string>
     <string name="summary_enable_post_stream_toast">Anzeige einer Informationsmeldung über die Latenz nach dem Ende des Streams</string>
@@ -233,7 +233,7 @@
     <string name="resolution_720p">720p</string>
     <string name="summary_troubleshooting">Tipps zur Diagnose und Behebung häufiger Streaming-Probleme anzeigen</string>
     <string name="pacing_balanced_alt">Ausgabe-FPS begrenzen (bis zur Bildwiederholrate)</string>
-    <string name="summary_checkbox_absolute_mouse_mode">Dies kann die Mausbeschleunigung für die Fernsteuerung natürlicher gestalten, ist aber mit vielen Spielen nicht kompatibel.</string>
+    <string name="summary_checkbox_absolute_mouse_mode">Ein: Die Maus fühlt sich direkter an. Für Spiele mit Kamerasteuerung ausschalten. Kürzel: Ctrl+Alt+Shift+M</string>
     <string name="title_troubleshooting">Anleitung zur Fehlersuche</string>
     <string name="title_privacy_policy">Datenschutzbestimmungen</string>
     <string name="title_checkbox_enable_audiofx">Unterstützung des System-Equalizer aktivieren</string>
@@ -249,7 +249,7 @@
     <string name="frame_conversion_error">Der Host-PC hat einen schwerwiegenden Videocodierungsfehler gemeldet.
 \n
 \nVersuchen Sie, den HDR-Modus zu deaktivieren, die Streaming-Auflösung zu ändern oder die Bildschirmauflösung des Host-PCs zu ändern.</string>
-    <string name="videoformat_av1always">Immer AV1 verwenden (Experimentell)</string>
+    <string name="videoformat_av1always">Immer AV1 verwenden</string>
     <string name="title_checkbox_gamepad_motion_sensors">Erlaube Benutzen von Gamepad Bewegungssensoren</string>
     <string name="videoformat_h264always">Immer H.264 verwenden</string>
     <string name="fps_suffix_fps">FPS</string>
@@ -433,4 +433,12 @@
     <!-- Special key panel: import result stats -->
     <string name="special_key_import_result">%1$d hinzugefügt, %2$d aktualisiert</string>
     <!-- Special key panel: list edit hint -->
+    <string name="absolute_mouse_lock">Verbesserte lokale Mauserfassung</string>
+    <string name="absolute_mouse_lock_summary">Die Maus löst keine Zurück-Geste und kein Benachrichtigungsfeld aus. Ctrl+Alt+Shift+L schaltet um.</string>
+    <string name="absolute_mouse_lock_failed">Die Maus konnte nicht erfasst werden. Der Systemzeiger wird verwendet.</string>
+    <string name="title_checkbox_enable_keyboard_toggle_in_native_touch">Mehrfinger-Tastaturkurzbefehl</string>
+    <string name="summary_checkbox_enable_keyboard_toggle_in_native_touch">Tippen Sie mit mehreren Fingern gleichzeitig auf den Stream, um die Android-Bildschirmtastatur ein- oder auszublenden. Funktioniert im Direktberührungs- und Touchpad-Modus.</string>
+    <string name="title_seekbar_keyboard_toggle_fingers_native_touch">Fingeranzahl für Tastaturgeste</string>
+    <string name="summary_seekbar_keyboard_toggle_fingers_native_touch">Mindestanzahl gleichzeitiger Finger im erweiterten Touch-Modus. Kompatibler Touch- und Touchpad-Modus verwenden immer drei oder mehr Finger.</string>
+    <string name="game_menu_external_mouse_desktop_summary">Ein: Die Maus fühlt sich direkter an. Für Spiele mit Kamerasteuerung ausschalten. Kürzel: Ctrl+Alt+Shift+M</string>
 </resources>
