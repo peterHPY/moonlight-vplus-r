@@ -13,8 +13,22 @@
 -keep class com.limelight.utils.AboutDialogLauncher$DialogSnapshot { *; }
 
 # Instrumentation invokes these target-APK symbols after the debug APK is minified.
+# DesktopTouchpadScrollTest records the packets produced by the real Game input listener.
+-keep class com.limelight.nvstream.NvConnection {
+    public <init>(android.content.Context,com.limelight.nvstream.http.ComputerDetails$AddressTuple,int,java.lang.String,java.lang.String,com.limelight.nvstream.StreamConfiguration,com.limelight.nvstream.http.LimelightCryptoProvider,java.security.cert.X509Certificate,android.view.Display,java.lang.String,boolean,boolean,boolean,boolean);
+    public void sendMouseHighResScroll(short);
+    public void sendMouseHighResHScroll(short);
+    public void sendMousePosition(short,short,short,short);
+    public void sendMouseButtonDown(byte);
+    public void sendMouseButtonUp(byte);
+}
 -keepclassmembers class com.limelight.Game {
+    *** setAbsoluteMouseLock*(boolean);
+    *** getAbsoluteMouseLocked*();
+    com.limelight.StreamSessionCoordinator streamSession;
     public void setControllerManager(com.limelight.binding.input.advance_setting.ControllerManager);
+    public void setTouchMode(boolean);
+    public void setEnhancedTouch(boolean);
 }
 -keepclassmembers class com.limelight.R$style {
     public static int StreamTheme;
@@ -139,6 +153,8 @@
     public void setResolutionScale(int);
     public boolean getShowAudioHapticsCard();
     public int getPerfOverlayBgOpacity();
+    public boolean getEnableEnhancedTouch();
+    public void setScreenDs5Touchpad(boolean);
     public com.limelight.preferences.PreferenceConfiguration$PerfOverlayOrientation getPerfOverlayOrientation();
     public void setPerfOverlayOrientation(com.limelight.preferences.PreferenceConfiguration$PerfOverlayOrientation);
     public boolean writePreferences(...);

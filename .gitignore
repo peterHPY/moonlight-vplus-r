@@ -86,6 +86,7 @@ scripts/*
 !scripts/test_accent_palette.py
 !scripts/newest_upstream_tag.py
 !scripts/publish_cnb_release.py
+!scripts/ci/
 
 # Local mock server generated certs/logs
 tools/mock-sunshine/.generated/
