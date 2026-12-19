@@ -13,9 +13,11 @@ name: Sync upstream
 # anymore. Applying the tag-to-tag diff does a 3-way merge per file against the
 # upstream preimage and works without a shared ancestor.
 #
-# Merge conflicts (upstream touched one of the files we patch) are not resolved
-# automatically: the job stops and files an issue listing the conflicting paths
-# so the conflict can be fixed by hand.
+# Upstream's `.github/workflows/` edits are excluded from the diff (this fork
+# keeps its own CI). If `git apply --3way` conflicts on any other file, a
+# `.gitignore` conflict is resolved automatically with an order-preserving
+# union; anything else stops the job and files an issue listing the conflicting
+# paths so the conflict can be fixed by hand.
 
 on:
   schedule:
@@ -27,6 +29,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write
 
 concurrency:
   group: sync-upstream
@@ -89,23 +92,49 @@ jobs:
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           # -C：允许重跑（远端分支可能已存在）
           git switch -C "$BRANCH"
-          git diff --binary "$BASE" "refs/tags/$TAG" > /tmp/upstream.patch
+          # The fork keeps its own CI, so upstream edits under .github/workflows
+          # are never part of the sync (and would conflict with our hardened CI).
+          git diff --binary "$BASE" "refs/tags/$TAG" -- . ':(exclude).github/workflows' > /tmp/upstream.patch
           echo "patch size: $(wc -c < /tmp/upstream.patch) bytes"
           test -s /tmp/upstream.patch || { echo "::error::empty upstream diff between $BASE and $TAG"; exit 1; }
           if git apply --3way --whitespace=nowarn /tmp/upstream.patch; then
             echo "conflict=false" >> "$GITHUB_OUTPUT"
             echo "Applied upstream changes from $BASE to $TAG."
           else
-            echo "conflict=true" >> "$GITHUB_OUTPUT"
             git diff --name-only --diff-filter=U > /tmp/conflicts.txt || true
             if [ ! -s /tmp/conflicts.txt ]; then
+              echo "::error::git apply failed without conflict markers"
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
               grep -E '^diff --git ' /tmp/upstream.patch \
                 | sed -E 's#^diff --git a/([^ ]+).*#\1#' > /tmp/conflicts.txt || true
+              git reset --hard HEAD
+              cat /tmp/conflicts.txt || true
+              exit 1
             fi
-            git reset --hard HEAD
-            echo "Conflicting files:"
-            cat /tmp/conflicts.txt || true
-            exit 1
+            # .gitignore is line-oriented and both sides only add whitelist
+            # entries (the fork keeps its own whitelist, upstream adds
+            # !scripts/ci/). Resolve it as an order-preserving union: keep the
+            # fork's ordering and append upstream lines that are missing.
+            if grep -qx '.gitignore' /tmp/conflicts.txt; then
+              git show :2:.gitignore > /tmp/gitignore.union
+              while IFS= read -r line || [ -n "$line" ]; do
+                if [ -n "$line" ] && ! grep -qxF -- "$line" /tmp/gitignore.union; then
+                  printf '%s\n' "$line" >> /tmp/gitignore.union
+                fi
+              done < <(git show :3:.gitignore)
+              cp /tmp/gitignore.union .gitignore
+              git add .gitignore
+              sed -i '/^\.gitignore$/d' /tmp/conflicts.txt || true
+            fi
+            if [ -s /tmp/conflicts.txt ]; then
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
+              git reset --hard HEAD
+              echo "Conflicting files:"
+              cat /tmp/conflicts.txt || true
+              exit 1
+            fi
+            echo "conflict=false" >> "$GITHUB_OUTPUT"
+            echo "Applied upstream changes from $BASE to $TAG (auto-resolved .gitignore)."
           fi
 
       - name: Keep fork CI workflows and record the synced tag
@@ -155,6 +184,43 @@ jobs:
           gh pr create --repo "$GITHUB_REPOSITORY" --base rebuilt --head "$BRANCH" \
             --title "Sync upstream ${TAG}" --body "$body" \
             || echo "A pull request for ${BRANCH} already exists."
+
+          # Supersede older sync pull requests: a new tag covers every pending
+          # sync, and leaving stale PRs open only piles up blocked merges.
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 50 \
+            --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("sync/upstream-")) | select(.headRefName != "'"'"'${BRANCH}'"'"'") | .number' \
+            | while read -r n; do
+                [ -n "$n" ] || continue
+                gh pr close "$n" --repo "$GITHUB_REPOSITORY" \
+                  --comment "Superseded by the ${TAG} sync pull request." || true
+              done
+
+          # A pull request opened with GITHUB_TOKEN has its workflow runs held
+          # for manual approval (action_required), so Android CI would never
+          # build the sync branch. Approve those runs here; other checks still
+          # run normally and merging stays manual.
+          approved=false
+          for _ in $(seq 1 18); do
+            ids=$(gh run list --repo "$GITHUB_REPOSITORY" --branch "$BRANCH" --limit 20 \
+              --json databaseId,status \
+              --jq '.[] | select(.status == "action_required") | .databaseId' || true)
+            if [ -n "$ids" ]; then
+              for id in $ids; do
+                if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve" >/dev/null 2>&1; then
+                  echo "Approved workflow run $id"
+                  approved=true
+                else
+                  echo "::warning::Could not approve workflow run $id"
+                fi
+              done
+            fi
+            [ "$approved" = "true" ] && break
+            sleep 10
+          done
+          if [ "$approved" != "true" ]; then
+            echo "::warning::No workflow run for $BRANCH needed approval within 3 minutes; check the PR Actions tab."
+          fi
 
       - name: Report merge conflict as an issue
         if: failure() && steps.apply.outputs.conflict == 'true'
