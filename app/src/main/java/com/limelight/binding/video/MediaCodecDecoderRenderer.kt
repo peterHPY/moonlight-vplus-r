@@ -276,17 +276,18 @@ class MediaCodecDecoderRenderer(
     // 消除"本地 vsync 网格 vs 主机节奏"错拍造成的微判抖；代价是自适应缓冲延迟(净 LAN≈1ms，抖动网络更大)。
     // TODO(on-device): 接入设置项/按网络自适应开启，并在真机上标定 Kp/Ki/cushion。
     private val useHostCadencePacing = false
-    // host PTS 仅由异步输出回调消费；直渲染档或 PRECISE_SYNC 两步呈现激活时维护旁路映射。
+    // Both codec paths can check the sender cadence for bursts. Host-timed presentation
+    // itself is supported only by the async output path.
     private val needsHostPtsMapping: Boolean
-        get() = asyncModeEnabled &&
-            (useHostCadencePacing || framePacingController.isHostCadencePreciseSyncActive())
+        get() = framePacingController.burstBufferEnabled ||
+            (asyncModeEnabled && (useHostCadencePacing || framePacingController.isHostCadencePreciseSyncActive()))
     // 直渲染档(MAX_SMOOTHNESS/CAP_FPS)无 vsync snap 兜底：一帧迟到即可见 hitch，故用较大 cushion
     // (3×MAD, floor 1ms)覆盖抖动分布。PRECISE_SYNC 路径(有 snap)将另建低 cushion 实例。
     private val hostCadenceClock =
         HostCadenceClock(cushionMul = 3.0, cushionFloorNs = 1_000_000L, enableDebugStats = BuildConfig.DEBUG)
 
     // Frame pacing and performance management (extracted)
-    private val framePacingController: FramePacingController
+    @Volatile private var framePacingController: FramePacingController
     private val perfBoostManager: PerformanceBoostManager
 
     // H.264 SPS patching (extracted)
@@ -655,11 +656,8 @@ class MediaCodecDecoderRenderer(
         }
     }
 
-    init {
-        //dumpDecoders()
-
-        perfBoostManager = PerformanceBoostManager(activity)
-        framePacingController = FramePacingController(object : FramePacingController.Callbacks {
+    private fun newFramePacingController() =
+        FramePacingController(object : FramePacingController.Callbacks {
             override fun onFrameRendered() {
                 activeWindowVideoStats.totalFramesRendered++
                 frameIntervalTracker.recordFrame()
@@ -673,6 +671,12 @@ class MediaCodecDecoderRenderer(
                 return doCodecRecoveryIfRequired(flag)
             }
         }, prefs, activity)
+
+    init {
+        //dumpDecoders()
+
+        perfBoostManager = PerformanceBoostManager(activity)
+        framePacingController = newFramePacingController()
 
         avcDecoder = findAvcDecoder()
         if (avcDecoder != null) {
@@ -861,11 +865,10 @@ class MediaCodecDecoderRenderer(
 
         LimeLog.info("Resuming video processing")
 
-        // 重置停止标志，允许渲染线程运行
+        // Extreme Resume does not join the retired worker on the UI thread.
+        // Its queue, waits and slot reservations must stay with the old decoder.
+        framePacingController = newFramePacingController()
         stopping = false
-
-        // 清理输出缓冲区队列，移除 prepareForStop 放入的 -1 信号
-        framePacingController.clearBuffers()
 
         // 重置输入缓冲区索引，避免使用已释放解码器的旧索引
         nextInputBufferIndex = -1
@@ -1917,30 +1920,32 @@ class MediaCodecDecoderRenderer(
      * renderer thread in startRendererThread() releases output buffers directly and does
      * not go through this method.
      */
-    private fun deliverDecodedFrame(bufferIndex: Int, hostPtsUs: Long = -1L) {
+    private fun deliverDecodedFrame(
+        pacing: FramePacingController, codec: MediaCodec, bufferIndex: Int, senderPtsUs: Long, pacingPtsUs: Long,
+    ) {
         if (prefs.framePacing == PreferenceConfiguration.FRAME_PACING_BALANCED ||
             prefs.framePacing == PreferenceConfiguration.FRAME_PACING_EXPERIMENTAL_LOW_LATENCY ||
             prefs.framePacing == PreferenceConfiguration.FRAME_PACING_PRECISE_SYNC
         ) {
             // Buffered modes - queue for frame pacing controller
-            framePacingController.offerOutputBuffer(bufferIndex, hostPtsUs)
+            pacing.offerOutputBuffer(bufferIndex, senderPtsUs, pacingPtsUs)
         } else {
             // Direct render modes (MIN_LATENCY, MAX_SMOOTHNESS, CAP_FPS)
             try {
                 if (prefs.framePacing == PreferenceConfiguration.FRAME_PACING_MAX_SMOOTHNESS ||
                     prefs.framePacing == PreferenceConfiguration.FRAME_PACING_CAP_FPS
                 ) {
-                    if (useHostCadencePacing && hostPtsUs >= 0) {
+                    if (useHostCadencePacing && pacingPtsUs >= 0) {
                         // host-cadence 呈现：按主机出帧节奏复现，去抖时钟给出精确呈现时刻。
                         // 偏平滑档(MAX_SMOOTHNESS/CAP_FPS)权衡少量缓冲延迟换取无判抖，语义相符。
                         val fps = if (refreshRate > 0) refreshRate else 60
                         val frameIntervalNs = 1_000_000_000L / fps
-                        videoDecoder!!.releaseOutputBuffer(bufferIndex, hostCadenceClock.presentTimeNs(hostPtsUs, frameIntervalNs))
+                        codec.releaseOutputBuffer(bufferIndex, hostCadenceClock.presentTimeNs(pacingPtsUs, frameIntervalNs))
                     } else {
-                        videoDecoder!!.releaseOutputBuffer(bufferIndex, 0)
+                        codec.releaseOutputBuffer(bufferIndex, 0)
                     }
                 } else {
-                    videoDecoder!!.releaseOutputBuffer(bufferIndex, System.nanoTime())
+                    codec.releaseOutputBuffer(bufferIndex, System.nanoTime())
                 }
                 activeWindowVideoStats.totalFramesRendered++
                 frameIntervalTracker.recordFrame()
@@ -1964,12 +1969,17 @@ class MediaCodecDecoderRenderer(
     private fun setupAsyncCallback() {
         if (!asyncModeEnabled || videoDecoder == null) return
 
-        availableInputBuffers!!.clear()
+        val inputs = availableInputBuffers!!
+        inputs.clear()
 
+        val pacing = framePacingController
         videoDecoder!!.setCallback(object : MediaCodec.Callback() {
+            private fun active(codec: MediaCodec) =
+                !stopping && pacing === framePacingController && codec === videoDecoder
+
             override fun onInputBufferAvailable(codec: MediaCodec, index: Int) {
-                if (!stopping) {
-                    if (!availableInputBuffers!!.offer(index)) {
+                if (active(codec)) {
+                    if (!inputs.offer(index)) {
                         LimeLog.warning("Async input buffer queue overflow; flushing decoder")
                         codecRecoveryType.compareAndSet(CR_RECOVERY_TYPE_NONE, CR_RECOVERY_TYPE_FLUSH)
                     }
@@ -1977,7 +1987,7 @@ class MediaCodecDecoderRenderer(
             }
 
             override fun onOutputBufferAvailable(codec: MediaCodec, index: Int, info: BufferInfo) {
-                if (stopping) return
+                if (!active(codec)) return
 
                 recordResolutionOutput(codec, index, info.presentationTimeUs)
 
@@ -1992,6 +2002,10 @@ class MediaCodecDecoderRenderer(
                     -1L
                 }
 
+                val pacingPtsUs = if (hostPtsUs < 0 && needsHostPtsMapping) {
+                    frameTimestampTracker.takeLocalPresentationTime(info.presentationTimeUs)
+                } else hostPtsUs
+
                 // Calculate decoder time
                 val delta = calculateDecoderTime(info.presentationTimeUs)
                 if (delta >= 0 && delta < 1000) {
@@ -2001,18 +2015,19 @@ class MediaCodecDecoderRenderer(
                     }
                 }
 
-                deliverDecodedFrame(index, hostPtsUs)
+                deliverDecodedFrame(pacing, codec, index, hostPtsUs, pacingPtsUs)
 
-                doCodecRecoveryIfRequired(CR_FLAG_RENDER_THREAD)
+                if (active(codec)) doCodecRecoveryIfRequired(CR_FLAG_RENDER_THREAD)
             }
 
             override fun onError(codec: MediaCodec, e: CodecException) {
+                if (!active(codec)) return
                 handleDecoderException(e)
                 doCodecRecoveryIfRequired(CR_FLAG_RENDER_THREAD)
             }
 
             override fun onOutputFormatChanged(codec: MediaCodec, format: MediaFormat) {
-                handleOutputFormatChanged(format, "async")
+                if (active(codec)) handleOutputFormatChanged(format, "async")
             }
         }, codecCallbackHandler)
     }
@@ -2024,6 +2039,7 @@ class MediaCodecDecoderRenderer(
             return
         }
 
+        val pacing = framePacingController
         rendererThread = object : Thread() {
             override fun run() {
                 // Create PerformanceHint session for this thread
@@ -2031,11 +2047,14 @@ class MediaCodecDecoderRenderer(
 
                 val info = BufferInfo()
                 while (!stopping) {
+                    val codec = videoDecoder ?: return
+                    if (pacing !== framePacingController) return
                     try {
                         // Try to output a frame
-                        var outIndex = videoDecoder!!.dequeueOutputBuffer(info, 50000)
+                        var outIndex = codec.dequeueOutputBuffer(info, 50000)
+                        if (stopping || pacing !== framePacingController) return
                         if (outIndex >= 0) {
-                            hdr10PlusOutputObserver.observeOutput(videoDecoder!!, outIndex, info.presentationTimeUs)
+                            hdr10PlusOutputObserver.observeOutput(codec, outIndex, info.presentationTimeUs)
                             var presentationTimeUs = info.presentationTimeUs
                             var lastIndex = outIndex
 
@@ -2047,9 +2066,9 @@ class MediaCodecDecoderRenderer(
                                 prefs.framePacing != PreferenceConfiguration.FRAME_PACING_PRECISE_SYNC
                             ) {
                                 // Get the last output buffer in the queue
-                                while (videoDecoder!!.dequeueOutputBuffer(info, 0).also { outIndex = it } >= 0) {
-                                    hdr10PlusOutputObserver.observeOutput(videoDecoder!!, outIndex, info.presentationTimeUs)
-                                    videoDecoder!!.releaseOutputBuffer(lastIndex, false)
+                                while (codec.dequeueOutputBuffer(info, 0).also { outIndex = it } >= 0) {
+                                    hdr10PlusOutputObserver.observeOutput(codec, outIndex, info.presentationTimeUs)
+                                    codec.releaseOutputBuffer(lastIndex, false)
 
                                     numFramesOut++
 
@@ -2057,25 +2076,28 @@ class MediaCodecDecoderRenderer(
                                     presentationTimeUs = info.presentationTimeUs
                                 }
 
-                                recordResolutionOutput(videoDecoder!!, lastIndex, presentationTimeUs)
+                                recordResolutionOutput(codec, lastIndex, presentationTimeUs)
                                 if (prefs.framePacing == PreferenceConfiguration.FRAME_PACING_MAX_SMOOTHNESS ||
                                     prefs.framePacing == PreferenceConfiguration.FRAME_PACING_CAP_FPS
                                 ) {
                                     // In max smoothness or cap FPS mode, we want to never drop frames
                                     // Use a PTS that will cause this frame to never be dropped
-                                    videoDecoder!!.releaseOutputBuffer(lastIndex, 0)
+                                    codec.releaseOutputBuffer(lastIndex, 0)
                                 } else {
                                     // Use a PTS that will cause this frame to be dropped if another comes in within
                                     // the same V-sync period
-                                    videoDecoder!!.releaseOutputBuffer(lastIndex, System.nanoTime())
+                                    codec.releaseOutputBuffer(lastIndex, System.nanoTime())
                                 }
 
                                 activeWindowVideoStats.totalFramesRendered++
                                 frameIntervalTracker.recordFrame()
                             } else {
                                 // Buffered modes: deliver to frame pacing controller
-                                recordResolutionOutput(videoDecoder!!, lastIndex, presentationTimeUs)
-                                framePacingController.offerOutputBuffer(lastIndex)
+                                recordResolutionOutput(codec, lastIndex, presentationTimeUs)
+                                val hostPtsUs = if (pacing.burstBufferEnabled) {
+                                    frameTimestampTracker.takeHostPresentationTime(presentationTimeUs, -1L)
+                                } else -1L
+                                pacing.offerOutputBuffer(lastIndex, hostPtsUs, pacingPtsUs = -1L)
                             }
 
                             // Add delta time to the totals (excluding probable outliers)
@@ -2091,16 +2113,16 @@ class MediaCodecDecoderRenderer(
                         } else {
                             when (outIndex) {
                                 MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
-                                    handleOutputFormatChanged(videoDecoder!!.outputFormat, "sync")
+                                    handleOutputFormatChanged(codec.outputFormat, "sync")
                                 }
                                 MediaCodec.INFO_TRY_AGAIN_LATER -> {}
                                 else -> {}
                             }
                         }
                     } catch (e: IllegalStateException) {
-                        handleDecoderException(e)
+                        if (pacing === framePacingController) handleDecoderException(e)
                     } finally {
-                        doCodecRecoveryIfRequired(CR_FLAG_RENDER_THREAD)
+                        if (pacing === framePacingController) doCodecRecoveryIfRequired(CR_FLAG_RENDER_THREAD)
                     }
                 }
             }
@@ -2502,13 +2524,14 @@ class MediaCodecDecoderRenderer(
         timestampUs: Long,
         codecFlags: Int,
         hostPresentationTimeUs: Long = -1L,
+        hasSenderTimestamp: Boolean = false,
     ): Boolean {
         val codecRecovered: Boolean
         val decoder = videoDecoder ?: return false
 
         try {
             // Record the enqueue time for this timestamp
-            recordQueuedTimestamp(timestampUs, codecFlags, hostPresentationTimeUs)
+            recordQueuedTimestamp(timestampUs, codecFlags, hostPresentationTimeUs, hasSenderTimestamp)
 
             if (linearBlockEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 // Modern QueueRequest API with LinearBlock for potential copy-free path
@@ -2587,15 +2610,18 @@ class MediaCodecDecoderRenderer(
         timestampUs: Long,
         codecFlags: Int,
         hostPresentationTimeUs: Long,
+        hasSenderTimestamp: Boolean,
     ) {
         if ((codecFlags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) return
 
-        val trackHostPresentationTime = needsHostPtsMapping && hostPresentationTimeUs >= 0
+        val trackHostPresentationTime = needsHostPtsMapping && hostPresentationTimeUs >= 0 &&
+            (asyncModeEnabled || hasSenderTimestamp)
         frameTimestampTracker.recordFrame(
             timestampUs,
             SystemClock.uptimeMillis(),
             hostPresentationTimeUs,
             trackHostPresentationTime,
+            fromSender = hasSenderTimestamp,
         )
     }
 
@@ -2613,10 +2639,11 @@ class MediaCodecDecoderRenderer(
         frameHostProcessingLatency: Char,
         receiveTimeUs: Long,
         enqueueTimeUs: Long,
-        hostPresentationTimeUs: Long
+        hostPresentationTimeUs: Long,
+        hasSenderTimestamp: Boolean,
     ): Int = submitDecodeUnitWithMetadata(decodeUnitData, decodeUnitLength, decodeUnitType, frameNumber,
                                          frameType, frameHostProcessingLatency, receiveTimeUs, enqueueTimeUs,
-                                         hostPresentationTimeUs, null, 0)
+                                         hostPresentationTimeUs, null, 0, hasSenderTimestamp)
 
     override fun submitPyrowaveDecodeUnit(
         decodeUnitData: ByteArray, decodeUnitLength: Int, decodeUnitType: Int,
@@ -2626,7 +2653,7 @@ class MediaCodecDecoderRenderer(
         locallyDiscardedFrames: Int,
     ): Int = submitDecodeUnitWithMetadata(decodeUnitData, decodeUnitLength, decodeUnitType, frameNumber,
                                          frameType, frameHostProcessingLatency, receiveTimeUs, enqueueTimeUs,
-                                         hostPresentationTimeUs, frameMetadata, locallyDiscardedFrames)
+                                         hostPresentationTimeUs, frameMetadata, locallyDiscardedFrames, false)
 
     private fun codecConfigSize(): Long =
         vpsBuffers.sumOf { it.size.toLong() } +
@@ -2670,6 +2697,7 @@ class MediaCodecDecoderRenderer(
         receiveTimeUs: Long, enqueueTimeUs: Long, hostPresentationTimeUs: Long,
         frameMetadata: ByteArray?,
         locallyDiscardedFrames: Int,
+        hasSenderTimestamp: Boolean,
     ): Int {
         if (stopping || isProcessingPaused) {
             // Don't bother if we're stopping or paused
@@ -3038,7 +3066,7 @@ class MediaCodecDecoderRenderer(
         // Copy data from our buffer list into the input buffer
         nextInputBuffer!!.put(decodeUnitData, 0, decodeUnitLength)
 
-        if (!queueNextInputBuffer(timestampUs, codecFlags, hostPresentationTimeUs)) {
+        if (!queueNextInputBuffer(timestampUs, codecFlags, hostPresentationTimeUs, hasSenderTimestamp)) {
             return MoonBridge.DR_NEED_IDR
         }
 
@@ -3193,23 +3221,11 @@ class MediaCodecDecoderRenderer(
             return null
         }
 
-        // 计算跳帧率
-        // surfaceFlingerSkippedFrames: Surface Flinger线程因缓冲区为空而跳过的帧
-        // 总跳帧 = SF线程跳帧 + 网络丢帧
-        val totalFramesExpected = framePacingController.getSurfaceFlingerFrameCount() +
-            framePacingController.getSurfaceFlingerSkippedFrames()
-        var skipRate = 0f
-
-        if (totalFramesExpected > 0) {
-            skipRate = framePacingController.getSurfaceFlingerSkippedFrames().toFloat() /
-                totalFramesExpected * 100f
-        }
-
         return context.getString(
             R.string.stats_precise_sync,
             globalVideoStats.totalFramesRendered,
             globalVideoStats.totalFramesReceived,
-            skipRate
+            framePacingController.preciseSyncSkipRate()
         )
     }
 

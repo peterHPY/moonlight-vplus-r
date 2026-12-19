@@ -241,11 +241,6 @@
             android:summary="@string/summary_frame_pacing"
             android:defaultValue="precise-sync" />
         <CheckBoxPreference
-            android:key="checkbox_enable_host_cadence_precise_sync"
-            android:title="@string/title_enable_host_cadence_precise_sync"
-            android:summary="@string/summary_enable_host_cadence_precise_sync"
-            android:defaultValue="true" />
-        <CheckBoxPreference
             android:key="checkbox_reduce_refresh_rate"
             android:title="@string/title_checkbox_reduce_refresh_rate"
             android:summary="@string/summary_checkbox_reduce_refresh_rate"
@@ -257,17 +252,10 @@
             android:entries="@array/hevc_low_latency_mode_names"
             android:entryValues="@array/hevc_low_latency_mode_values"
             android:defaultValue="auto" />
-        <com.limelight.preferences.SeekBarPreference
+        <com.limelight.preferences.DecodedFrameQueuePreference
             android:key="seekbar_output_buffer_queue_limit"
-            android:dialogMessage="@string/summary_seekbar_output_buffer_queue_limit"
-            seekbar:min="1"
-            android:max="5"
-            seekbar:step="1"
-            seekbar:keyStep="1"
-            seekbar:divisor="1"
-            android:defaultValue="2"
+            android:defaultValue="0"
             android:summary="@string/summary_seekbar_output_buffer_queue_limit"
-            android:text="@string/suffix_seekbar_output_buffer_queue_limit"
             android:title="@string/title_seekbar_output_buffer_queue_limit" />
         <CheckBoxPreference
             android:key="checkbox_force_mtk_max_operating_rate"
@@ -884,6 +872,12 @@
                     android:key="checkbox_absolute_mouse_mode"
                     android:title="@string/title_checkbox_absolute_mouse_mode"
                     android:summary="@string/summary_checkbox_absolute_mouse_mode"
+                    android:defaultValue="false" />
+                <CheckBoxPreference
+                    android:key="checkbox_absolute_mouse_lock"
+                    android:title="@string/absolute_mouse_lock"
+                    android:summary="@string/absolute_mouse_lock_summary"
+                    android:dependency="checkbox_absolute_mouse_mode"
                     android:defaultValue="false" />
                 <ListPreference
                     android:key="list_mouse_axis_correction"
