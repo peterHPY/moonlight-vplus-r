@@ -326,6 +326,13 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
     internal var absoluteMouseLocked = false
         private set
     private var streamAcceptsPointer = false
+    private val pointerCaptureDeviceListener = object : InputManager.InputDeviceListener {
+        override fun onInputDeviceAdded(deviceId: Int) = reconcileAbsoluteMouseLock()
+
+        override fun onInputDeviceRemoved(deviceId: Int) = reconcileAbsoluteMouseLock()
+
+        override fun onInputDeviceChanged(deviceId: Int) = reconcileAbsoluteMouseLock()
+    }
 
     internal val supportsAbsoluteMouseLock: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && prefConfig.supportsDesktopMouseMode &&
@@ -341,22 +348,38 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         reconcileAbsoluteMouseLock()
     }
 
-    private fun wantsLockCapture() = connected && absoluteMouseLockEnabled && supportsAbsoluteMouseLock &&
+    private fun wantsPointerLock() =
+        absoluteMouseLockEnabled || (streamDisplayRotated() && hasMouseInputDevice())
+
+    private fun streamDisplayRotated(): Boolean =
+        currentTargetDisplay.rotation != Surface.ROTATION_0
+
+    private fun hasMouseInputDevice(): Boolean =
+        InputDevice.getDeviceIds().any { id ->
+            InputDevice.getDevice(id)?.let { device ->
+                (device.supportsSource(InputDevice.SOURCE_MOUSE) ||
+                    device.supportsSource(InputDevice.SOURCE_MOUSE_RELATIVE)) &&
+                    !device.supportsSource(InputDevice.SOURCE_TOUCHPAD)
+            } == true
+        }
+
+    private fun wantsLockCapture() = connected && wantsPointerLock() && supportsAbsoluteMouseLock &&
             prefConfig.usesSystemMousePointer && grabbedInput && !destroying &&
             streamAcceptsPointer && streamView.hasWindowFocus() &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !isInPictureInPictureMode
 
     private val lockCaptureTimeout = Runnable {
         if (lockCaptureRequested && !absoluteMouseLocked) {
-            if (wantsLockCapture()) {
-                suspendAbsoluteMouseLock()
+            val reportFailure = wantsLockCapture() && absoluteMouseLockEnabled
+            suspendAbsoluteMouseLock()
+            if (reportFailure) {
                 Toast.makeText(this, R.string.absolute_mouse_lock_failed, Toast.LENGTH_SHORT).show()
-            } else suspendAbsoluteMouseLock()
+            }
         }
     }
 
     private fun reconcileAbsoluteMouseLock() {
-        if (!absoluteMouseLockEnabled && !lockCaptureRequested) return
+        if (!wantsPointerLock() && !lockCaptureRequested) return
         if (!wantsLockCapture()) {
             suspendAbsoluteMouseLock()
         } else if (!lockCaptureRequested) {
@@ -431,6 +454,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
     private var framegenInputHdrEnabled = false
     /** Final HDR decision after display and decoder capability negotiation. */
     private var negotiatedHdrEnabled = false
+    private var requestSdr10 = false
     private var framegenEnabledToastShown = false
     private var pyrowaveFallbackDialogShown = false
     private var reportedCrash = false
@@ -724,6 +748,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
 
         val inputManager = getSystemService(INPUT_SERVICE) as InputManager
         inputManager.registerInputDeviceListener(keyboardInputHandler.keyboardTranslator, null)
+        inputManager.registerInputDeviceListener(pointerCaptureDeviceListener, null)
 
         touchInputHandler = TouchInputHandler(this)
         touchInputHandler.initTouchContexts(conn!!, streamView, prefConfig)
@@ -932,6 +957,10 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
                 releaseExternalCaptureHost()
                 setInputGrabState(grabbedInput)
                 cursorServiceManager.setExternalDisplayActive(false)
+            }
+
+            override fun onTargetDisplayChanged() {
+                reconcileAbsoluteMouseLock()
             }
 
             override fun onStreamViewReady(streamView: StreamView) {
@@ -1151,7 +1180,9 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             forceResumeCurrentSession = forceResumeCurrentSession,
             forceLaunchCurrentSession = forceLaunchCurrentSession,
             hostRestartFailed = hostRestartFailed,
-            resumeIfRunning = intent.getBooleanExtra(EXTRA_RESUME_IF_RUNNING, false)
+            resumeIfRunning = intent.getBooleanExtra(EXTRA_RESUME_IF_RUNNING, false),
+            sdr8RetryAppId = intent.getIntExtra(EXTRA_SDR8_RETRY_APP_ID, StreamConfiguration.INVALID_APP_ID),
+            sdr8RetryInstance = intent.getLongExtra(EXTRA_SDR8_RETRY_INSTANCE, 0L)
         )
         val connection = conn!!
         if (::streamConnectionListener.isInitialized) {
@@ -1255,7 +1286,9 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             LimeLog.info("PyroWave selected: frame generation is disabled for this stream")
         }
         val displayHdrMode = if (pyrowaveSelected) HdrModePolicy.toProtocolMode(prefConfig.hdrMode) else prefConfig.hdrMode
-        val acceptableHdrTypes = if (prefConfig.enableHdr &&
+        val retryingSdr8 = intent.hasExtra(EXTRA_SDR8_RETRY_APP_ID)
+        val allowHdr = prefConfig.enableHdr && !retryingSdr8
+        val acceptableHdrTypes = if (allowHdr &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
         ) {
             when (displayHdrMode) {
@@ -1284,7 +1317,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         )
 
         var willStreamHdr = false
-        if (prefConfig.enableHdr) {
+        if (allowHdr) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 willStreamHdr = when (displayHdrMode) {
                     MoonBridge.HDR_MODE_HLG -> hdrTypeSupport.hasHlg
@@ -1482,6 +1515,8 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             Toast.makeText(this, this.getString(R.string.error_no_av1_decoder), Toast.LENGTH_LONG).show()
         }
 
+        requestSdr10 = prefConfig.enable10BitEncoding && !willStreamHdr && prefConfig.videoFormat.supportsSdr10 &&
+            !retryingSdr8
         var supportedVideoFormats = MoonBridge.VIDEO_FORMAT_H264
         // PyroWave is opt-in. Auto mode must keep the legacy codec negotiation
         // unchanged; only the explicit codec selection below adds this format.
@@ -1503,13 +1538,13 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         }
         if (decoderRenderer?.isHevcSupported() == true) {
             supportedVideoFormats = supportedVideoFormats or MoonBridge.VIDEO_FORMAT_H265
-            if (willStreamHdr && hevcHdrSupported) {
+            if ((willStreamHdr && hevcHdrSupported) || (requestSdr10 && decoderRenderer?.isHevcMain10Supported() == true)) {
                 supportedVideoFormats = supportedVideoFormats or MoonBridge.VIDEO_FORMAT_H265_MAIN10
             }
         }
         if (decoderRenderer?.isAv1Supported() == true) {
             supportedVideoFormats = supportedVideoFormats or MoonBridge.VIDEO_FORMAT_AV1_MAIN8
-            if (willStreamHdr && av1HdrSupported) {
+            if ((willStreamHdr && av1HdrSupported) || (requestSdr10 && decoderRenderer?.isAv1Main10Supported() == true)) {
                 supportedVideoFormats = supportedVideoFormats or MoonBridge.VIDEO_FORMAT_AV1_MAIN10
             }
         }
@@ -1593,6 +1628,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             .setMaxPacketSize(1392)
             .setRemoteConfiguration(StreamConfiguration.STREAM_CFG_AUTO)
             .setSupportedVideoFormats(supportedVideoFormats)
+            .setRequestSdr10(requestSdr10)
             .setAttachedGamepadMask(gamepadMask)
             .setClientRefreshRateX100(clientRefreshRateX100)
             .setAudioConfiguration(prefConfig.audioConfiguration)
@@ -1667,14 +1703,9 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         LimeLog.info(
             "Stream config: hdr=$willStreamHdr hdrMode=${prefConfig.hdrMode} " +
                 "protocolHdrMode=${config.hdrMode} " +
-                "colorspace=${when (config.colorSpace) {
-                    MoonBridge.COLORSPACE_REC_709 -> "BT.709"
-                    MoonBridge.COLORSPACE_REC_2020 -> "BT.2020"
-                    MoonBridge.COLORSPACE_REC_601 -> "BT.601"
-                    else -> "unknown"
-                }} " +
+                "colorspace=${ColorRangePolicy.colorSpaceName(config.colorSpace)} " +
                 "range=${if (ColorRangePolicy.isFullRange(config.colorRange)) "full" else "limited"} " +
-                "bitDepth=${if (config.hdrMode == MoonBridge.HDR_MODE_SDR) 8 else 10} " +
+                "requestedBitDepth=${if (config.requestSdr10 || config.hdrMode != MoonBridge.HDR_MODE_SDR) 10 else 8} " +
                 "videoFormats=0x${config.supportedVideoFormats.toString(16)}"
         )
 
@@ -1714,6 +1745,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             externalMouseSelected = latest.enableNativeMousePointer
         )
         prefConfig.refreshControllerMotionPreferencesFrom(latest)
+        prefConfig.refreshHardwareTouchpadPreferencesFrom(latest)
         prefConfig.nativeTouchFingersToToggleKeyboard = latest.nativeTouchFingersToToggleKeyboard
     }
 
@@ -1856,15 +1888,19 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             override fun onKeyboardAccessibilityConnected(service: KeyboardAccessibilityService) {
                 if (!isFinishing) bindKeyboardAccessibility(service)
             }
+
+            override fun onKeyboardAccessibilityDisconnected() {
+                if (!isFinishing) refreshMetaKeyCaptureState()
+            }
         }
 
     private fun bindKeyboardAccessibility(service: KeyboardAccessibilityService?) {
-        updateKeyboardInterception()
         if (service != null) {
             service.keyEventCallback = this
         } else {
             LimeLog.warning("KeyboardAccessibilityService is not running.")
         }
+        updateKeyboardInterception()
     }
 
     override fun onKeyEvent(event: KeyEvent) {
@@ -1882,6 +1918,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
 
     override fun onKeyboardCaptureLost() {
         if (::keyboardInputHandler.isInitialized) keyboardInputHandler.releaseAccessibilityKeys()
+        refreshMetaKeyCaptureState()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
@@ -1905,6 +1942,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         super.onConfigurationChanged(newConfig)
 
         orientationManager.onConfigurationChanged()
+        reconcileAbsoluteMouseLock()
 
         virtualController?.refreshLayout()
         controllerManager?.refreshLayout()
@@ -2084,12 +2122,43 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
     }
 
     fun setMetaKeyCaptureState(enabled: Boolean) {
-        externalDisplayManager?.setKeyboardCaptureEnabled(enabled)
-        if (com.limelight.binding.input.capture.NativeKeyboardCapture.apply(window, enabled)) {
+        if (enabled && KeyboardAccessibilityService.instance?.isReadyFor(this) == true) {
+            disableSystemKeyboardCapture()
             return
         }
 
-        // Older Samsung devices expose a proprietary API for Meta key capture.
+        disableSystemKeyboardCapture()
+        if (!enabled) return
+
+        // Samsung's proprietary path must be tried before Android 16.1 native capture.
+        val samsungCaptureApplied = requestSamsungMetaKeyEvent(true)
+        val nativeCaptureAvailable =
+            com.limelight.binding.input.capture.NativeKeyboardCapture.isAvailable(window)
+
+        // Samsung's API targets the Activity window. The external Presentation needs
+        // its own native request whenever Android supports it.
+        externalDisplayManager?.setKeyboardCaptureEnabled(nativeCaptureAvailable)
+        if (samsungCaptureApplied) return
+
+        // Use Android's native capture only when no higher-priority path is active.
+        if (com.limelight.binding.input.capture.NativeKeyboardCapture.apply(window, true)) {
+            return
+        }
+    }
+
+    fun refreshMetaKeyCaptureState() {
+        setMetaKeyCaptureState(
+            grabbedInput && connected && streamInForeground && !hasLocalInputOverlay()
+        )
+    }
+
+    private fun disableSystemKeyboardCapture() {
+        com.limelight.binding.input.capture.NativeKeyboardCapture.apply(window, false)
+        externalDisplayManager?.setKeyboardCaptureEnabled(false)
+        requestSamsungMetaKeyEvent(false)
+    }
+
+    private fun requestSamsungMetaKeyEvent(enabled: Boolean): Boolean {
         try {
             val semWindowManager = Class.forName("com.samsung.android.view.SemWindowManager")
             val getInstanceMethod = semWindowManager.getMethod("getInstance")
@@ -2099,6 +2168,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
                 val parameterTypes = arrayOf<Class<*>>(ComponentName::class.java, Boolean::class.javaPrimitiveType!!)
                 val requestMetaKeyEventMethod = semWindowManager.getDeclaredMethod("requestMetaKeyEvent", *parameterTypes)
                 requestMetaKeyEventMethod.invoke(manager, this.componentName, enabled)
+                return true
             } else {
                 LimeLog.warning("SemWindowManager.getInstance() returned null")
             }
@@ -2111,6 +2181,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         } catch (_: ExceptionInInitializerError) {
         } catch (_: NoClassDefFoundError) {
         }
+        return false
     }
 
     override fun onUserLeaveHint() {
@@ -2294,6 +2365,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         if (::keyboardInputHandler.isInitialized) {
             val inputManager = getSystemService(INPUT_SERVICE) as InputManager
             inputManager.unregisterInputDeviceListener(keyboardInputHandler.keyboardTranslator)
+            inputManager.unregisterInputDeviceListener(pointerCaptureDeviceListener)
         }
 
         lowLatencyWifiLock?.release()
@@ -2372,6 +2444,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             keyboardInputHandler.releaseForwardedKeys()
         }
         KeyboardAccessibilityService.setIntercepting(intercepting)
+        refreshMetaKeyCaptureState()
     }
 
     private fun updateAudioHapticsRuntimeEnabled(foreground: Boolean) {
@@ -2644,7 +2717,7 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
             else -> "UNKNOWN"
         }
         if ((videoFormat and MoonBridge.VIDEO_FORMAT_MASK_10BIT) != 0) {
-            label += " HDR"
+            label += if (requestSdr10) " 10-bit SDR" else " HDR"
         }
         return label
     }
@@ -2740,8 +2813,8 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         } else if (!lockCaptureRequested) {
             inputCaptureProvider.disableCapture()
         }
-        setMetaKeyCaptureState(grab && connected)
         grabbedInput = grab
+        refreshMetaKeyCaptureState()
         reconcileAbsoluteMouseLock()
     }
 
@@ -2894,6 +2967,10 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         enableNativeMousePointer(true)
     }
 
+    fun resetThreeFingerPanZoomTransform() {
+        panZoomHandler.resetTransform()
+    }
+
     fun toggleExternalMouseDesktopMode() {
         // The shortcut can arrive on the evdev reader thread, which has no Looper.
         runOnUiThread {
@@ -2948,7 +3025,24 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         runOnUiThread {
             if (!streamSession.hasAttemptedConnection || destroying || isFinishing) return@runOnUiThread
             val connection = conn ?: return@runOnUiThread
+            if (isChangingResolution) return@runOnUiThread
+            val retryAppId = connection.startedAppId
+            val instance = connection.startedInstance
+            val retrySdr8 = instance > 0 && errorCode == -6410 && requestSdr10 &&
+                retryAppId != StreamConfiguration.INVALID_APP_ID && !intent.hasExtra(EXTRA_SDR8_RETRY_APP_ID)
+            if (retrySdr8) {
+                // Enter the existing recreation path before teardown so the retained
+                // LanDirect owner survives the one-shot retry with a fresh launch ticket.
+                isChangingResolution = true
+                intent.putExtra(EXTRA_SDR8_RETRY_APP_ID, retryAppId)
+                intent.putExtra(EXTRA_SDR8_RETRY_INSTANCE, instance)
+            }
             stopConnection(StreamStopReason.CONNECTION_TERMINATED)
+            if (retrySdr8) {
+                Toast.makeText(this, R.string.sdr10_fallback, Toast.LENGTH_LONG).show()
+                recreateAfterResolutionChange()
+                return@runOnUiThread
+            }
             Thread { connectionCallbackHandler.stageFailed(stage, portFlags, errorCode, connection) }.start()
         }
     }
@@ -2976,8 +3070,10 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
     /** Accepted on the UI thread, together with connection resources and PiP state. */
     private fun onConnectionEstablished(): Boolean {
         if (!streamSession.markConnectionEstablished()) return false
+        intent.removeExtra(EXTRA_SDR8_RETRY_APP_ID)
+        intent.removeExtra(EXTRA_SDR8_RETRY_INSTANCE)
         conn?.let(::adoptResumedApp)
-        setMetaKeyCaptureState(grabbedInput)
+        refreshMetaKeyCaptureState()
         orientationManager.connected = true
         updatePipAutoEnter()
         return true
@@ -3268,7 +3364,11 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         )
     }
 
+    internal fun shouldNotifySdr10Fallback(): Boolean =
+        requestSdr10 && ((decoderRenderer?.getActiveVideoFormat() ?: 0) and MoonBridge.VIDEO_FORMAT_MASK_10BIT) == 0
+
     override fun setHdrMode(enabled: Boolean, hdrMetadata: ByteArray?) {
+        if (requestSdr10) return
         LimeLog.info("Display HDR mode: ${if (enabled) "enabled" else "disabled"}")
         applyHdrOutputState(enabled)
         decoderRenderer?.setHdrMode(enabled, hdrMetadata)
@@ -4740,6 +4840,8 @@ class Game : ThemedComponentActivity(), SurfaceHolder.Callback,
         val EXTRA_SCREEN_COMBINATION_MODE = "Screen combination mode"
         val EXTRA_FORCE_RESUME_CURRENT_SESSION = "ForceResumeCurrentSession"
         internal const val EXTRA_RESUME_IF_RUNNING = "ResumeIfRunning"
+        private const val EXTRA_SDR8_RETRY_INSTANCE = "Sdr8RetryInstance"
+        private const val EXTRA_SDR8_RETRY_APP_ID = "Sdr8RetryAppId"
         val EXTRA_FORCE_LAUNCH_CURRENT_APP = "ForceLaunchCurrentApp"
         val EXTRA_HOST_RESTART_FAILED = "HostRestartFailed"
 
