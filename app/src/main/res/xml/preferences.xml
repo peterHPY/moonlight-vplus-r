@@ -94,6 +94,11 @@
             android:entryValues="@array/decoder_input_buffer_mode_values"
             android:defaultValue="auto" />
         <CheckBoxPreference
+            android:key="checkbox_enable_10bit"
+            android:title="@string/title_enable_10bit"
+            android:summary="@string/summary_enable_10bit"
+            android:defaultValue="false" />
+        <CheckBoxPreference
             android:key="checkbox_enable_hdr"
             android:title="@string/title_enable_hdr"
             android:summary="@string/summary_enable_hdr"
@@ -853,6 +858,12 @@
                     android:title="@string/title_optimize_hardware_touchpad"
                     android:summary="@string/summary_optimize_hardware_touchpad"
                     android:defaultValue="false" />
+                <CheckBoxPreference
+                    android:key="checkbox_hardware_touchpad_axis_correction"
+                    android:dependency="checkbox_optimize_hardware_touchpad"
+                    android:title="@string/title_hardware_touchpad_axis_correction"
+                    android:summary="@string/summary_hardware_touchpad_axis_correction"
+                    android:defaultValue="false" />
                 <com.limelight.preferences.SeekBarPreference
                     android:key="seekbar_hardware_touchpad_pointer_speed"
                     android:dialogMessage="@string/dialog_title_hardware_touchpad_pointer_speed"
@@ -1213,6 +1224,14 @@
                     android:entries="@array/float_ball_action_names"
                     android:entryValues="@array/float_ball_action_values"
                     android:defaultValue="open_menu" />
+                <ListPreference
+                    android:key="list_float_ball_triple_click_action"
+                    android:dependency="checkbox_enable_float_ball"
+                    android:title="@string/title_float_ball_triple_click_action"
+                    android:summary="@string/summary_float_ball_triple_click_action"
+                    android:entries="@array/float_ball_action_names"
+                    android:entryValues="@array/float_ball_action_values"
+                    android:defaultValue="none" />
                 <ListPreference
                     android:key="list_float_ball_long_click_action"
                     android:dependency="checkbox_enable_float_ball"
