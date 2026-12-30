@@ -3,9 +3,10 @@
     <string name="game_menu_enable_pan_zoom">平移與縮放</string>
     <string name="toast_pan_zoom_disabled">已關閉平移/縮放</string>
     <string name="toast_pan_zoom_enabled">已開啟平移/縮放</string>
-    <string name="game_menu_enable_three_finger_pan_zoom">三指平移/縮放</string>
+    <string name="game_menu_enable_three_finger_pan_zoom">三指平移縮放</string>
     <string name="toast_three_finger_pan_zoom_disabled">已關閉三指平移/縮放</string>
     <string name="toast_three_finger_pan_zoom_enabled">已開啟三指平移/縮放</string>
+    <string name="game_menu_pan_zoom_reset">重設平移與縮放</string>
     <string name="open_source_title">開源授權</string>
     <string name="about_dialog_open_source_action">開源授權</string>
     <string name="open_source_intro">查看此應用所含開源元件的專案來源與授權條款</string>
@@ -459,6 +460,8 @@
     <string name="summary_float_ball_single_click_action">輕點懸浮球一次時執行的動作</string>
     <string name="title_float_ball_double_click_action">雙擊動作</string>
     <string name="summary_float_ball_double_click_action">雙擊懸浮球時執行的動作</string>
+    <string name="title_float_ball_triple_click_action">三擊動作</string>
+    <string name="summary_float_ball_triple_click_action">三擊懸浮球時執行的動作</string>
     <string name="title_float_ball_long_click_action">長按動作</string>
     <string name="summary_float_ball_long_click_action">長按懸浮球時執行的動作</string>
     <string name="title_float_ball_swipe_up_action">向上滑動動作</string>
@@ -670,9 +673,6 @@
     <string name="summary_checkbox_swap_quit_and_disconnect">「結束」操作只中斷 Moonlight 連線，不再要求主機停止正在串流的遊戲或應用程式。</string>
     <string name="title_list_audio_codec">接收的音訊編解碼器</string>
     <string name="summary_list_audio_codec">選擇向主機要求的音訊格式。自動模式對立體聲使用 PCM、對環繞聲使用 AC3；Opus 在本機解碼，啟用直通後 AC3/E-AC3/PCM 可由音訊裝置處理。</string>
-    <string name="title_list_native_mouse_mode_preset">主機游標操作模式</string>
-    <string name="summary_list_native_mouse_mode_preset">選擇分區觸控與游標、觸點直接定位、觸控板相對移動或擷取外接滑鼠。</string>
-    <string name="native_mouse_mode_preset_custom">自訂（從舊版設定還原）</string>
     <string name="title_crown_config_management">管理 Crown 設定檔</string>
     <string name="summary_crown_config_management">在這裡選擇、匯入、匯出或合併設定檔。如要新增，請在串流中開啟「Crown → 切換配置 → 佈局」。</string>
     <string name="crown_profile_created">已建立「%1$s」，可在設定檔清單中切換。</string>
@@ -978,6 +978,9 @@
     <string name="summary_fix_mouse_wheel">部分裝置會把本機滑鼠滾輪轉成觸控捲動事件；遇到此問題時啟用。</string>
     <string name="title_optimize_hardware_touchpad">平板觸控板支援</string>
     <string name="summary_optimize_hardware_touchpad">為支援的平板鍵盤觸控板使用專用事件處理，Root 與非 Root 版本皆可使用。</string>
+    <string name="summary_optimize_hardware_touchpad_system_pointer">目前使用系統滑鼠指標。要使用原生多指手勢，請關閉「遠端桌面滑鼠模式」。</string>
+    <string name="title_hardware_touchpad_axis_correction">修正觸控板滑動方向</string>
+    <string name="summary_hardware_touchpad_axis_correction">向右滑時指標向下、向上滑時指標向右時開啟。</string>
     <string name="title_hardware_touchpad_pointer_speed">觸控板指標速度</string>
     <string name="summary_hardware_touchpad_pointer_speed">調整平板觸控板移動指標的快慢。</string>
     <string name="dialog_title_hardware_touchpad_pointer_speed">調高加快指標，調低減慢指標。</string>
@@ -1055,10 +1058,6 @@
     <string name="hdr_mode_dolby_vision_84">Dolby Vision 8.4 HLG（選 8.1 無畫面時）</string>
     <string name="mic_menu_action_show_button">顯示或隱藏懸浮麥克風按鈕</string>
     <string name="mic_menu_action_toggle_microphone">直接切換麥克風</string>
-    <string name="native_mouse_mode_preset_enhanced">分區直接觸控（觸控區 + 游標區）</string>
-    <string name="native_mouse_mode_preset_classic">觸點直接定位游標</string>
-    <string name="native_mouse_mode_preset_trackpad">觸控板（相對移動）</string>
-    <string name="native_mouse_mode_preset_native">外接滑鼠（擷取游標）</string>
     <string name="pacing_precise_sync">精準影格節奏（建議）</string>
     <string name="title_background_stream_behavior">Moonlight 進入背景時</string>
     <string name="summary_background_stream_behavior">選擇立即中斷、返回時恢復、保持連線，或保持連線並繼續播放聲音。</string>
@@ -1336,4 +1335,6 @@
     <string name="absolute_mouse_lock_failed">滑鼠擷取失敗，已恢復系統指標。</string>
     <string name="game_menu_external_mouse_desktop_summary">開啟時滑鼠操作更跟手，玩遊戲轉視角時請關閉。快捷鍵切換：Ctrl+Alt+Shift+M</string>
     <string name="crown_store_card_author">作者：%1$s</string>
+    <string name="quick_btn_host_keyboard">主機螢幕鍵盤</string>
+    <string name="quick_btn_local_keyboard">本機輸入法</string>
 </resources>
