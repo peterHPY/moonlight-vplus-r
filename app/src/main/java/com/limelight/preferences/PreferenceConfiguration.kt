@@ -50,12 +50,21 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         gamepadMotionSensorsFallbackToDevice = latest.gamepadMotionSensorsFallbackToDevice
     }
 
+    internal fun refreshHardwareTouchpadPreferencesFrom(latest: PreferenceConfiguration) {
+        optimizeHardwareTouchpad = latest.optimizeHardwareTouchpad
+        hardwareTouchpadAxisCorrection = latest.hardwareTouchpadAxisCorrection
+        hardwareTouchpadPointerSpeedPercent = latest.hardwareTouchpadPointerSpeedPercent
+    }
+
     enum class FormatOption {
         AUTO,
         FORCE_PYROWAVE,
         FORCE_AV1,
         FORCE_HEVC,
-        FORCE_H264
+        FORCE_H264;
+
+        val supportsSdr10: Boolean
+            get() = this == AUTO || this == FORCE_HEVC || this == FORCE_AV1
     }
 
     enum class AnalogStickForScrolling {
@@ -99,6 +108,8 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
     var doubleTapTimeThreshold = 0
     var enableLocalCursorRendering = false
     var optimizeHardwareTouchpad = false
+    /** Re-maps tablet touchpad axes when the hardware reports a quarter-turn rotated pad. */
+    var hardwareTouchpadAxisCorrection = false
     /** Percent. 100 keeps the physical touchpad size reported to the host. */
     var hardwareTouchpadPointerSpeedPercent = DEFAULT_HARDWARE_TOUCHPAD_POINTER_SPEED
     //自定义按键映射
@@ -172,6 +183,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
     @JvmField var onlyL3R3 = false
     @JvmField var showGuideButton = false
     @JvmField var halfHeightOscPortrait = false
+    var enable10BitEncoding = false
     var enableHdr = false
     var enableHdrHighBrightness = false
     var hdrBrightnessOverride = false
@@ -320,6 +332,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
     // 悬浮球交互监听器设置
     var floatBallSingleClickAction: String = ""
     var floatBallDoubleClickAction: String = ""
+    var floatBallTripleClickAction: String = ""
     var floatBallLongClickAction: String = ""
     var floatBallSwipeUpAction: String = ""
     var floatBallSwipeDownAction: String = ""
@@ -374,6 +387,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
                 .putInt(METERED_BITRATE_PREF_STRING, persistedMeteredBitrate)
                 .putString(VIDEO_FORMAT_PREF_STRING, getVideoFormatPreferenceString(videoFormat))
                 .putString(DECODER_INPUT_BUFFER_MODE_PREF_STRING, decoderInputBufferMode.preferenceValue)
+                .putBoolean(ENABLE_10BIT_PREF_STRING, enable10BitEncoding)
                 .putBoolean(ENABLE_HDR_PREF_STRING, enableHdr)
                 .putBoolean(ENABLE_HDR_HIGH_BRIGHTNESS_PREF_STRING, enableHdrHighBrightness)
                 .putBoolean(HDR_BRIGHTNESS_OVERRIDE_PREF_STRING, hdrBrightnessOverride)
@@ -453,8 +467,8 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
                 )
                 .putBoolean(ENABLE_DOUBLE_CLICK_DRAG_PREF_STRING, enableDoubleClickDrag)
                 .putBoolean(ENABLE_LOCAL_CURSOR_RENDERING_PREF_STRING, enableLocalCursorRendering)
-                .putBoolean(OPTIMIZE_HARDWARE_TOUCHPAD_PREF_STRING, optimizeHardwareTouchpad)
-                .putInt(HARDWARE_TOUCHPAD_POINTER_SPEED_PREF_STRING, hardwareTouchpadPointerSpeedPercent)
+                // Touchpad preferences are edited and synchronized independently. Generic saves
+                // must not rewrite them from a possibly stale stream snapshot.
                 .putFloat(GYRO_SENSITIVITY_MULTIPLIER_PREF_STRING, gyroSensitivityMultiplier)
                 .putBoolean(GYRO_INVERT_X_AXIS_PREF_STRING, gyroInvertXAxis)
                 .putBoolean(GYRO_INVERT_Y_AXIS_PREF_STRING, gyroInvertYAxis)
@@ -569,6 +583,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
                 .putBoolean(UNLOCK_FPS_STRING, unlockFps)
                 .putBoolean(REDUCE_REFRESH_RATE_PREF_STRING, reduceRefreshRate)
                 .putBoolean(FULL_RANGE_PREF_STRING, fullRange)
+                .putBoolean(ENABLE_10BIT_PREF_STRING, enable10BitEncoding)
                 .putBoolean(ENABLE_HDR_PREF_STRING, enableHdr)
                 .putBoolean(ENABLE_HDR_HIGH_BRIGHTNESS_PREF_STRING, enableHdrHighBrightness)
                 .putBoolean(HDR_BRIGHTNESS_OVERRIDE_PREF_STRING, hdrBrightnessOverride)
@@ -614,6 +629,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         copy.unlockFps = this.unlockFps
         copy.reduceRefreshRate = this.reduceRefreshRate
         copy.fullRange = this.fullRange
+        copy.enable10BitEncoding = this.enable10BitEncoding
         copy.enableHdr = this.enableHdr
         copy.enableHdrHighBrightness = this.enableHdrHighBrightness
         copy.hdrBrightnessOverride = this.hdrBrightnessOverride
@@ -659,6 +675,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         copy.enableDoubleClickDrag = this.enableDoubleClickDrag
         copy.enableLocalCursorRendering = this.enableLocalCursorRendering
         copy.optimizeHardwareTouchpad = this.optimizeHardwareTouchpad
+        copy.hardwareTouchpadAxisCorrection = this.hardwareTouchpadAxisCorrection
         copy.hardwareTouchpadPointerSpeedPercent = this.hardwareTouchpadPointerSpeedPercent
         copy.gyroToRightStick = this.gyroToRightStick
         copy.gyroToMouse = this.gyroToMouse
@@ -689,6 +706,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         private const val DOUBLE_TAP_TIME_THRESHOLD_PREF_STRING = "seekbar_double_tap_time_threshold"
         private const val ENABLE_LOCAL_CURSOR_RENDERING_PREF_STRING = "pref_enable_local_cursor_rendering"
         private const val OPTIMIZE_HARDWARE_TOUCHPAD_PREF_STRING = "checkbox_optimize_hardware_touchpad"
+        internal const val HARDWARE_TOUCHPAD_AXIS_CORRECTION_PREF_STRING = "checkbox_hardware_touchpad_axis_correction"
         private const val HARDWARE_TOUCHPAD_POINTER_SPEED_PREF_STRING = "seekbar_hardware_touchpad_pointer_speed"
 
         private const val LEGACY_RES_FPS_PREF_STRING = "list_resolution_fps"
@@ -713,14 +731,15 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
             "checkbox_dualsense_wireless_bridge"
         const val DUALSENSE_DIRECT_BLUETOOTH_PREF_STRING =
             "checkbox_dualsense_direct_bluetooth"
-        private const val VIDEO_FORMAT_PREF_STRING = "video_format"
+        internal const val VIDEO_FORMAT_PREF_STRING = "video_format"
         private const val DECODER_INPUT_BUFFER_MODE_PREF_STRING = "decoder_input_buffer_mode"
         private const val ONSCREEN_KEYBOARD_PREF_STRING = "checkbox_show_onscreen_keyboard"
         private const val ONLY_L3_R3_PREF_STRING = "checkbox_only_show_L3R3"
         private const val SHOW_GUIDE_BUTTON_PREF_STRING = "checkbox_show_guide_button"
         private const val HALF_HEIGHT_OSC_PORTRAIT_PREF_STRING = "checkbox_half_height_osc_portrait"
         private const val LEGACY_DISABLE_FRAME_DROP_PREF_STRING = "checkbox_disable_frame_drop"
-        private const val ENABLE_HDR_PREF_STRING = "checkbox_enable_hdr"
+        internal const val ENABLE_10BIT_PREF_STRING = "checkbox_enable_10bit"
+        internal const val ENABLE_HDR_PREF_STRING = "checkbox_enable_hdr"
         private const val ENABLE_HDR_HIGH_BRIGHTNESS_PREF_STRING = "checkbox_enable_hdr_high_brightness"
         private const val HDR_BRIGHTNESS_OVERRIDE_PREF_STRING = "checkbox_hdr_brightness_override"
         private const val HDR_PEAK_BRIGHTNESS_NITS_PREF_STRING = "seekbar_hdr_peak_brightness_nits"
@@ -834,6 +853,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         // 悬浮球交互监听器设置
         private const val FLOAT_BALL_SINGLE_CLICK_ACTION_PREF_STRING = "list_float_ball_single_click_action"
         private const val FLOAT_BALL_DOUBLE_CLICK_ACTION_PREF_STRING = "list_float_ball_double_click_action"
+        private const val FLOAT_BALL_TRIPLE_CLICK_ACTION_PREF_STRING = "list_float_ball_triple_click_action"
         private const val FLOAT_BALL_LONG_CLICK_ACTION_PREF_STRING = "list_float_ball_long_click_action"
         private const val FLOAT_BALL_SWIPE_UP_ACTION_PREF_STRING = "list_float_ball_swipe_up_action"
         private const val FLOAT_BALL_SWIPE_DOWN_ACTION_PREF_STRING = "list_float_ball_swipe_down_action"
@@ -1044,6 +1064,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         // 悬浮球交互监听器默认值
         private const val DEFAULT_FLOAT_BALL_SINGLE_CLICK_ACTION = "open_keyboard" // 单击打开键盘
         private const val DEFAULT_FLOAT_BALL_DOUBLE_CLICK_ACTION = "open_menu" // 双击打开菜单
+        private const val DEFAULT_FLOAT_BALL_TRIPLE_CLICK_ACTION = "none" // 三击默认无操作
         private const val DEFAULT_FLOAT_BALL_LONG_CLICK_ACTION = "none" // 长按默认无操作
         private const val DEFAULT_FLOAT_BALL_SWIPE_UP_ACTION = "none" // 向上滑动无操作
         private const val DEFAULT_FLOAT_BALL_SWIPE_DOWN_ACTION = "none" // 向下滑动无操作
@@ -1060,6 +1081,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
         private const val DEFAULT_DOUBLE_TAP_TIME_THRESHOLD = 125 // 默认125ms
         private const val DEFAULT_ENABLE_LOCAL_CURSOR_RENDERING = false
         private const val DEFAULT_OPTIMIZE_HARDWARE_TOUCHPAD = false
+        private const val DEFAULT_HARDWARE_TOUCHPAD_AXIS_CORRECTION = false
         const val DEFAULT_HARDWARE_TOUCHPAD_POINTER_SPEED = 100
         const val MIN_HARDWARE_TOUCHPAD_POINTER_SPEED = 50
         const val MAX_HARDWARE_TOUCHPAD_POINTER_SPEED = 300
@@ -1277,9 +1299,8 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
             return (normalBitrate / 2).coerceIn(MIN_BITRATE_KBPS, MAX_BITRATE_KBPS)
         }
 
-        private fun getVideoFormatValue(context: Context): FormatOption {
-            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-            return when (prefs.getString(VIDEO_FORMAT_PREF_STRING, VIDEO_FORMAT_AUTO)) {
+        internal fun getVideoFormatValue(prefs: SharedPreferences?): FormatOption {
+            return when (prefs?.getString(VIDEO_FORMAT_PREF_STRING, VIDEO_FORMAT_AUTO)) {
                 VIDEO_FORMAT_PYROWAVE -> FormatOption.FORCE_PYROWAVE
                 VIDEO_FORMAT_AV1 -> FormatOption.FORCE_AV1
                 VIDEO_FORMAT_HEVC -> FormatOption.FORCE_HEVC
@@ -1433,6 +1454,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
                 .remove(FPS_PREF_STRING)
                 .remove(VIDEO_FORMAT_PREF_STRING)
                 .remove(DECODER_INPUT_BUFFER_MODE_PREF_STRING)
+                .remove(ENABLE_10BIT_PREF_STRING)
                 .remove(ENABLE_HDR_PREF_STRING)
                 .remove(ENABLE_HDR_HIGH_BRIGHTNESS_PREF_STRING)
                 .remove(HDR_BRIGHTNESS_OVERRIDE_PREF_STRING)
@@ -1653,7 +1675,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
                 else -> 16 * 1024
             }
 
-            config.videoFormat = getVideoFormatValue(context)
+            config.videoFormat = getVideoFormatValue(prefs)
             config.decoderInputBufferMode = DecoderInputBufferMode.fromPreferenceValue(
                 prefs.getString(DECODER_INPUT_BUFFER_MODE_PREF_STRING, DecoderInputBufferMode.AUTO.preferenceValue)
             )
@@ -1675,6 +1697,10 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
             config.doubleTapTimeThreshold = prefs.getInt(DOUBLE_TAP_TIME_THRESHOLD_PREF_STRING, DEFAULT_DOUBLE_TAP_TIME_THRESHOLD)
             config.enableLocalCursorRendering = prefs.getBoolean(ENABLE_LOCAL_CURSOR_RENDERING_PREF_STRING, DEFAULT_ENABLE_LOCAL_CURSOR_RENDERING)
             config.optimizeHardwareTouchpad = prefs.getBoolean(OPTIMIZE_HARDWARE_TOUCHPAD_PREF_STRING, DEFAULT_OPTIMIZE_HARDWARE_TOUCHPAD)
+            config.hardwareTouchpadAxisCorrection = prefs.getBoolean(
+                HARDWARE_TOUCHPAD_AXIS_CORRECTION_PREF_STRING,
+                DEFAULT_HARDWARE_TOUCHPAD_AXIS_CORRECTION
+            )
             config.hardwareTouchpadPointerSpeedPercent = prefs.getInt(
                 HARDWARE_TOUCHPAD_POINTER_SPEED_PREF_STRING,
                 DEFAULT_HARDWARE_TOUCHPAD_POINTER_SPEED
@@ -1713,6 +1739,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
             config.onlyL3R3 = prefs.getBoolean(ONLY_L3_R3_PREF_STRING, ONLY_L3_R3_DEFAULT)
             config.showGuideButton = prefs.getBoolean(SHOW_GUIDE_BUTTON_PREF_STRING, SHOW_GUIDE_BUTTON_DEFAULT)
             config.halfHeightOscPortrait = prefs.getBoolean(HALF_HEIGHT_OSC_PORTRAIT_PREF_STRING, HALF_HEIGHT_OSC_PORTRAIT_DEFAULT)
+            config.enable10BitEncoding = prefs.getBoolean(ENABLE_10BIT_PREF_STRING, false)
             config.enableHdr = prefs.getBoolean(ENABLE_HDR_PREF_STRING, DEFAULT_ENABLE_HDR) && !isShieldAtvFirmwareWithBrokenHdr()
             config.enableHdrHighBrightness = prefs.getBoolean(ENABLE_HDR_HIGH_BRIGHTNESS_PREF_STRING, DEFAULT_ENABLE_HDR_HIGH_BRIGHTNESS)
             config.hdrBrightnessOverride = prefs.getBoolean(HDR_BRIGHTNESS_OVERRIDE_PREF_STRING, DEFAULT_HDR_BRIGHTNESS_OVERRIDE)
@@ -1953,6 +1980,7 @@ class PreferenceConfiguration internal constructor(val supportsDesktopMouseMode:
             // 读取悬浮球交互监听器设置
             config.floatBallSingleClickAction = prefs.getString(FLOAT_BALL_SINGLE_CLICK_ACTION_PREF_STRING, DEFAULT_FLOAT_BALL_SINGLE_CLICK_ACTION) ?: DEFAULT_FLOAT_BALL_SINGLE_CLICK_ACTION
             config.floatBallDoubleClickAction = prefs.getString(FLOAT_BALL_DOUBLE_CLICK_ACTION_PREF_STRING, DEFAULT_FLOAT_BALL_DOUBLE_CLICK_ACTION) ?: DEFAULT_FLOAT_BALL_DOUBLE_CLICK_ACTION
+            config.floatBallTripleClickAction = prefs.getString(FLOAT_BALL_TRIPLE_CLICK_ACTION_PREF_STRING, DEFAULT_FLOAT_BALL_TRIPLE_CLICK_ACTION) ?: DEFAULT_FLOAT_BALL_TRIPLE_CLICK_ACTION
             config.floatBallLongClickAction = prefs.getString(FLOAT_BALL_LONG_CLICK_ACTION_PREF_STRING, DEFAULT_FLOAT_BALL_LONG_CLICK_ACTION) ?: DEFAULT_FLOAT_BALL_LONG_CLICK_ACTION
             config.floatBallSwipeUpAction = prefs.getString(FLOAT_BALL_SWIPE_UP_ACTION_PREF_STRING, DEFAULT_FLOAT_BALL_SWIPE_UP_ACTION) ?: DEFAULT_FLOAT_BALL_SWIPE_UP_ACTION
             config.floatBallSwipeDownAction = prefs.getString(FLOAT_BALL_SWIPE_DOWN_ACTION_PREF_STRING, DEFAULT_FLOAT_BALL_SWIPE_DOWN_ACTION) ?: DEFAULT_FLOAT_BALL_SWIPE_DOWN_ACTION
